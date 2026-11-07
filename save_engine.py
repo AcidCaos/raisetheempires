@@ -18,7 +18,7 @@ import logging
 from flask_session.sqlalchemy import SqlAlchemySessionInterface
 from flask_sqlalchemy import SQLAlchemy
 from itsdangerous import want_bytes
-from sqlalchemy import Boolean, Column, Float, Index, Integer, LargeBinary, String, Text, create_engine, delete, \
+from sqlalchemy import Boolean, Column, Double, Index, Integer, LargeBinary, String, Text, create_engine, delete, \
     false, insert, inspect, select, text
 from sqlalchemy.orm import declarative_base
 from sqlalchemy.schema import CreateColumn
@@ -72,12 +72,12 @@ class Backup(BackupBase):
 
     id = Column(Integer, primary_key=True)
     save_id = Column(String(255), nullable=False)
-    saved_on = Column(Float)
-    replaced_on = Column(Float)
+    saved_on = Column(Double)
+    replaced_on = Column(Double)
     save_version = Column(String(64))
     message = Column(Text)
     automatic = Column(Boolean, nullable=False, default=False, server_default=false())  # level ups
-    data = Column(LargeBinary, nullable=False)  # zlib-compressed pickle of the BACKUP_KEYS of the save
+    data = Column(LargeBinary(length=2**32 - 1), nullable=False)  # zlib-compressed pickle of the BACKUP_KEYS of the save
 
 
 backup_db_uri = None  # SQLAlchemy database URL of the backups, set at startup by use_backup_database()

@@ -183,3 +183,13 @@ def test_max_backups_option_limits_automatic_backups(backup_db, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["empires-server.py", "--max-backups=-1"])
     with pytest.raises(SystemExit):
         init_settings.read_ops()
+
+
+def test_backups_table_fits_a_save_on_other_databases():
+    """A compressed level 85 save is several 100 KB: MySQL's plain BLOB stops at 64 KB and its FLOAT has 4 bytes,
+    too few for a timestamp in seconds."""
+    from sqlalchemy.dialects import mysql
+    from sqlalchemy.schema import CreateTable
+    ddl = str(CreateTable(save_engine.Backup.__table__).compile(dialect=mysql.dialect()))
+    assert "data BLOB(4294967295) NOT NULL" in ddl
+    assert "saved_on DOUBLE" in ddl and "replaced_on DOUBLE" in ddl
