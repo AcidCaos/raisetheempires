@@ -96,6 +96,29 @@ def test_backups_are_stored_in_the_configured_database_url(backup_db, tmp_path):
     assert db_file.exists()
 
 
+def test_a_failed_first_setup_of_backups_db_is_done_again_on_the_next_backup(backup_db, tmp_path, monkeypatch):
+    legacy = tmp_path / "legacy-backups.db"
+    with closing(sqlite3.connect(legacy)) as con, con:
+        con.execute("CREATE TABLE backups (id INTEGER PRIMARY KEY AUTOINCREMENT, save_id TEXT NOT NULL, "
+                    "saved_on REAL, replaced_on REAL, save_version TEXT, message TEXT, data BLOB NOT NULL)")
+    backup_db.use_backup_database(f"sqlite:///{legacy}")
+    real_inspect = backup_db.inspect
+    calls = []
+
+    def locked_once(engine):  # e.g. another program holds backups.db while the server adds the automatic column
+        calls.append(engine)
+        if len(calls) == 1:
+            raise sqlite3.OperationalError("database is locked")
+        return real_inspect(engine)
+    monkeypatch.setattr(backup_db, "inspect", locked_once)
+    with pytest.raises(sqlite3.OperationalError):
+        backup_db.store_backup("abc", {"message": "first"})
+
+    backup_db.store_backup("abc", {"message": "Level 2", "user_object": {"n": 2}}, automatic=True)
+
+    assert [info["message"] for _, info in backup_db.list_backups({"session_id": "session:abc"})] == ["Level 2"]
+
+
 def test_backups_db_written_with_the_sqlite3_module_still_works(backup_db, tmp_path):
     legacy = tmp_path / "legacy-backups.db"
     with closing(sqlite3.connect(legacy)) as con, con:

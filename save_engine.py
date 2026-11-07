@@ -117,13 +117,18 @@ def _backup_db():
         if _backup_engine is None:
             if backup_db_uri is None:
                 raise RuntimeError("No backup database, call use_backup_database() first")
-            _backup_engine = create_engine(backup_db_uri)
-            BackupBase.metadata.create_all(_backup_engine)
-            if "automatic" not in [c["name"] for c in inspect(_backup_engine).get_columns("backups")]:
-                # backups.db from before automatic backups were told apart, its backups count as made on purpose
-                column = CreateColumn(Backup.__table__.c.automatic).compile(dialect=_backup_engine.dialect)
-                with _backup_engine.begin() as con:
-                    con.execute(text(f"ALTER TABLE backups ADD COLUMN {column}"))
+            engine = create_engine(backup_db_uri)
+            try:
+                BackupBase.metadata.create_all(engine)
+                if "automatic" not in [c["name"] for c in inspect(engine).get_columns("backups")]:
+                    # backups.db from before automatic backups were told apart, its backups count as made on purpose
+                    column = CreateColumn(Backup.__table__.c.automatic).compile(dialect=engine.dialect)
+                    with engine.begin() as con:
+                        con.execute(text(f"ALTER TABLE backups ADD COLUMN {column}"))
+            except Exception:
+                engine.dispose()  # e.g. backups.db locked by another program: set it up again on the next call
+                raise
+            _backup_engine = engine
         return _backup_engine
 
 
