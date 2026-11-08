@@ -1,5 +1,6 @@
 import copy
 import configparser
+import io
 import threading
 import zlib
 import json
@@ -12,6 +13,7 @@ from pathlib import Path
 
 import daiquiri
 import editor
+import msgspec
 from flask import session,current_app
 import logging
 
@@ -77,7 +79,7 @@ class Backup(BackupBase):
     save_version = Column(String(64))
     message = Column(Text)
     automatic = Column(Boolean, nullable=False, default=False, server_default=false())  # level ups
-    data = Column(LargeBinary(length=2**32 - 1), nullable=False)  # zlib-compressed pickle of the BACKUP_KEYS of the save
+    data = Column(LargeBinary(length=2**32 - 1), nullable=False)  # zlib-compressed BACKUP_KEYS of the save, see encode_backup
 
 
 backup_db_uri = None  # SQLAlchemy database URL of the backups, set at startup by use_backup_database()
@@ -138,12 +140,38 @@ def _save_id(save):
     return sid[len("session:"):] if sid.startswith("session:") else sid
 
 
+BACKUP_FORMAT = b"msgpack:"  # starts every backup stored with msgspec; the ones stored before are pickles
+
+
+def encode_backup(backup):
+    return zlib.compress(BACKUP_FORMAT + msgspec.msgpack.encode(backup))
+
+
+class _PlainDataUnpickler(pickle.Unpickler):
+    """Reads the pickled backups stored before msgspec. A save is plain data (dicts, lists, strings, numbers), which
+    pickle stores without naming any class, so a backup naming any other class than the battle state is refused
+    instead of importing and calling it (https://docs.python.org/3/library/pickle.html#restricting-globals)."""
+    allowed = {("builtins", "set"), ("builtins", "frozenset"), ("battle_engine", "BattleContext")}
+
+    def find_class(self, module, name):
+        if (module, name) not in self.allowed:
+            raise pickle.UnpicklingError(f"Backup refers to {module}.{name}, not loading it")
+        return super().find_class(module, name)
+
+
+def decode_backup(data):
+    data = zlib.decompress(data)
+    if data.startswith(BACKUP_FORMAT):
+        return msgspec.msgpack.decode(data[len(BACKUP_FORMAT):])
+    return _PlainDataUnpickler(io.BytesIO(data)).load()
+
+
 def store_backup(save_id, backup, automatic=False):
     with _backup_db().begin() as con:
         con.execute(insert(Backup).values(
             save_id=save_id, saved_on=backup.get('saved_on'), replaced_on=backup.get('replaced_on'),
             save_version=str(backup.get('save_version')), message=str(backup.get('message', '')),
-            automatic=automatic, data=zlib.compress(pickle.dumps(backup, pickle.HIGHEST_PROTOCOL))))
+            automatic=automatic, data=encode_backup(backup)))
         if automatic and settings.max_backups:
             old_ids = con.scalars(select(Backup.id).where(Backup.save_id == save_id, Backup.automatic)
                                   .order_by(Backup.id.desc()).offset(settings.max_backups)).all()
@@ -163,7 +191,7 @@ def list_backups(save):
 def load_backup(save, backup_id):
     with _backup_db().connect() as con:
         data = con.scalar(select(Backup.data).where(Backup.save_id == _save_id(save), Backup.id == backup_id))
-    return pickle.loads(zlib.decompress(data)) if data is not None else None
+    return decode_backup(data) if data is not None else None
 
 
 def move_nested_backups(save):
