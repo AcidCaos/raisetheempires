@@ -193,3 +193,50 @@ def test_backups_table_fits_a_save_on_other_databases():
     ddl = str(CreateTable(save_engine.Backup.__table__).compile(dialect=mysql.dialect()))
     assert "data BLOB(4294967295) NOT NULL" in ddl
     assert "saved_on DOUBLE" in ddl and "replaced_on DOUBLE" in ddl
+
+
+def test_backups_are_stored_without_pickle(backup_db, tmp_path):
+    from battle_engine import BattleContext
+    backup_db.store_backup("abc", {"message": "seed", "user_object": {"n": 1},
+                                   "battle": ([30, 0], [10], [], BattleContext(map_name="m", island=2))})
+
+    with closing(sqlite3.connect(tmp_path / "backups.db")) as con:
+        [(data,)] = con.execute("SELECT data FROM backups").fetchall()
+    assert zlib.decompress(data).startswith(b"msgpack:")
+    [(backup_id, _)] = backup_db.list_backups({"session_id": "session:abc"})
+    backup = backup_db.load_backup({"session_id": "session:abc"}, backup_id)
+    assert backup["user_object"] == {"n": 1}
+    assert backup["battle"] == [[30, 0], [10], [], {"type": "BattleContext", "map_name": "m", "island": 2,
+                                                    "replaying": False}]  # as a save read back by the session
+
+
+called = []
+
+
+def record_call(*args):
+    called.append(args)
+
+
+class Crafted:
+    def __reduce__(self):
+        return record_call, ("code run while loading a backup",)
+
+
+def test_an_old_pickled_backup_cannot_run_code(backup_db, tmp_path):
+    from battle_engine import BattleContext
+    legacy = tmp_path / "legacy-backups.db"
+    with closing(sqlite3.connect(legacy)) as con, con:
+        con.execute("CREATE TABLE backups (id INTEGER PRIMARY KEY AUTOINCREMENT, save_id TEXT NOT NULL, "
+                    "saved_on REAL, replaced_on REAL, save_version TEXT, message TEXT, data BLOB NOT NULL)")
+        for message, content in (("Level 5", {"user_object": {"n": 5}, "battle": BattleContext(island=1)}),
+                                 ("crafted", {"user_object": Crafted()})):
+            con.execute("INSERT INTO backups (save_id, message, data) VALUES (?, ?, ?)",
+                        ("abc", message, zlib.compress(pickle.dumps(dict(content, message=message)))))
+    backup_db.use_backup_database(f"sqlite:///{legacy}")
+    save = {"session_id": "session:abc"}
+    (crafted_id, _), (level_id, _) = backup_db.list_backups(save)
+
+    assert backup_db.load_backup(save, level_id)["battle"] == BattleContext(island=1)
+    with pytest.raises(pickle.UnpicklingError):
+        backup_db.load_backup(save, crafted_id)
+    assert called == []
