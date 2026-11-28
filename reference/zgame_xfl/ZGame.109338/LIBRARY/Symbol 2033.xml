@@ -1,0 +1,75 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 2033" itemID="6b064680-0000055b" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 2033">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#c09187">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 2032" blendMode="multiply" centerPoint3DX="0.0" centerPoint3DY="10.55">
+                                             <matrix>
+                                                  <Matrix tx="-20.5" ty="0.5"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.5"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2" color="#a6dcb4">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 2030" blendMode="screen" centerPoint3DX="0.0" centerPoint3DY="-10.95">
+                                             <matrix>
+                                                  <Matrix tx="-20.5" ty="-21.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.5"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 3" color="#e975c1" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="0.0" ty="-0.2" a="1.52587890625E-5" d="1.52587890625E-5" b="0.025390625" c="-0.025421142578125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#333333" ratio="0.0"/>
+                                                            <GradientEntry color="#ffffff" ratio="0.3764706"/>
+                                                            <GradientEntry color="#ffffff" ratio="0.47843137"/>
+                                                            <GradientEntry color="#666666" ratio="0.5019608"/>
+                                                            <GradientEntry color="#999999" ratio="0.6666667"/>
+                                                            <GradientEntry color="#ffffff" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 420 -3[ 420 169 297 291[ 174 413 0 413[ -173 413 -297 291[ -420 169 -420 -3[ -420 -175 -297 -298[ -173 -420 0 -420[ 174 -420 297 -298[ 420 -176 420 -3"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

@@ -1,0 +1,75 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1517" itemID="6b064680-0000042d" lastModified="1795532417" symbolType="graphic">
+     <timeline>
+          <DOMTimeline name="Symbol 1517" currentFrame="0">
+               <layers>
+                    <DOMLayer name="Layer 1">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#373535" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 9726 224| 9726 186[ 9726 151 9702 129[ 9678 105 9645 105| 6815 105[ 6780 105 6758 129[ 6734 151 6734 186| 6734 224[ 6735 192 6758 169[ 6780 145 6815 145| 9645 145[ 9678 145 9702 169[ 9725 192 9726 224"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="411.5" ty="24.45" a="0.0" d="0.0" b="-0.0234222412109375" c="-0.0234222412109375"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#67462f" alpha="1.0" ratio="0.0"/>
+                                                            <GradientEntry color="#48382f" alpha="1.0" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 9726 792[ 9726 825 9702 849[ 9679 873 9645 873| 6815 873[ 6781 873 6758 849[ 6734 825 6734 792| 6734 186[ 6734 152 6758 129[ 6781 105 6815 105| 9645 105[ 9679 105 9702 129[ 9726 152 9726 186| 9726 792"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 3">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills/>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="2.0" scaleMode="normal" caps="none" joints="miter" miterLimit="10.0">
+                                                            <fill>
+                                                                 <SolidColor color="#373535"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="0" strokeStyle="1" edges="! 9726 792[ 9726 825 9702 849[ 9679 873 9645 873| 6815 873[ 6781 873 6758 849[ 6734 825 6734 792| 6734 186[ 6734 152 6758 129[ 6781 105 6815 105| 9645 105[ 9679 105 9702 129[ 9726 152 9726 186| 9726 792"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

@@ -1,0 +1,15 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1334" itemID="6b064680-000003bc" lastModified="1795532417" linkageClassName="viralNotificationHolder_mc" linkageIdentifier="viralNotificationHolder_mc" linkageExportForAS="true">
+     <timeline>
+          <DOMTimeline name="Symbol 1334">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#8554a8" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" duration="1" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

@@ -1,0 +1,27 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 753" itemID="6b064680-0000027d" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 753">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#657ecd" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#000000"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 414 0| 43 0[ 24 0 12 13[ 0 27 0 43| 0 415[ 0 435 12 445[ 23 457 43 457| 414 457[ 433 457 445 445[ 456 434 456 415| 456 43[ 456 27 445 13[ 432 0 414 0"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

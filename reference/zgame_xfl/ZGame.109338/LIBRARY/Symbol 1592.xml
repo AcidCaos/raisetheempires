@@ -1,0 +1,46 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1592" itemID="6b064680-0000045b" lastModified="1795532417" scaleGridLeft="-78.85" scaleGridRight="79.1" scaleGridTop="-93" scaleGridBottom="-27.15">
+     <timeline>
+          <DOMTimeline name="Symbol 1592">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#6fafd6" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#fcfbf8" alpha="1.0"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="2">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-0.4" ty="-46.2" a="-4.57763671875E-5" d="-3.0517578125E-5" b="0.0576171875" c="-0.05670166015625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#e5ddce" alpha="1.0" ratio="0.0"/>
+                                                            <GradientEntry color="#ffffff" alpha="1.0" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="2.0" pixelHinting="true" scaleMode="normal">
+                                                            <fill>
+                                                                 <SolidColor color="#6598ff"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="2" strokeStyle="1" edges="! 1789 -1853| 1789 -542| 1789 -392[ 1789 -252 1649 -252| 1583 -252| 120 -252| -6 5| -133 -252| -1578 -252| -1664 -252[ -1804 -252 -1804 -392| -1804 -542| -1804 -1853"/>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="1" edges="! -1804 -1853| -1804 -1861| -1804 -2852[ -1804 -2992 -1664 -2992| -1578 -2992| 1583 -2992| 1649 -2992[ 1789 -2992 1789 -2852| 1789 -1861| 1789 -1853"/>
+                                                  <Edge fillStyle0="2" fillStyle1="1" strokeStyle="0" edges="! 1789 -1853| 1583 -1853| -1578 -1853| -1804 -1853"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

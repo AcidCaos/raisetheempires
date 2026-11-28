@@ -1,0 +1,24 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1093" itemID="6b064680-00000335" lastModified="1795532417" linkageClassName="displays.StreakBonus_streakBar" linkageIdentifier="displays.StreakBonus_streakBar" linkageExportForAS="true" scaleGridLeft="3" scaleGridRight="106" scaleGridTop="4" scaleGridBottom="8">
+     <timeline>
+          <DOMTimeline name="Symbol 1093">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#ed6d3a">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1092" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

@@ -1,0 +1,147 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1154" itemID="6b064680-0000035a" lastModified="1795532417" linkageClassName="zgame.assets.ui.FriendBar.popup_mc" linkageIdentifier="zgame.assets.ui.FriendBar.popup_mc" linkageExportForAS="true">
+     <timeline>
+          <DOMTimeline name="Symbol 1154">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#bd6dc3">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMDynamicText fontRenderingMode="device" name="title_tf" width="156.25" height="36.8" renderAsHTML="true" isSelectable="false" lineType="multiline">
+                                             <matrix>
+                                                  <Matrix tx="-78.1" ty="-159.85"/>
+                                             </matrix>
+                                             <textRuns>
+                                                  <DOMTextRun>
+                                                       <characters>Create an alliance to team up with friends</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="center" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" letterSpacing="0.1" lineSpacing="0.0" rightMargin="0.0" size="13" bitmapSize="260" face="CCSmash" fillColor="#ffcc00"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                             </textRuns>
+                                             <filters>
+                                                  <BevelFilter blurX="0" blurY="0" quality="1" angle="44.999253346524966" distance="1.0" highlightColor="#ffffff" shadowAlpha="0.0" shadowColor="#000000" strength="0.62"/>
+                                                  <GlowFilter blurX="6" blurY="6" color="#663300" quality="1" strength="8.42"/>
+                                             </filters>
+                                        </DOMDynamicText>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2" color="#02b2d6">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMDynamicText fontRenderingMode="device" name="generic2_tf" width="148.7" height="15.2" renderAsHTML="true" isSelectable="false">
+                                             <matrix>
+                                                  <Matrix tx="-74.25" ty="-57.75"/>
+                                             </matrix>
+                                             <textRuns>
+                                                  <DOMTextRun>
+                                                       <characters>your alliance is full</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="center" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" letterSpacing="-0.1" lineSpacing="0.0" rightMargin="0.0" size="12" bitmapSize="240" face="Futura Std Medium" fillColor="#000000"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                             </textRuns>
+                                        </DOMDynamicText>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 3" color="#d4af2c">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1151" name="shield_bt" centerPoint3DX="5.5" centerPoint3DY="-20.65">
+                                             <matrix>
+                                                  <Matrix tx="-46.2" ty="-39.2"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="-9"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 4" color="#e0a630">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 92" name="icon" centerPoint3DX="26.2" centerPoint3DY="-75.4">
+                                             <matrix>
+                                                  <Matrix tx="-23.8" ty="-125.4" a="0.480010986328125" d="0.480010986328125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 5" color="#b1abbd">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMDynamicText fontRenderingMode="device" name="generic_tf" width="148.3" height="13.7" renderAsHTML="true" isSelectable="false">
+                                             <matrix>
+                                                  <Matrix tx="-74.25" ty="-73.2"/>
+                                             </matrix>
+                                             <textRuns>
+                                                  <DOMTextRun>
+                                                       <characters>MajorsscoromondelAlliance</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="center" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" letterSpacing="-0.1" lineSpacing="0.0" rightMargin="0.0" size="11" bitmapSize="220" face="Futura Std Condensed ExtBd" fillColor="#663300"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                             </textRuns>
+                                        </DOMDynamicText>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 6" color="#dd95d6">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1146" name="add_bt" centerPoint3DX="75.3" centerPoint3DY="-92.75">
+                                             <matrix>
+                                                  <Matrix tx="52.15" ty="-115.6" a="0.8448944091796875" d="0.8448944091796875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 7" color="#2993fa" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1136" name="panel_mc" centerPoint3DX="-6.2" centerPoint3DY="-79.75">
+                                             <matrix>
+                                                  <Matrix tx="-79.85" ty="-154.25" a="1.085845947265625" d="1.0352630615234375"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <GlowFilter blurX="31" blurY="31" color="#663300" inner="true" quality="1" strength="0.3"/>
+                                                  <GlowFilter blurX="5" blurY="5" color="#663300" quality="1" strength="4.7"/>
+                                                  <GlowFilter blurX="2" blurY="2" color="#ffffff" quality="1" strength="3.79"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

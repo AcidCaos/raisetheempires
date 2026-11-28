@@ -1,0 +1,36 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1942" itemID="6b064680-00000525" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 1942">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#899676" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMDynamicText fontRenderingMode="device" name="title_tf" antiAliasSharpness="0" antiAliasThickness="0" width="223.45" height="16.0" renderAsHTML="true" isSelectable="false" lineType="multiline">
+                                             <matrix>
+                                                  <Matrix tx="2.0" ty="2.0"/>
+                                             </matrix>
+                                             <textRuns>
+                                                  <DOMTextRun>
+                                                       <characters>Battles Completed</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="center" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" letterSpacing="-0.2" lineSpacing="0.0" rightMargin="0.0" size="16" bitmapSize="320" face="CCSmash" fillColor="#fba900"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                             </textRuns>
+                                             <filters>
+                                                  <DropShadowFilter angle="44.999253346524966" blurX="9" blurY="9" color="#ffffcc" distance="1" inner="true" quality="1" strength="0.55"/>
+                                                  <BevelFilter blurX="20" blurY="20" quality="1" angle="259.9991830589993" distance="5.0" highlightColor="#ffffff" shadowColor="#df5f20" strength="1.75"/>
+                                                  <BevelFilter blurX="1" blurY="1" quality="1" angle="89.9993809572637" distance="1.0" highlightColor="#ffffff" shadowColor="#dd6822" strength="0.69"/>
+                                                  <GlowFilter blurX="4" blurY="4" color="#000000" quality="1" strength="10"/>
+                                                  <DropShadowFilter angle="44.999253346524966" blurX="1" blurY="1" color="#000000" distance="3" quality="1" strength="0.34"/>
+                                             </filters>
+                                        </DOMDynamicText>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

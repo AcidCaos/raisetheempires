@@ -1,0 +1,66 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 245" itemID="6b064680-0000014d" lastModified="1795532417" symbolType="graphic">
+     <timeline>
+          <DOMTimeline name="Symbol 245" currentFrame="0">
+               <layers>
+                    <DOMLayer name="Layer 1">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#70000b"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 0 -2060[ 840 -2060 1460 -1440[ 2060 -840 2060 0[ 2060 860 1460 1460[ 840 2060 0 2060[ -860 2060 -1460 1460[ -2060 860 -2060 0[ -2060 -840 -1460 -1440[ -860 -2060 0 -2060"/>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! -1640 -1640[ -2340 -960 -2340 0[ -2340 960 -1640 1660[ -960 2340 0 2340[ 960 2340 1640 1660[ 2340 960 2340 0[ 2340 -960 1640 -1640[ 960 -2320 0 -2320[ -960 -2320 -1640 -1640"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#ffff5b"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 220 -580| 1620 -1620| 580 -240| 2300 20| 580 260| 1620 1660| 220 600| -20 2320| -260 600| -1640 1660| -600 260| -2320 20| -600 -240| -1640 -1620| -260 -580| -20 -2300| 220 -580"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 3">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#c9020b"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! -1560 -1540[ -900 -2180 0 -2180[ 900 -2180 1540 -1540[ 2200 -900 2200 0[ 2200 920 1540 1560[ 900 2200 0 2200[ -900 2200 -1560 1560[ -2200 920 -2200 0[ -2200 -900 -1560 -1540"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

@@ -1,0 +1,43 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1697" itemID="6b064680-0000048e" lastModified="1795532417" linkageClassName="zgame.assets.ui.FriendBar.ContextualMenuVisit" linkageIdentifier="zgame.assets.ui.FriendBar.ContextualMenuVisit" linkageExportForAS="true">
+     <timeline>
+          <DOMTimeline name="Symbol 1697">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#95c970">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1300" name="orangeButton_01" centerPoint3DX="82.05" centerPoint3DY="3.55">
+                                             <matrix>
+                                                  <Matrix tx="27.85" ty="-15.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <DropShadowFilter angle="44.999253346524966" blurX="0" blurY="0" color="#000000" distance="2" quality="1" strength="0.5"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2" color="#e8dde2" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1696" name="frame" centerPoint3DX="69.5" centerPoint3DY="82.0">
+                                             <matrix>
+                                                  <Matrix tx="0.5" ty="52.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

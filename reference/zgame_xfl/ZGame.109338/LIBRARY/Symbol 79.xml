@@ -1,0 +1,33 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 79" itemID="6b064680-000000f3" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 79">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#bdaf9b" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <RadialGradient focalPointRatio="0">
+                                                            <matrix>
+                                                                 <Matrix tx="43.75" ty="43.75" a="0.046295166015625" d="0.046295166015625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#ffcc00" alpha="1.0" ratio="0.0"/>
+                                                            <GradientEntry color="#ffcc00" alpha="0.0" ratio="0.8862745"/>
+                                                       </RadialGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 877 878| 1165 1572[ 1032 1627 875 1627| 875 877| 874 876| 587 1572[ 454 1517 344 1407| 874 876| 872 876| 179 1163[ 124 1031 124 875| 872 875| 179 589[ 234 455 344 344| 875 874| 588 179[ 720 124 875 124| 875 873| 1163 179[ 1296 234 1407 344| 878 873| 1572 586[ 1627 720 1627 875| 876 875| 878 878| 1572 1165[ 1517 1297 1407 1407| 878 878| 877 878"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

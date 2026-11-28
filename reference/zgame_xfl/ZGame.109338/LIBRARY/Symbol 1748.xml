@@ -1,0 +1,62 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1748" itemID="6b064680-000004ae" lastModified="1795532417" symbolType="graphic">
+     <timeline>
+          <DOMTimeline name="Symbol 1748" currentFrame="0">
+               <layers>
+                    <DOMLayer name="Layer 1">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <RadialGradient focalPointRatio="0">
+                                                            <matrix>
+                                                                 <Matrix tx="49.0" ty="107.0" a="0.059814453125" d="-0.05950927734375" b="0.059814453125" c="0.059814453125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#dadde0" ratio="0.14901961"/>
+                                                            <GradientEntry color="#78797e" ratio="0.9490196"/>
+                                                       </RadialGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="2">
+                                                       <RadialGradient focalPointRatio="0">
+                                                            <matrix>
+                                                                 <Matrix tx="113.0" ty="44.0" a="0.05615234375" d="-0.05615234375" b="0.05615234375" c="0.05615234375"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#dadde0" ratio="0.14901961"/>
+                                                            <GradientEntry color="#78797e" ratio="0.9490196"/>
+                                                       </RadialGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="2" fillStyle1="0" strokeStyle="0" edges="! 2820 1500[ 2780 1020 2460 700[ 2120 360 1660 340[ 1200 300 840 580| 2560 2320[ 2840 1960 2820 1500"/>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 360 1620[ 380 2100 720 2420[ 1060 2760 1520 2780[ 2000 2820 2360 2520| 640 800[ 340 1160 360 1620"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#000000"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 2720 460[ 3200 920 3200 1600[ 3200 2260 2720 2720[ 2260 3200 1600 3200[ 920 3200 460 2720[ 0 2260 0 1600[ 0 920 460 460[ 920 0 1600 0[ 2260 0 2720 460"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

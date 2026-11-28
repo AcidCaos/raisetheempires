@@ -1,0 +1,1448 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 97" itemID="6b064680-000000fb" lastModified="1795532417" linkageClassName="PlayerStats_fla.FightMeter_mc_23" linkageIdentifier="PlayerStats_fla.FightMeter_mc_23" linkageExportForAS="true">
+     <timeline>
+          <DOMTimeline name="Symbol 97">
+               <layers>
+                    <DOMLayer name="Labels Layer" color="#fe9fd0">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728" name="minimized" labelType="name">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="1" duration="125" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="126" keyMode="9728" name="maximized" labelType="name">
+                                   <elements/>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Script Layer" color="#df3790">
+                         <frames>
+                              <DOMFrame index="0" duration="125" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="125" keyMode="9728">
+                                   <Actionscript>
+                                        <script>gotoAndPlay("minimized");
+</script>
+                                   </Actionscript>
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="126" keyMode="9728">
+                                   <Actionscript>
+                                        <script>stop();
+</script>
+                                   </Actionscript>
+                                   <elements/>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 3" color="#97affa">
+                         <frames>
+                              <DOMFrame index="0" duration="126" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="126" duration="16" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 96" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 4" color="#f5b0a5">
+                         <frames>
+                              <DOMFrame index="0" duration="126" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 26" centerPoint3DX="54.35" centerPoint3DY="16.85">
+                                             <matrix>
+                                                  <Matrix tx="1.75" ty="7.05" a="0.868865966796875" d="0.9227142333984375"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="126" duration="16" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 26" centerPoint3DX="-14.35" centerPoint3DY="36.55">
+                                             <matrix>
+                                                  <Matrix tx="-66.95" ty="26.75" a="2.3250885009765625" d="8.650131225585938"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 5" color="#9437b7" layerType="mask" locked="true">
+                         <frames>
+                              <DOMFrame index="0" duration="126" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 64" centerPoint3DX="43.2" centerPoint3DY="16.6">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="7.25" a="1.1008453369140625" d="0.9466705322265625"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 6" color="#fa3cab" parentLayerIndex="4" locked="true">
+                         <frames>
+                              <DOMFrame index="0" duration="10" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="37.25">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="28.4"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="10" duration="9" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="37.2">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="28.35"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="19" duration="9" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="37.15">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="28.3"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="28" duration="9" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="37.1">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="28.25"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="37" duration="9" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="37.05">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="28.2"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="46" duration="9" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="37.0">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="28.15"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="55" duration="9" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="36.95">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="28.1"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="64" duration="9" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="36.9">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="28.05"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="73" duration="8" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="36.85">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="28.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="81" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="36.8">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="27.95"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="82" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="32.7">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="23.85"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="83" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="28.55">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="19.7"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="84" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="24.4">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="15.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="85" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="20.25">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="11.4"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="86" duration="5" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="16.1">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="7.25"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="91" duration="4" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="16.05">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="7.2"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="95" duration="4" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="16.0">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="7.15"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="99" duration="4" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="15.95">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="7.1"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="103" duration="4" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="15.9">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="7.05"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="107" duration="4" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="15.85">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="7.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="111" duration="4" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="15.8">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="6.95"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="115" duration="4" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="15.75">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="6.9"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="119" duration="4" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="15.7">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="6.85"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="123" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="15.65">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="6.8"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="124" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="6.7">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="-2.15"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="125" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 76" name="progressbar_mc" centerPoint3DX="47.4" centerPoint3DY="-2.35">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="-11.2"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 7" color="#888bcd" parentLayerIndex="4" locked="true">
+                         <frames>
+                              <DOMFrame index="0" duration="2" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="44.15">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="28.25" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="2" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="44.1">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="28.2" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="3" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="44.05">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="28.15" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="4" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="44.0">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="28.1" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="5" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="43.95">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="28.05" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="6" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="43.9">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="28.0" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="7" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="43.85">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="27.95" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="8" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="43.8">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="27.9" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="9" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="43.75">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="27.85" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="10" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="43.7">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="27.8" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="11" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="43.65">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="27.75" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="12" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="43.6">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="27.7" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="13" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="43.55">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="27.65" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="14" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="43.5">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="27.6" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="15" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="43.45">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="27.55" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="16" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="43.4">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="27.5" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="17" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="43.35">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="27.45" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="18" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="43.3">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="27.4" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="19" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="43.25">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="27.35" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="20" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="43.2">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="27.3" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="21" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="43.15">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="27.25" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="22" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="43.1">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="27.2" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="23" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="43.05">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="27.15" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="24" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="43.0">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="27.1" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="25" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="42.95">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="27.05" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="26" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="42.9">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="27.0" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="27" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="42.85">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="26.95" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="28" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="42.8">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="26.9" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="29" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="42.75">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="26.85" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="30" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="42.7">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="26.8" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="31" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="42.65">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="26.75" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="32" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="42.6">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="26.7" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="33" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="42.55">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="26.65" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="34" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="42.5">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="26.6" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="35" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="42.45">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="26.55" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="36" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="42.4">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="26.5" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="37" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="42.35">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="26.45" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="38" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="38.25">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="22.35" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="39" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="34.1">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="18.2" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="40" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="29.95">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="14.05" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="41" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="25.8">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="9.9" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="42" duration="40" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="21.65">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="5.75" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="82" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="18.15">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="2.25" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="83" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="14.65">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="-1.25" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="84" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="11.15">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="-4.75" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="85" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="7.65">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="-8.25" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="86" duration="40" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="100.15" centerPoint3DY="4.1">
+                                             <matrix>
+                                                  <Matrix tx="4.9" ty="-11.8" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 8" color="#d5c17f" parentLayerIndex="4" locked="true">
+                         <frames>
+                              <DOMFrame index="0" duration="38" keyMode="9728">
+                                   <elements>
+                                        <DOMDynamicText fontRenderingMode="device" name="title_tf" width="87.05" height="13.0" renderAsHTML="true" isSelectable="false">
+                                             <matrix>
+                                                  <Matrix tx="3.5" ty="9.95"/>
+                                             </matrix>
+                                             <textRuns>
+                                                  <DOMTextRun>
+                                                       <characters>Fight Meter</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="center" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" letterSpacing="-0.3" lineSpacing="0.0" rightMargin="0.0" size="11" bitmapSize="220" face="CCSmash Regular" fillColor="#ffcc33"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                             </textRuns>
+                                             <filters>
+                                                  <GlowFilter blurX="3" blurY="3" color="#000000" quality="1" strength="5.04"/>
+                                             </filters>
+                                        </DOMDynamicText>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="38" keyMode="9728">
+                                   <elements>
+                                        <DOMDynamicText fontRenderingMode="device" name="title_tf" width="87.05" height="13.0" renderAsHTML="true" isSelectable="false">
+                                             <matrix>
+                                                  <Matrix tx="3.5" ty="6.4"/>
+                                             </matrix>
+                                             <textRuns>
+                                                  <DOMTextRun>
+                                                       <characters>Fight Meter</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="center" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" letterSpacing="-0.3" lineSpacing="0.0" rightMargin="0.0" size="11" bitmapSize="220" face="CCSmash Regular" fillColor="#ffcc33"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                             </textRuns>
+                                             <filters>
+                                                  <GlowFilter blurX="3" blurY="3" color="#000000" quality="1" strength="5.04"/>
+                                             </filters>
+                                        </DOMDynamicText>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="39" keyMode="9728">
+                                   <elements>
+                                        <DOMDynamicText fontRenderingMode="device" name="title_tf" width="87.05" height="13.0" renderAsHTML="true" isSelectable="false">
+                                             <matrix>
+                                                  <Matrix tx="3.5" ty="2.8"/>
+                                             </matrix>
+                                             <textRuns>
+                                                  <DOMTextRun>
+                                                       <characters>Fight Meter</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="center" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" letterSpacing="-0.3" lineSpacing="0.0" rightMargin="0.0" size="11" bitmapSize="220" face="CCSmash Regular" fillColor="#ffcc33"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                             </textRuns>
+                                             <filters>
+                                                  <GlowFilter blurX="3" blurY="3" color="#000000" quality="1" strength="5.04"/>
+                                             </filters>
+                                        </DOMDynamicText>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="40" keyMode="9728">
+                                   <elements>
+                                        <DOMDynamicText fontRenderingMode="device" name="title_tf" width="87.05" height="13.0" renderAsHTML="true" isSelectable="false">
+                                             <matrix>
+                                                  <Matrix tx="3.5" ty="-0.8"/>
+                                             </matrix>
+                                             <textRuns>
+                                                  <DOMTextRun>
+                                                       <characters>Fight Meter</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="center" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" letterSpacing="-0.3" lineSpacing="0.0" rightMargin="0.0" size="11" bitmapSize="220" face="CCSmash Regular" fillColor="#ffcc33"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                             </textRuns>
+                                             <filters>
+                                                  <GlowFilter blurX="3" blurY="3" color="#000000" quality="1" strength="5.04"/>
+                                             </filters>
+                                        </DOMDynamicText>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="41" keyMode="9728">
+                                   <elements>
+                                        <DOMDynamicText fontRenderingMode="device" name="title_tf" width="87.05" height="13.0" renderAsHTML="true" isSelectable="false">
+                                             <matrix>
+                                                  <Matrix tx="3.5" ty="-4.4"/>
+                                             </matrix>
+                                             <textRuns>
+                                                  <DOMTextRun>
+                                                       <characters>Fight Meter</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="center" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" letterSpacing="-0.3" lineSpacing="0.0" rightMargin="0.0" size="11" bitmapSize="220" face="CCSmash Regular" fillColor="#ffcc33"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                             </textRuns>
+                                             <filters>
+                                                  <GlowFilter blurX="3" blurY="3" color="#000000" quality="1" strength="5.04"/>
+                                             </filters>
+                                        </DOMDynamicText>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="42" duration="84" keyMode="9728">
+                                   <elements>
+                                        <DOMDynamicText fontRenderingMode="device" name="title_tf" width="87.05" height="13.0" renderAsHTML="true" isSelectable="false">
+                                             <matrix>
+                                                  <Matrix tx="3.5" ty="-8.05"/>
+                                             </matrix>
+                                             <textRuns>
+                                                  <DOMTextRun>
+                                                       <characters>Fight Meter</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="center" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" letterSpacing="-0.3" lineSpacing="0.0" rightMargin="0.0" size="11" bitmapSize="220" face="CCSmash Regular" fillColor="#ffcc33"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                             </textRuns>
+                                             <filters>
+                                                  <GlowFilter blurX="3" blurY="3" color="#000000" quality="1" strength="5.04"/>
+                                             </filters>
+                                        </DOMDynamicText>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 9" color="#6fd5d8">
+                         <frames>
+                              <DOMFrame index="0" duration="126" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="126" duration="16" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 70" name="clock_mc" centerPoint3DX="107.75" centerPoint3DY="193.55">
+                                             <matrix>
+                                                  <Matrix tx="12.5" ty="177.65" a="0.4401397705078125" d="0.4402618408203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 10" color="#b8c92a">
+                         <frames>
+                              <DOMFrame index="0" duration="126" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="126" duration="16" keyMode="9728">
+                                   <elements>
+                                        <DOMDynamicText fontRenderingMode="device" name="description3_tf" width="228.4" height="27.5" renderAsHTML="true" isSelectable="false" lineType="multiline">
+                                             <matrix>
+                                                  <Matrix tx="-59.4" ty="118.9"/>
+                                             </matrix>
+                                             <textRuns>
+                                                  <DOMTextRun>
+                                                       <characters>Here is the space for describing the concept</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="left" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" lineSpacing="0.0" rightMargin="0.0" size="12" bitmapSize="240" face="Futura Std Heavy" fillColor="#ffff99"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                                  <DOMTextRun>
+                                                       <characters/>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="left" rotation="true" indent="0.0" leftMargin="0.0" autoKern="false" lineSpacing="0.0" rightMargin="0.0" size="0" bitmapSize="0" face="Futura Std Heavy"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                                  <DOMTextRun>
+                                                       <characters>Here is the space for describing the concept</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="left" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" lineSpacing="0.0" rightMargin="0.0" size="12" bitmapSize="240" face="Futura Std Heavy" fillColor="#ffff99"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                             </textRuns>
+                                        </DOMDynamicText>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 11" color="#9e908b">
+                         <frames>
+                              <DOMFrame index="0" duration="126" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="126" duration="16" keyMode="9728">
+                                   <elements>
+                                        <DOMDynamicText fontRenderingMode="device" name="description2_tf" width="228.4" height="27.5" renderAsHTML="true" isSelectable="false" lineType="multiline">
+                                             <matrix>
+                                                  <Matrix tx="-59.4" ty="81.8"/>
+                                             </matrix>
+                                             <textRuns>
+                                                  <DOMTextRun>
+                                                       <characters>Here is the space for describing the concept</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="left" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" lineSpacing="0.0" rightMargin="0.0" size="12" bitmapSize="240" face="Futura Std Heavy" fillColor="#ffff99"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                                  <DOMTextRun>
+                                                       <characters/>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="left" rotation="true" indent="0.0" leftMargin="0.0" autoKern="false" lineSpacing="0.0" rightMargin="0.0" size="0" bitmapSize="0" face="Futura Std Heavy"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                                  <DOMTextRun>
+                                                       <characters>Here is the space for describing the concept</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="left" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" lineSpacing="0.0" rightMargin="0.0" size="12" bitmapSize="240" face="Futura Std Heavy" fillColor="#ffff99"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                             </textRuns>
+                                        </DOMDynamicText>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 12" color="#fb1081">
+                         <frames>
+                              <DOMFrame index="0" duration="126" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="126" duration="16" keyMode="9728">
+                                   <elements>
+                                        <DOMDynamicText fontRenderingMode="device" name="description_tf" width="229.9" height="39.0" renderAsHTML="true" isSelectable="false" lineType="multiline">
+                                             <matrix>
+                                                  <Matrix tx="-59.4" ty="32.7"/>
+                                             </matrix>
+                                             <textRuns>
+                                                  <DOMTextRun>
+                                                       <characters>Here is the space for describing the concept</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="left" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" lineSpacing="0.0" rightMargin="0.0" size="12" bitmapSize="240" face="Futura Std Heavy" fillColor="#ffff99"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                                  <DOMTextRun>
+                                                       <characters/>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="left" rotation="true" indent="0.0" leftMargin="0.0" autoKern="false" lineSpacing="0.0" rightMargin="0.0" size="0" bitmapSize="0" face="Futura Std Heavy"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                                  <DOMTextRun>
+                                                       <characters>Here is the space for describing the concept</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="left" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" lineSpacing="0.0" rightMargin="0.0" size="12" bitmapSize="240" face="Futura Std Heavy" fillColor="#ffff99"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                                  <DOMTextRun>
+                                                       <characters/>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="left" rotation="true" indent="0.0" leftMargin="0.0" autoKern="false" lineSpacing="0.0" rightMargin="0.0" size="0" bitmapSize="0" face="Futura Std Heavy"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                                  <DOMTextRun>
+                                                       <characters>Here is the space for describing the concep</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="left" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" lineSpacing="0.0" rightMargin="0.0" size="12" bitmapSize="240" face="Futura Std Heavy" fillColor="#ffff99"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                             </textRuns>
+                                        </DOMDynamicText>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 13" color="#819898">
+                         <frames>
+                              <DOMFrame index="0" duration="126" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="126" duration="16" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 92" name="icon" centerPoint3DX="-59.15" centerPoint3DY="62.5">
+                                             <matrix>
+                                                  <Matrix tx="-109.15" ty="12.5" a="0.480010986328125" d="0.480010986328125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 14" color="#becffa">
+                         <frames>
+                              <DOMFrame index="0" duration="126" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="126" duration="16" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 88" name="progressbar_mc" centerPoint3DX="53.75" centerPoint3DY="164.45">
+                                             <matrix>
+                                                  <Matrix tx="-58.75" ty="151.4"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <GlowFilter blurX="3" blurY="3" color="#ffffff" quality="1" strength="4.22"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 15" color="#55b1e0">
+                         <frames>
+                              <DOMFrame index="0" duration="126" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="126" duration="16" keyMode="9728">
+                                   <elements>
+                                        <DOMDynamicText fontRenderingMode="device" name="title_tf" width="230.75" height="18.0" renderAsHTML="true" isSelectable="false">
+                                             <matrix>
+                                                  <Matrix tx="-60.7" ty="5.75"/>
+                                             </matrix>
+                                             <textRuns>
+                                                  <DOMTextRun>
+                                                       <characters>Fight Meter</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="center" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" letterSpacing="-0.3" lineSpacing="0.0" rightMargin="0.0" size="18" bitmapSize="360" face="CCSmash Regular" fillColor="#ffcc33"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                             </textRuns>
+                                             <filters>
+                                                  <GlowFilter blurX="3" blurY="3" color="#000000" quality="1" strength="5.04"/>
+                                             </filters>
+                                        </DOMDynamicText>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 16" color="#d6ef24">
+                         <frames>
+                              <DOMFrame index="0" duration="126" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 64" centerPoint3DX="43.2" centerPoint3DY="16.6">
+                                             <matrix>
+                                                  <Matrix tx="1.6" ty="7.25" a="1.1008453369140625" d="0.9466705322265625"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="-100" contrast="-99" saturation="0" hue="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="126" duration="16" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 64" centerPoint3DX="-25.3" centerPoint3DY="35.6">
+                                             <matrix>
+                                                  <Matrix tx="-66.9" ty="26.25" a="2.9371185302734375" d="9.090438842773438"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="14" contrast="-92" saturation="0" hue="0"/>
+                                                  <GlowFilter blurX="66" blurY="66" color="#000000" inner="true" quality="1" strength="0.89"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 17" color="#a86b8f">
+                         <frames>
+                              <DOMFrame index="0" duration="126" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 64" centerPoint3DX="41.6" centerPoint3DY="9.35">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0" a="1.1441497802734375" d="1.4144439697265625"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <GlowFilter blurX="3" blurY="3" color="#666666" quality="1" strength="6.23"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="126" duration="16" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 64" centerPoint3DX="-29.4" centerPoint3DY="9.35">
+                                             <matrix>
+                                                  <Matrix tx="-71.0" ty="0.0" a="3.029754638671875" d="10.695816040039062"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <GlowFilter blurX="3" blurY="3" color="#666666" quality="1" strength="6.23"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 18" color="#dfa61b">
+                         <frames>
+                              <DOMFrame index="0" duration="126" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="126" duration="16" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 81" name="starburst_mc" centerPoint3DX="-30.1" centerPoint3DY="89.15">
+                                             <matrix>
+                                                  <Matrix tx="-83.15" ty="36.1" a="0.71697998046875" d="0.71697998046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="-8" contrast="0" saturation="0" hue="-27"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 19" color="#8d7bfa" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" duration="126" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="126" duration="16" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-83.15" ty="35.6" a="0.009765625" d="0.0116729736328125" b="0.0232391357421875" c="-0.0277557373046875"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#333333" alpha="1.0" ratio="0.0"/>
+                                                            <GradientEntry color="#000000" alpha="1.0" ratio="0.1764706"/>
+                                                            <GradientEntry color="#333333" alpha="1.0" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="1.0" scaleMode="normal">
+                                                            <fill>
+                                                                 <SolidColor color="#666666"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="1" edges="! -1033 732[ -1033 937 -1178 1081[ -1322 1226 -1527 1226[ -1732 1226 -1877 1081[ -2021 937 -2021 732[ -2021 527 -1877 382[ -1732 238 -1527 238[ -1322 238 -1178 382[ -1033 527 -1033 732"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

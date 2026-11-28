@@ -1,0 +1,56 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1956" itemID="6b064680-0000052f" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 1956">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#8da8db">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1952" centerPoint3DX="94.0" centerPoint3DY="93.7">
+                                             <matrix>
+                                                  <Matrix tx="44.55" ty="44.25" a="0.24554443359375" d="0.24554443359375"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2" color="#9ccf7e">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1955" centerPoint3DX="114.15" centerPoint3DY="122.0">
+                                             <matrix>
+                                                  <Matrix tx="64.7" ty="72.55" a="-0.446319580078125" d="-0.446319580078125" b="-0.1195831298828125" c="0.1195831298828125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 3" color="#b0d443" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1952" centerPoint3DX="75.7" centerPoint3DY="75.55">
+                                             <matrix>
+                                                  <Matrix tx="26.25" ty="26.1" a="0.7655487060546875" d="0.7655487060546875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

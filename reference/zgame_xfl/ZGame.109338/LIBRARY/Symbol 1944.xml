@@ -1,0 +1,24 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1944" itemID="6b064680-00000527" lastModified="1795532417" linkageClassName="villainBubble" linkageIdentifier="villainBubble" linkageExportForAS="true">
+     <timeline>
+          <DOMTimeline name="Symbol 1944">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#edaa10" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 92" name="icon" centerPoint3DX="-1.4" centerPoint3DY="-70.5">
+                                             <matrix>
+                                                  <Matrix tx="-51.4" ty="-120.5" a="0.899993896484375" d="0.899993896484375"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

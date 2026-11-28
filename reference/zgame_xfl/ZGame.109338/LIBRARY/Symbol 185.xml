@@ -1,0 +1,27 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 185" itemID="6b064680-00000128" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 185">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#48fd53" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#9966ff"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 2000 294[ 2000 327 1977 351[ 1953 374 1920 374| 80 374[ 47 374 24 351[ 0 327 0 294| 0 80[ 0 47 24 24[ 47 0 80 0| 1920 0[ 1953 0 1977 24[ 2000 47 2000 80| 2000 294"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

@@ -1,0 +1,46 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 619" itemID="6b064680-0000023f" lastModified="1795532417" symbolType="graphic">
+     <timeline>
+          <DOMTimeline name="Symbol 619" currentFrame="0">
+               <layers>
+                    <DOMLayer name="Layer 1">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#f0b64e" alpha="0.46666667"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 652 -1124| 671 -1132| 681 -1150| 678 -1171| 664 -1185[ 482 -1279 270 -1300[ 60 -1322 -416 -1260[ -870 -1198 -1122 -1232[ -1518 -1282 -1850 -1560[ -2011 -1694 -2183 -1775| -2205 -1778| -2224 -1764[ -2231 -1755 -2230 -1744| -2054 -25[ -2053 -11 -2042 -2[ -2032 7 -2019 5[ -1876 -8 -1727 10[ -1297 59 -920 -133[ -687 -251 -325 -573[ 40 -897 224 -999[ 430 -1112 652 -1124"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#e37520" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 614 -508[ 823 -596 1035 -587[ 879 -688 692 -727[ 501 -766 58 -753[ -373 -739 -606 -795[ -977 -882 -1264 -1176[ -1398 -1312 -1547 -1403| -1547 207[ -1411 208 -1272 239[ -886 325 -527 185[ -302 98 60 -163[ 432 -431 614 -508"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

@@ -1,0 +1,46 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1586" itemID="6b064680-00000458" lastModified="1795532417" scaleGridLeft="-78.85" scaleGridRight="79.1" scaleGridTop="-93" scaleGridBottom="-27.15">
+     <timeline>
+          <DOMTimeline name="Symbol 1586">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#aa5bd1" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#fcfbf8" alpha="1.0"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="2">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-1.3" ty="-23.7" a="1.52587890625E-5" d="0.0" b="-0.0302734375" c="0.05670166015625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#ffffff" alpha="1.0" ratio="0.0"/>
+                                                            <GradientEntry color="#f0e9dc" alpha="1.0" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="2.0" pixelHinting="true" scaleMode="normal">
+                                                            <fill>
+                                                                 <SolidColor color="#6598ff"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="2" fillStyle1="0" strokeStyle="1" edges="! -1803 -941| -1803 -542| -1804 -392[ -1804 -252 -1664 -252| -1578 -252| -133 -252| -6 5| 120 -252| 1583 -252| 1649 -252[ 1789 -252 1789 -392| 1790 -542| 1790 -941"/>
+                                                  <Edge fillStyle0="2" fillStyle1="1" strokeStyle="0" edges="! 1790 -941| 1583 -941| -1578 -941| -1803 -941"/>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="1" edges="! -1803 -941| -1803 -1861| -1803 -2260[ -1803 -2400 -1663 -2400| -1578 -2400| 1583 -2400| 1650 -2400[ 1790 -2400 1790 -2260| 1790 -1861| 1790 -941"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

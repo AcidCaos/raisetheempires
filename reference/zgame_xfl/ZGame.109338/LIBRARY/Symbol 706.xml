@@ -1,0 +1,189 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 706" itemID="6b064680-0000025e" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 706">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#6eb392" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 705" centerPoint3DX="10.3" centerPoint3DY="10.3">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <BlurFilter blurX="5" blurY="5" quality="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="1" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 705" centerPoint3DX="10.3" centerPoint3DY="10.3">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0" a="1.4005889892578125" d="1.4005889892578125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.87109375"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="6.3333282470703125" blurY="6.3333282470703125" quality="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="2" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 705" centerPoint3DX="10.3" centerPoint3DY="10.3">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0" a="1.8011932373046875" d="1.8011932373046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.73828125"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="7.666656494140625" blurY="7.666656494140625" quality="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="3" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 705" centerPoint3DX="10.3" centerPoint3DY="10.3">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0" a="2.2017974853515625" d="2.2017974853515625"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.609375"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="8.999984741210938" blurY="8.999984741210938" quality="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="4" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 705" centerPoint3DX="10.3" centerPoint3DY="10.3">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0" a="2.6024017333984375" d="2.6024017333984375"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.48046875"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="10.333328247070312" blurY="10.333328247070312" quality="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="5" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 705" centerPoint3DX="10.3" centerPoint3DY="10.3">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0" a="3.0030059814453125" d="3.0030059814453125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.3515625"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="11.666656494140625" blurY="11.666656494140625" quality="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="6" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 705" centerPoint3DX="10.3" centerPoint3DY="10.3">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0" a="3.403594970703125" d="3.403594970703125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.21875"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="13" blurY="13" quality="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="7" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 705" centerPoint3DX="10.3" centerPoint3DY="10.3">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0" a="3.403594970703125" d="3.403594970703125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.140625"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="13" blurY="13" quality="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="8" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 705" centerPoint3DX="10.3" centerPoint3DY="10.3">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0" a="3.403594970703125" d="3.403594970703125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.0703125"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="13" blurY="13" quality="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="9" duration="11" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 705" centerPoint3DX="10.3" centerPoint3DY="10.3">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0" a="3.403594970703125" d="3.403594970703125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.0"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="13" blurY="13" quality="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

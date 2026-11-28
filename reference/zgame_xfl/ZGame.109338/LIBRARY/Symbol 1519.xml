@@ -1,0 +1,27 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1519" itemID="6b064680-0000042e" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 1519">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#5fe24d" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#ffffff"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 2968 58[ 2943 81 2911 81| 81 81[ 47 81 24 58[ 1 35 0 3| 0 41[ 0 74 24 98[ 46 122 81 122| 2911 122[ 2944 122 2968 98[ 2992 74 2992 41| 2992 3[ 2991 35 2968 58"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

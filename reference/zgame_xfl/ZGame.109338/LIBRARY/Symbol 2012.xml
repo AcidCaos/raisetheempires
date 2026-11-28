@@ -1,0 +1,76 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 2012" itemID="6b064680-0000054f" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 2012">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#9ec7db">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 2004" centerPoint3DX="144.85" centerPoint3DY="44.05">
+                                             <matrix>
+                                                  <Matrix tx="14.1" ty="29.3" a="0.87762451171875" d="0.982879638671875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <DropShadowFilter angle="101.99953155535586" blurX="5" blurY="5" color="#000000" distance="5" inner="true" knockout="true" quality="1" strength="0.64"/>
+                                                  <BlurFilter blurX="30" blurY="0" quality="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2" color="#e807db">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMDynamicText fontRenderingMode="device" name="title_tf" width="250.0" height="16.0" renderAsHTML="true" isSelectable="false" lineType="multiline">
+                                             <matrix>
+                                                  <Matrix tx="3.85" ty="6.75"/>
+                                             </matrix>
+                                             <textRuns>
+                                                  <DOMTextRun>
+                                                       <characters>Battles Completed</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="center" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" letterSpacing="-0.2" lineSpacing="0.0" rightMargin="0.0" size="16" bitmapSize="320" face="CCSmash" fillColor="#ffffff"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                             </textRuns>
+                                             <filters>
+                                                  <DropShadowFilter angle="44.999253346524966" blurX="9" blurY="9" color="#666666" distance="1" inner="true" quality="1" strength="0.55"/>
+                                                  <BevelFilter blurX="20" blurY="20" quality="1" angle="259.9991830589993" distance="5.0" highlightColor="#ffffff" shadowColor="#333333" strength="1.75"/>
+                                                  <BevelFilter blurX="1" blurY="1" quality="1" angle="89.9993809572637" distance="1.0" highlightColor="#ffffff" shadowColor="#000000" strength="0.69"/>
+                                                  <GlowFilter blurX="4" blurY="4" color="#000000" quality="1" strength="4"/>
+                                                  <DropShadowFilter angle="44.999253346524966" blurX="1" blurY="1" color="#666666" distance="3" quality="1" strength="0.34"/>
+                                             </filters>
+                                        </DOMDynamicText>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 3" color="#31dd97" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 2003" centerPoint3DX="144.85" centerPoint3DY="14.75">
+                                             <matrix>
+                                                  <Matrix tx="14.1" ty="0.0" a="0.87762451171875" d="1.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <DropShadowFilter angle="44.999253346524966" blurX="5" blurY="5" color="#000000" distance="5" inner="true" quality="1" strength="1"/>
+                                                  <BlurFilter blurX="30" blurY="0" quality="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

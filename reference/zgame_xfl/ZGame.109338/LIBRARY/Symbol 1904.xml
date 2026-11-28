@@ -1,0 +1,53 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1904" itemID="6b064680-0000050e" lastModified="1795532417" symbolType="graphic">
+     <timeline>
+          <DOMTimeline name="Symbol 1904" currentFrame="0">
+               <layers>
+                    <DOMLayer name="Layer 1">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#663300" alpha="0.5019608"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 2840 -25260| -1680 -25260[ -4300 -25260 -6380 -23220[ -8120 -21540 -8620 -19260[ -8180 -18240 -6640 -18240| 6400 -18240[ 8100 -18240 8460 -19480[ 8380 -21620 7100 -23220[ 5480 -25260 2840 -25260"/>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 680 -26120[ -1260 -26120 -2480 -27640[ -3660 -29160 -3440 -31280[ -3200 -33420 -1660 -34960| -320 -35940| 3880 -35940[ 4520 -35580 5020 -34960[ 6240 -33420 6000 -31280[ 5740 -29160 4200 -27640[ 2620 -26120 680 -26120"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-5.0" ty="-1320.0" a="0.0" d="0.0" b="0.40283203125" c="-0.59814453125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#f0c17d" alpha="0.5019608" ratio="0.0"/>
+                                                            <GradientEntry color="#f8efdc" alpha="0.5019608" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 8860 -36440| 9040 -36280| 9040 -36260[ 9700 -35660 9700 -34700| 9700 -19500[ 9700 -18580 9060 -17940[ 8420 -17300 7500 -17300| -7700 -17300[ -8640 -17300 -9240 -17960| -9260 -17960[ -9900 -18580 -9900 -19500| -9900 -34700[ -9900 -35620 -9260 -36260[ -8620 -36900 -7700 -36900| 7500 -36900[ 8280 -36900 8860 -36440"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

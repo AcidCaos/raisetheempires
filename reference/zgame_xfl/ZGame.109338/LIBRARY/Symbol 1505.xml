@@ -1,0 +1,48 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1505" itemID="6b064680-00000424" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 1505">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#efa13e">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMDynamicText fontRenderingMode="device" name="number_tf" width="61.150000000000006" height="52.75" renderAsHTML="true" isSelectable="false">
+                                             <matrix>
+                                                  <Matrix tx="12.1" ty="25.0"/>
+                                             </matrix>
+                                             <textRuns>
+                                                  <DOMTextRun>
+                                                       <characters>11</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="center" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" lineSpacing="0.0" rightMargin="0.0" size="36" bitmapSize="720" face="Futura Std Heavy" fillColor="#ffffff"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                             </textRuns>
+                                        </DOMDynamicText>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2" color="#be91ce" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#00cc00"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 1620 909| 1697 1022| 1583 1098| 1630 1227| 1500 1271| 1514 1407| 1377 1418| 1356 1554| 1221 1530| 1167 1656| 1042 1600| 959 1709| 852 1623| 744 1708| 661 1598| 536 1653| 483 1527| 348 1549| 329 1413| 192 1401| 207 1265| 78 1219| 126 1091| 12 1014| 91 902| 0 799| 104 710| 41 588| 164 528| 134 394| 268 366| 271 229| 408 236| 446 104| 577 144| 646 26| 763 97| 860 0| 955 98| 1073 28| 1141 147| 1272 108| 1309 240| 1446 235| 1448 372| 1582 402| 1550 535| 1673 597| 1608 718| 1712 808| 1620 909"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

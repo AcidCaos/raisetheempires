@@ -1,0 +1,1895 @@
+== displays/dialogs/PU_Speech.swf
+  ROOT window_mc [DefineSpriteTag 24]
+    porthole_mc [Sprite 6]
+      #4 [Shape4 5]
+    scarlett_mc [Sprite 10]
+      #1 [Shape 7]
+      #2 [Shape 9]
+    villain_mc [Sprite 11]
+      villainloader_mc [Sprite 4]
+        #1 [Sprite 2]
+    speechBubble_mc [Sprite 13]
+      #1 [Shape4 12]
+    exit_bt [Sprite 20]
+      #1 [Sprite 17]
+        #2 [Shape4 14]
+        #3 [Sprite 16]
+      generic_tf [EditText 19]  TEXT CCSmash 20.0 "generic_tf"
+    generic_tf [EditText 22]  TEXT Futura Std Medium 16.0 "generic_tf"
+    center_mc [Sprite 23]
+== displays/dialogs/PU_QuestManager.swf
+  ROOT #1 [DefineSpriteTag 153]
+    panel_mc [Sprite 76]
+      #8 [Shape4 75]
+    #10 [Sprite 78]
+      #1 [Shape4 77]
+    #12 [Shape 79]
+    #13 [Sprite 78]
+      #1 [Shape4 77]
+    #15 [Shape 80]
+    #16 [Sprite 85]
+      #1 [Sprite 82]
+        #1 [Shape 81]
+      #3 [Sprite 84]
+        #1 [Shape 83]
+    #20 [Shape 86]
+    uiloader_mc [Sprite 21]
+      #1 [Sprite 19]
+        #1 [Shape 18]
+    speechBubble_mc [Sprite 88]
+      #1 [Shape4 87]
+    requirement1_mc [Sprite 101]
+      #1 [Sprite 90]
+        #2 [Shape4 89]
+      #4 [Shape3 91]
+      icon_mc [Sprite 21]
+        #1 [Sprite 19]
+      name_tf [EditText 93]  TEXT Futura Std Medium 12.0 "Graduate high school\nGraduate high school"
+      progress_tf [EditText 94]  TEXT CCSmash 16.0 "(0/1)"
+      accept_bt [Sprite 74]
+        #1 [Sprite 39]
+        generic_tf [EditText 73]  TEXT CCSmash 12.0 "Buy for 99"
+        #6 [Shape 43]
+      aqaccept_bt [Sprite 72]
+        #1 [Sprite 39]
+        generic_tf [EditText 71]  TEXT CCSmash 12.0 "Accept"
+      accept_bt2 [Sprite 70]
+        #1 [Sprite 39]
+        generic_tf [EditText 68]  TEXT CCSmash 12.0 "Buy for 99"
+        #6 [Shape 43]
+        discount_tf [EditText 69]  TEXT CCSmash 12.0 "40% off"
+      invite_bt [Sprite 67]
+        #1 [Sprite 39]
+        generic_tf [EditText 66]  TEXT CCSmash 12.0 "Invite"
+      ask_bt [Sprite 65]
+        #1 [Sprite 60]
+        generic_tf [EditText 61]  TEXT CCSmash 12.0 "Ask for parts"
+        checklistIcon_mc [Sprite 64]
+      check_mc [Sprite 100]
+        #1 [Shape4 95]
+        #2 [Sprite 97]
+        #5 [Sprite 99]
+    requirement2_mc [Sprite 101]
+      #1 [Sprite 90]
+        #2 [Shape4 89]
+      #4 [Shape3 91]
+      icon_mc [Sprite 21]
+        #1 [Sprite 19]
+      name_tf [EditText 93]  TEXT Futura Std Medium 12.0 "Graduate high school\nGraduate high school"
+      progress_tf [EditText 94]  TEXT CCSmash 16.0 "(0/1)"
+      accept_bt [Sprite 74]
+        #1 [Sprite 39]
+        generic_tf [EditText 73]  TEXT CCSmash 12.0 "Buy for 99"
+        #6 [Shape 43]
+      aqaccept_bt [Sprite 72]
+        #1 [Sprite 39]
+        generic_tf [EditText 71]  TEXT CCSmash 12.0 "Accept"
+      accept_bt2 [Sprite 70]
+        #1 [Sprite 39]
+        generic_tf [EditText 68]  TEXT CCSmash 12.0 "Buy for 99"
+        #6 [Shape 43]
+        discount_tf [EditText 69]  TEXT CCSmash 12.0 "40% off"
+      invite_bt [Sprite 67]
+        #1 [Sprite 39]
+        generic_tf [EditText 66]  TEXT CCSmash 12.0 "Invite"
+      ask_bt [Sprite 65]
+        #1 [Sprite 60]
+        generic_tf [EditText 61]  TEXT CCSmash 12.0 "Ask for parts"
+        checklistIcon_mc [Sprite 64]
+      check_mc [Sprite 100]
+        #1 [Shape4 95]
+        #2 [Sprite 97]
+        #5 [Sprite 99]
+    requirement3_mc [Sprite 101]
+      #1 [Sprite 90]
+        #2 [Shape4 89]
+      #4 [Shape3 91]
+      icon_mc [Sprite 21]
+        #1 [Sprite 19]
+      name_tf [EditText 93]  TEXT Futura Std Medium 12.0 "Graduate high school\nGraduate high school"
+      progress_tf [EditText 94]  TEXT CCSmash 16.0 "(0/1)"
+      accept_bt [Sprite 74]
+        #1 [Sprite 39]
+        generic_tf [EditText 73]  TEXT CCSmash 12.0 "Buy for 99"
+        #6 [Shape 43]
+      aqaccept_bt [Sprite 72]
+        #1 [Sprite 39]
+        generic_tf [EditText 71]  TEXT CCSmash 12.0 "Accept"
+      accept_bt2 [Sprite 70]
+        #1 [Sprite 39]
+        generic_tf [EditText 68]  TEXT CCSmash 12.0 "Buy for 99"
+        #6 [Shape 43]
+        discount_tf [EditText 69]  TEXT CCSmash 12.0 "40% off"
+      invite_bt [Sprite 67]
+        #1 [Sprite 39]
+        generic_tf [EditText 66]  TEXT CCSmash 12.0 "Invite"
+      ask_bt [Sprite 65]
+        #1 [Sprite 60]
+        generic_tf [EditText 61]  TEXT CCSmash 12.0 "Ask for parts"
+        checklistIcon_mc [Sprite 64]
+      check_mc [Sprite 100]
+        #1 [Shape4 95]
+        #2 [Sprite 97]
+        #5 [Sprite 99]
+    rewards_four [Sprite 110]
+      rewardCard_01 [Sprite 109]
+        icon [Sprite 21]
+        value_tf [EditText 102]  TEXT CCSmash 14.0 "+nnnnnnn"
+        strength_mc [Sprite 107]
+        title_tf [EditText 108]  TEXT Futura Std Extra Bold Condensed 11.0 "long long name of unit"
+      rewardCard_02 [Sprite 109]
+        icon [Sprite 21]
+        value_tf [EditText 102]  TEXT CCSmash 14.0 "+nnnnnnn"
+        strength_mc [Sprite 107]
+        title_tf [EditText 108]  TEXT Futura Std Extra Bold Condensed 11.0 "long long name of unit"
+      rewardCard_03 [Sprite 109]
+        icon [Sprite 21]
+        value_tf [EditText 102]  TEXT CCSmash 14.0 "+nnnnnnn"
+        strength_mc [Sprite 107]
+        title_tf [EditText 108]  TEXT Futura Std Extra Bold Condensed 11.0 "long long name of unit"
+      rewardCard_04 [Sprite 109]
+        icon [Sprite 21]
+        value_tf [EditText 102]  TEXT CCSmash 14.0 "+nnnnnnn"
+        strength_mc [Sprite 107]
+        title_tf [EditText 108]  TEXT Futura Std Extra Bold Condensed 11.0 "long long name of unit"
+    rewards_odd [Sprite 111]
+      rewardCard_01 [Sprite 109]
+        icon [Sprite 21]
+        value_tf [EditText 102]  TEXT CCSmash 14.0 "+nnnnnnn"
+        strength_mc [Sprite 107]
+        title_tf [EditText 108]  TEXT Futura Std Extra Bold Condensed 11.0 "long long name of unit"
+      rewardCard_02 [Sprite 109]
+        icon [Sprite 21]
+        value_tf [EditText 102]  TEXT CCSmash 14.0 "+nnnnnnn"
+        strength_mc [Sprite 107]
+        title_tf [EditText 108]  TEXT Futura Std Extra Bold Condensed 11.0 "long long name of unit"
+      rewardCard_03 [Sprite 109]
+        icon [Sprite 21]
+        value_tf [EditText 102]  TEXT CCSmash 14.0 "+nnnnnnn"
+        strength_mc [Sprite 107]
+        title_tf [EditText 108]  TEXT Futura Std Extra Bold Condensed 11.0 "long long name of unit"
+    rewards_even [Sprite 112]
+      rewardCard_01 [Sprite 109]
+        icon [Sprite 21]
+        value_tf [EditText 102]  TEXT CCSmash 14.0 "+nnnnnnn"
+        strength_mc [Sprite 107]
+        title_tf [EditText 108]  TEXT Futura Std Extra Bold Condensed 11.0 "long long name of unit"
+      rewardCard_02 [Sprite 109]
+        icon [Sprite 21]
+        value_tf [EditText 102]  TEXT CCSmash 14.0 "+nnnnnnn"
+        strength_mc [Sprite 107]
+        title_tf [EditText 108]  TEXT Futura Std Extra Bold Condensed 11.0 "long long name of unit"
+    title_tf [EditText 113]  TEXT CCSmash 16.0 "Meine Quests"
+    up_mc [Sprite 58]
+      #1 [Sprite 46]
+        #3 [Shape3 45]
+      #6 [Shape4 56]
+    down_mc [Sprite 55]
+      #1 [Sprite 46]
+        #3 [Shape3 45]
+      #6 [Shape4 53]
+    pageUp_mc [Sprite 52]
+      #1 [Sprite 46]
+        #3 [Shape3 45]
+      #8 [Shape4 50]
+    pageDown_mc [Sprite 49]
+      #1 [Sprite 46]
+        #3 [Shape3 45]
+      #8 [Shape4 47]
+    popupBox_tf [EditText 115]  TEXT Futura Std Medium 14.0 "HINT: You may need to increase your population to "
+    anchor_mc [Sprite 116]
+    limited_mc [Sprite 141]
+      clock_mc [Sprite 139]
+        #3 [Shape4 117]
+        #4 [Sprite 119]
+        #6 [Sprite 119]
+        #8 [Sprite 119]
+        #10 [Sprite 119]
+        #12 [Sprite 119]
+        #14 [Sprite 119]
+        #16 [Sprite 119]
+        #18 [Sprite 119]
+        #27 [Shape2 120]
+        #28 [Sprite 119]
+        #30 [Sprite 119]
+        #32 [Sprite 119]
+        #34 [Sprite 119]
+        #36 [Sprite 119]
+        #38 [Sprite 119]
+        #40 [Sprite 119]
+        #42 [Sprite 119]
+        #44 [Shape 121]
+        num_tf5_red [EditText 122]  TEXT Futura Std Medium 20.0 "0"
+        num_tf6_red [EditText 123]  TEXT Futura Std Medium 20.0 "0"
+        num_tf7_red [EditText 124]  TEXT Futura Std Medium 20.0 "0"
+        num_tf8_red [EditText 125]  TEXT Futura Std Medium 20.0 "0"
+        num_tf3_red [EditText 126]  TEXT Futura Std Medium 20.0 "0"
+        num_tf4_red [EditText 127]  TEXT Futura Std Medium 20.0 "0"
+        num_tf1_red [EditText 128]  TEXT Futura Std Medium 20.0 "0"
+        num_tf2_red [EditText 129]  TEXT Futura Std Medium 20.0 "0"
+        num_tf5 [EditText 130]  TEXT Futura Std Medium 20.0 "0"
+        num_tf6 [EditText 131]  TEXT Futura Std Medium 20.0 "0"
+        num_tf7 [EditText 132]  TEXT Futura Std Medium 20.0 "0"
+        num_tf8 [EditText 133]  TEXT Futura Std Medium 20.0 "0"
+        num_tf3 [EditText 134]  TEXT Futura Std Medium 20.0 "0"
+        num_tf4 [EditText 135]  TEXT Futura Std Medium 20.0 "0"
+        num_tf1 [EditText 136]  TEXT Futura Std Medium 20.0 "0"
+        num_tf2 [EditText 137]  TEXT Futura Std Medium 20.0 "0"
+        #61 [Shape4 138]
+      time_tf [EditText 140]  TEXT CCSmash 14.0 "***Limited Time Quest!"
+    header_tf [EditText 142]  TEXT CCSmash 18.0 "Quest Name Goes Here"
+    rewards_tf [EditText 143]  TEXT CCSmash 16.0 "Rewards"
+    skip_btn [Sprite 44]
+      #1 [Sprite 39]
+        #3 [Shape4 38]
+      generic_tf [EditText 41]  TEXT CCSmash 14.0 "Buy time for 999"
+      #6 [Shape 43]
+    timeOutMask_mc [Sprite 146]
+      #1 [Shape3 144]
+      skip_btn [Sprite 44]
+        #1 [Sprite 39]
+        generic_tf [EditText 41]  TEXT CCSmash 14.0 "Buy time for 999"
+        #6 [Shape 43]
+      timeOut_tf [EditText 145]  TEXT CCSmash 32.0 "Out of time"
+    exit_bt [Button2 152]
+== displays/dialogs/PU_Quests.swf
+  ROOT quest03 [DefineSpriteTag 90]
+    panel [Sprite 2]
+      #4 [Shape4 1]
+    #6 [Sprite 4]
+      #2 [Shape4 3]
+    #9 [Sprite 4]
+      #2 [Shape4 3]
+    title_tf [EditText 84]  TEXT CCSmash Regular 24.0 "FIGHT TO THE FINISH!"
+    popupBox_tf [EditText 85]  TEXT Futura Std Medium 14.0 "There is a thin line between being a heroand being"
+    exit_bt [Button2 40]
+    requirement1_mc [Sprite 67]
+      #2 [Shape4 47]
+      name_tf [EditText 48]  TEXT Futura Std Medium 16.0 "Defeat enemy forces."
+      progress_tf [EditText 49]  TEXT CCSmash Regular 16.0 "9999/9999"
+      icon_mc [Sprite 9]
+        #1 [Sprite 7]
+      accept_bt [Sprite 53]
+        #1 [Sprite 32]
+        generic_tf [EditText 50]  TEXT CCSmash Regular 16.0 "To Finish 999"
+        points_mc [Sprite 52]
+      check_mc [Sprite 59]
+        #1 [Shape4 54]
+        #2 [Sprite 56]
+        #5 [Sprite 58]
+      ask_bt [Sprite 66]
+        #1 [Sprite 61]
+        generic_tf [EditText 62]  TEXT CCSmash Regular 16.0 "Ask for Parts"
+        checklistIcon_mc [Sprite 65]
+    #42 [Sprite 4]
+      #2 [Shape4 3]
+    #45 [Sprite 4]
+      #2 [Shape4 3]
+    #48 [Sprite 4]
+      #2 [Shape4 3]
+    requirement2_mc [Sprite 67]
+      #2 [Shape4 47]
+      name_tf [EditText 48]  TEXT Futura Std Medium 16.0 "Defeat enemy forces."
+      progress_tf [EditText 49]  TEXT CCSmash Regular 16.0 "9999/9999"
+      icon_mc [Sprite 9]
+        #1 [Sprite 7]
+      accept_bt [Sprite 53]
+        #1 [Sprite 32]
+        generic_tf [EditText 50]  TEXT CCSmash Regular 16.0 "To Finish 999"
+        points_mc [Sprite 52]
+      check_mc [Sprite 59]
+        #1 [Shape4 54]
+        #2 [Sprite 56]
+        #5 [Sprite 58]
+      ask_bt [Sprite 66]
+        #1 [Sprite 61]
+        generic_tf [EditText 62]  TEXT CCSmash Regular 16.0 "Ask for Parts"
+        checklistIcon_mc [Sprite 65]
+    requirement3_mc [Sprite 67]
+      #2 [Shape4 47]
+      name_tf [EditText 48]  TEXT Futura Std Medium 16.0 "Defeat enemy forces."
+      progress_tf [EditText 49]  TEXT CCSmash Regular 16.0 "9999/9999"
+      icon_mc [Sprite 9]
+        #1 [Sprite 7]
+      accept_bt [Sprite 53]
+        #1 [Sprite 32]
+        generic_tf [EditText 50]  TEXT CCSmash Regular 16.0 "To Finish 999"
+        points_mc [Sprite 52]
+      check_mc [Sprite 59]
+        #1 [Shape4 54]
+        #2 [Sprite 56]
+        #5 [Sprite 58]
+      ask_bt [Sprite 66]
+        #1 [Sprite 61]
+        generic_tf [EditText 62]  TEXT CCSmash Regular 16.0 "Ask for Parts"
+        checklistIcon_mc [Sprite 65]
+    #93 [Sprite 44]
+      #2 [Shape2 43]
+    hint_tf [EditText 86]  TEXT Futura Std Medium 14.0 "HINT: You may need to increase your population to "
+    title2_tf [EditText 87]  TEXT Futura Std Heavy 12.0 "Scarlett says:"
+    #98 [Shape 70]
+    uiloader_mc [Sprite 9]
+      #1 [Sprite 7]
+        #1 [Shape 6]
+    accept_bt [Sprite 34]
+      #1 [Sprite 32]
+        #2 [Shape4 29]
+        #3 [Sprite 31]
+      generic_tf [EditText 33]  TEXT CCSmash Regular 20.0 "Okay"
+    daysLeft_tf [EditText 88]  TEXT Futura Std Extra Bold Condensed 18.0 "2 Days Left!"
+    limited_tf [EditText 89]  TEXT Futura Std Extra Bold Condensed 21.0 "LIMITED EDITION"
+  ROOT quest02 [DefineSpriteTag 83]
+    panel [Sprite 2]
+      #4 [Shape4 1]
+    #6 [Sprite 4]
+      #2 [Shape4 3]
+    #9 [Sprite 4]
+      #2 [Shape4 3]
+    title_tf [EditText 76]  TEXT CCSmash Regular 24.0 "FIGHT TO THE FINISH!"
+    popupBox_tf [EditText 77]  TEXT Futura Std Medium 14.0 "There is a thin line between being a heroand being"
+    exit_bt [Button2 40]
+    requirement1_mc [Sprite 67]
+      #2 [Shape4 47]
+      name_tf [EditText 48]  TEXT Futura Std Medium 16.0 "Defeat enemy forces."
+      progress_tf [EditText 49]  TEXT CCSmash Regular 16.0 "9999/9999"
+      icon_mc [Sprite 9]
+        #1 [Sprite 7]
+      accept_bt [Sprite 53]
+        #1 [Sprite 32]
+        generic_tf [EditText 50]  TEXT CCSmash Regular 16.0 "To Finish 999"
+        points_mc [Sprite 52]
+      check_mc [Sprite 59]
+        #1 [Shape4 54]
+        #2 [Sprite 56]
+        #5 [Sprite 58]
+      ask_bt [Sprite 66]
+        #1 [Sprite 61]
+        generic_tf [EditText 62]  TEXT CCSmash Regular 16.0 "Ask for Parts"
+        checklistIcon_mc [Sprite 65]
+    #42 [Sprite 4]
+      #2 [Shape4 3]
+    #45 [Sprite 4]
+      #2 [Shape4 3]
+    #48 [Sprite 4]
+      #2 [Shape4 3]
+    requirement2_mc [Sprite 67]
+      #2 [Shape4 47]
+      name_tf [EditText 48]  TEXT Futura Std Medium 16.0 "Defeat enemy forces."
+      progress_tf [EditText 49]  TEXT CCSmash Regular 16.0 "9999/9999"
+      icon_mc [Sprite 9]
+        #1 [Sprite 7]
+      accept_bt [Sprite 53]
+        #1 [Sprite 32]
+        generic_tf [EditText 50]  TEXT CCSmash Regular 16.0 "To Finish 999"
+        points_mc [Sprite 52]
+      check_mc [Sprite 59]
+        #1 [Shape4 54]
+        #2 [Sprite 56]
+        #5 [Sprite 58]
+      ask_bt [Sprite 66]
+        #1 [Sprite 61]
+        generic_tf [EditText 62]  TEXT CCSmash Regular 16.0 "Ask for Parts"
+        checklistIcon_mc [Sprite 65]
+    #72 [Sprite 44]
+      #2 [Shape2 43]
+    hint_tf [EditText 78]  TEXT Futura Std Medium 14.0 "HINT: You may need to increase your population to "
+    title2_tf [EditText 80]  TEXT Futura Std Medium 12.0 "Scarlett says:"
+    #77 [Shape 70]
+    uiloader_mc [Sprite 9]
+      #1 [Sprite 7]
+        #1 [Shape 6]
+    accept_bt [Sprite 34]
+      #1 [Sprite 32]
+        #2 [Shape4 29]
+        #3 [Sprite 31]
+      generic_tf [EditText 33]  TEXT CCSmash Regular 20.0 "Okay"
+    daysLeft_tf [EditText 81]  TEXT Futura Std Extra Bold Condensed 18.0 "2 Days Left!"
+    limited_tf [EditText 82]  TEXT Futura Std Extra Bold Condensed 21.0 "LIMITED EDITION"
+  ROOT quest01 [DefineSpriteTag 75]
+    panel [Sprite 2]
+      #4 [Shape4 1]
+    #6 [Sprite 4]
+      #2 [Shape4 3]
+    #9 [Sprite 44]
+      #2 [Shape2 43]
+    #12 [Sprite 4]
+      #2 [Shape4 3]
+    #15 [Sprite 4]
+      #2 [Shape4 3]
+    title_tf [EditText 45]  TEXT CCSmash Regular 24.0 "FIGHT TO THE FINISH!"
+    popupBox_tf [EditText 46]  TEXT Futura Std Medium 14.0 "There is a thin line between being a heroand being"
+    exit_bt [Button2 40]
+    requirement1_mc [Sprite 67]
+      #2 [Shape4 47]
+      name_tf [EditText 48]  TEXT Futura Std Medium 16.0 "Defeat enemy forces."
+      progress_tf [EditText 49]  TEXT CCSmash Regular 16.0 "9999/9999"
+      icon_mc [Sprite 9]
+        #1 [Sprite 7]
+      accept_bt [Sprite 53]
+        #1 [Sprite 32]
+        generic_tf [EditText 50]  TEXT CCSmash Regular 16.0 "To Finish 999"
+        points_mc [Sprite 52]
+      check_mc [Sprite 59]
+        #1 [Shape4 54]
+        #2 [Sprite 56]
+        #5 [Sprite 58]
+      ask_bt [Sprite 66]
+        #1 [Sprite 61]
+        generic_tf [EditText 62]  TEXT CCSmash Regular 16.0 "Ask for Parts"
+        checklistIcon_mc [Sprite 65]
+    #48 [Sprite 4]
+      #2 [Shape4 3]
+    hint_tf [EditText 68]  TEXT Futura Std Medium 14.0 "HINT: You may need to increase your population to "
+    title2_tf [EditText 69]  TEXT Futura Std Heavy 12.0 "Scarlett says:"
+    #53 [Sprite 4]
+      #2 [Shape4 3]
+    #56 [Shape 70]
+    uiloader_mc [Sprite 9]
+      #1 [Sprite 7]
+        #1 [Shape 6]
+    accept_bt [Sprite 34]
+      #1 [Sprite 32]
+        #2 [Shape4 29]
+        #3 [Sprite 31]
+      generic_tf [EditText 33]  TEXT CCSmash Regular 20.0 "Okay"
+    daysLeft_tf [EditText 72]  TEXT Futura Std Extra Bold Condensed 18.0 "2 Days Left!"
+    limited_tf [EditText 74]  TEXT Futura Std Extra Bold Condensed 21.0 "LIMITED EDITION"
+  ROOT questCompleted_mc [DefineSpriteTag 42]
+    panel [Sprite 2]
+      #4 [Shape4 1]
+    #6 [Sprite 4]
+      #2 [Shape4 3]
+    #9 [Sprite 4]
+      #2 [Shape4 3]
+    #13 [Shape2 5]
+    uiloader_mc [Sprite 9]
+      #1 [Sprite 7]
+        #1 [Shape 6]
+    #16 [Shape4 10]
+    rewards_odd [Sprite 22]
+      reward3_mc [Sprite 21]
+        name_tf [EditText 12]  TEXT Futura Std Heavy 12.0 "RewardReward"
+        uiloader_mc [Sprite 9]
+        buy_bt [Sprite 20]
+      reward1_mc [Sprite 21]
+        name_tf [EditText 12]  TEXT Futura Std Heavy 12.0 "RewardReward"
+        uiloader_mc [Sprite 9]
+        buy_bt [Sprite 20]
+      reward2_mc [Sprite 21]
+        name_tf [EditText 12]  TEXT Futura Std Heavy 12.0 "RewardReward"
+        uiloader_mc [Sprite 9]
+        buy_bt [Sprite 20]
+    rewards_even [Sprite 23]
+      reward1_mc [Sprite 21]
+        name_tf [EditText 12]  TEXT Futura Std Heavy 12.0 "RewardReward"
+        uiloader_mc [Sprite 9]
+        buy_bt [Sprite 20]
+      reward2_mc [Sprite 21]
+        name_tf [EditText 12]  TEXT Futura Std Heavy 12.0 "RewardReward"
+        uiloader_mc [Sprite 9]
+        buy_bt [Sprite 20]
+    popupBox_tf [EditText 25]  TEXT Futura Std Medium 14.0 "Now that you have built your Basic Barrack,we need"
+    goal_tf [EditText 26]  TEXT CCSmash Regular 24.0 "Goal Completed!"
+    title01_tf [EditText 27]  TEXT Futura Std Heavy 14.0 "REWARD"
+    note_tf [EditText 28]  TEXT Futura Std Heavy 10.0 "Only your friends who plays Empires and Allies wil"
+    accept_bt [Sprite 34]
+      #1 [Sprite 32]
+        #2 [Shape4 29]
+        #3 [Sprite 31]
+      generic_tf [EditText 33]  TEXT CCSmash Regular 20.0 "Okay"
+    exit_bt [Button2 40]
+    title_tf [EditText 41]  TEXT CCSmash Regular 24.0 "BUILD BASIC BARRACK!"
+== displays/dialogs/PU_LevelUp.swf
+  ROOT levelup_mc [DefineSpriteTag 36]
+    #1 [Sprite 6]
+      #4 [Shape4 5]
+    #8 [Shape2 8]
+    note_tf [EditText 10]  TEXT Futura Std Medium 10.0 "Only your friends who plays Empires and Allies wil"
+    #10 [Sprite 13]
+      #1 [Shape 12]
+    #12 [Sprite 13]
+      #1 [Shape 12]
+    #14 [Sprite 13]
+      #1 [Shape 12]
+    #16 [Sprite 13]
+      #1 [Shape 12]
+    #18 [Sprite 13]
+      #1 [Shape 12]
+    #20 [Sprite 13]
+      #1 [Shape 12]
+    #22 [Sprite 13]
+      #1 [Shape 12]
+    #24 [Sprite 13]
+      #1 [Shape 12]
+    #26 [Sprite 13]
+      #1 [Shape 12]
+    #28 [Sprite 13]
+      #1 [Shape 12]
+    #30 [Sprite 13]
+      #1 [Shape 12]
+    #32 [Sprite 13]
+      #1 [Shape 12]
+    exit_bt [Button2 19]
+    share_bt [Sprite 26]
+      #1 [Sprite 23]
+        #2 [Shape4 20]
+        #3 [Sprite 22]
+      generic_tf [EditText 25]  TEXT CCSmash 20.0 "Share XP"
+    even_mc [Sprite 29]
+      item_1 [Sprite 28]
+        icon [Sprite 4]
+        itemName_tf [EditText 27]  TEXT Futura Std Medium 12.0 "itemName_tf itemName_tf itemName_tf"
+      item_2 [Sprite 28]
+        icon [Sprite 4]
+        itemName_tf [EditText 27]  TEXT Futura Std Medium 12.0 "itemName_tf itemName_tf itemName_tf"
+      item_3 [Sprite 28]
+        icon [Sprite 4]
+        itemName_tf [EditText 27]  TEXT Futura Std Medium 12.0 "itemName_tf itemName_tf itemName_tf"
+      item_4 [Sprite 28]
+        icon [Sprite 4]
+        itemName_tf [EditText 27]  TEXT Futura Std Medium 12.0 "itemName_tf itemName_tf itemName_tf"
+    odd_mc [Sprite 30]
+      item_1 [Sprite 28]
+        icon [Sprite 4]
+        itemName_tf [EditText 27]  TEXT Futura Std Medium 12.0 "itemName_tf itemName_tf itemName_tf"
+      item_2 [Sprite 28]
+        icon [Sprite 4]
+        itemName_tf [EditText 27]  TEXT Futura Std Medium 12.0 "itemName_tf itemName_tf itemName_tf"
+      item_3 [Sprite 28]
+        icon [Sprite 4]
+        itemName_tf [EditText 27]  TEXT Futura Std Medium 12.0 "itemName_tf itemName_tf itemName_tf"
+    cgItem_tf [EditText 32]  TEXT Futura Std Medium 14.0 "Terrific job on your empire's amazing growth!  Sha"
+    canpurchase_tf [EditText 33]  TEXT Futura Std Medium 14.0 "Unlocked:"
+    congratulations_tf [EditText 34]  TEXT CCSmash 24.0 "You Reached Level 3!"
+    #74 [Shape4 35]
+== displays/dialogs/PU_NameNation.swf
+  ROOT popup_mc [DefineSpriteTag 28]
+    OKCenter_mc [Sprite 4]
+      #2 [Shape4 1]
+      #3 [Sprite 3]
+        #2 [Shape4 2]
+      #6 [Sprite 3]
+        #2 [Shape4 2]
+    #8 [Sprite 6]
+      #1 [Shape4 5]
+    #10 [Sprite 3]
+      #2 [Shape4 2]
+    #13 [Sprite 3]
+      #2 [Shape4 2]
+    #16 [Sprite 3]
+      #2 [Shape4 2]
+    #19 [Sprite 3]
+      #2 [Shape4 2]
+    accept_bt [Sprite 13]
+      #1 [Sprite 10]
+        #2 [Shape4 7]
+        #3 [Sprite 9]
+      generic_tf [EditText 12]  TEXT CCSmash Regular 18.0 "generic_tf"
+    viral_bt [Sprite 17]
+      #1 [Sprite 15]
+        #3 [Shape4 14]
+      generic_tf [EditText 16]  TEXT CCSmash Regular 20.0 "generic_tf"
+    #34 [Sprite 19]
+      #1 [Shape4 18]
+    input_tf [EditText 21]  TEXT _sans 16.0 "input_tf"
+    #38 [Shape4 23]
+    detail_tf [EditText 25]  TEXT Futura Std Medium 12.0 "loc_30 Characters Maximum."
+    title_tf [EditText 26]  TEXT CCSmash Regular 30.0 "l_CONGRATULATIONS!"
+    subtitle_tf [EditText 27]  TEXT CCSmash Regular 20.0 "I_Name Your Country"
+== displays/dialogs/PU_Crew.swf
+  ROOT crew [DefineSpriteTag 71]
+    panel_mc [Sprite 53]
+      #9 [Shape4 52]
+    key_mc [Sprite 56]
+      description_tf [EditText 55]  TEXT Futura Std Medium 10.0 "Double rewards and chance for liberty bonds."
+      #2 [Sprite 37]
+        #10 [Shape3 36]
+    icon [Sprite 28]
+      #1 [Sprite 26]
+        #1 [Shape 25]
+    exit_bt [Button2 62]
+    build_bt2 [Sprite 66]
+      #1 [Sprite 64]
+        #3 [Shape4 63]
+      generic_tf [EditText 65]  TEXT CCSmash Regular 18.0 "Hire Friends"
+    build_bt [Sprite 68]
+      #1 [Sprite 39]
+        #3 [Shape4 38]
+      generic_tf [EditText 67]  TEXT CCSmash Regular 18.0 "Hire Friends"
+    title_tf [EditText 69]  TEXT CCSmash Regular 20.0 "Stimpy's City Hall"
+    description_tf [EditText 70]  TEXT Futura Std Medium 12.0 "Community Buildings need to be staffed with employ"
+== displays/dialogs/PU_Letter.swf
+  ROOT letter_mc [DefineSpriteTag 58]
+    #1 [Sprite 8]
+      #1 [Shape 7]
+    #3 [Sprite 10]
+      #1 [Shape 9]
+    #5 [Sprite 12]
+      #1 [Shape 11]
+    #7 [Sprite 14]
+      #1 [Shape 13]
+    #9 [Shape4 15]
+    accept_bt [Sprite 22]
+      #1 [Sprite 19]
+        #2 [Shape4 16]
+        #3 [Sprite 18]
+      generic_tf [EditText 21]  TEXT CCSmash 20.0 "generic_tf"
+    exit_bt [Button2 28]
+    stamp_mc [Sprite 32]
+      generic_tf [EditText 30]  TEXT Futura Std Condensed ExtBd 42.0 "generic_tfgeneric_tf"
+      #566 [Shape2 31]
+    generic_tf [EditText 34]  TEXT Futura Std Medium 12.0 "To compensate for his diminuitive size and hideous"
+    hint_tf [EditText 35]  TEXT Futura Std Medium 12.0 "hint_tf"
+    #592 [Shape4 36]
+    title_tf [EditText 37]  TEXT Futura Std Condensed ExtBd 30.0 "title_tf"
+    name_tf [EditText 38]  TEXT Futura Std Medium 14.0 "Name: Van Helman"
+    height_tf [EditText 39]  TEXT Futura Std Medium 14.0 "Ht: 5’ 2”"
+    age_tf [EditText 40]  TEXT Futura Std Medium 14.0 "Age: 47"
+    role_tf [EditText 41]  TEXT Futura Std Medium 14.0 "Role: Naval Commando"
+    role2_tf [EditText 42]  TEXT  14.0 ""
+    villainPortrait_mc [Sprite 45]
+      #2 [Shape2 43]
+      generic_tf [EditText 44]  TEXT Futura Std Condensed ExtBd 14.0 "generic_tf"
+      villainloader_mc [Sprite 6]
+        #1 [Sprite 4]
+    #604 [Sprite 47]
+      #3 [Shape2 46]
+== displays/dialogs/PU_Victory.swf
+  ROOT victory_pvp [DefineSpriteTag 47]
+    background_mc [Sprite 6]
+      #1 [Shape3 5]
+    bonusInd [Sprite 19]
+      panel_mc [Sprite 8]
+        #7 [Shape4 7]
+      title_tf [EditText 10]  TEXT CCSmash 34.0 "Bonus!"
+      details_tf [EditText 12]  TEXT Futura Std Medium 16.0 "Special Unit Name"
+      popupBox_tf [EditText 14]  TEXT Futura Std Medium 14.0 "Lorem ipsum dolor sit amet, consectetur adipiscing"
+      reward1_mc [Sprite 18]
+        #1 [Shape3 15]
+        uiloader_mc [Sprite 4]
+        check_mc [Sprite 17]
+    #16 [Shape4 20]
+    #17 [Sprite 22]
+      #2 [Shape4 21]
+    #20 [Sprite 22]
+      #2 [Shape4 21]
+    #23 [Sprite 22]
+      #2 [Shape4 21]
+    #26 [Sprite 22]
+      #2 [Shape4 21]
+    #29 [Sprite 22]
+      #2 [Shape4 21]
+    #35 [Shape2 23]
+    popupBox_tf [EditText 24]  TEXT Futura Std Medium 16.0 "Lorem ipsum dolor sit amet, consectetur adipiscing"
+    title01_tf [EditText 25]  TEXT CCSmash 16.0 "REWARDS:"
+    title01_tf [EditText 26]  TEXT CCSmash 30.0 "VS"
+    rewardCard_01 [Sprite 28]
+      icon [Sprite 4]
+        #1 [Sprite 2]
+      value_tf [EditText 27]  TEXT Futura Std Medium 13.0 "+2500+2500"
+    rewardCard_02 [Sprite 28]
+      icon [Sprite 4]
+        #1 [Sprite 2]
+      value_tf [EditText 27]  TEXT Futura Std Medium 13.0 "+2500+2500"
+    rewardCard_03 [Sprite 28]
+      icon [Sprite 4]
+        #1 [Sprite 2]
+      value_tf [EditText 27]  TEXT Futura Std Medium 13.0 "+2500+2500"
+    exit_bt [Button2 34]
+    orangeButton_01 [Sprite 40]
+      #1 [Sprite 36]
+        #3 [Shape4 35]
+      generic_tf [EditText 37]  TEXT CCSmash 16.0 "Share Rewards"
+    player_01 [Sprite 45]
+      #2 [Shape3 41]
+      name_tf [EditText 42]  TEXT Futura Std Medium 14.0 "Christopher Walken"
+      #4 [Shape 43]
+      icon [Sprite 4]
+        #1 [Sprite 2]
+      #9 [Shape2 44]
+    player_02 [Sprite 45]
+      #2 [Shape3 41]
+      name_tf [EditText 42]  TEXT Futura Std Medium 14.0 "Christopher Walken"
+      #4 [Shape 43]
+      icon [Sprite 4]
+        #1 [Sprite 2]
+      #9 [Shape2 44]
+    title_tf [EditText 46]  TEXT CCSmash 24.0 "TITLE TEXT FIELD"
+  ROOT victory_solo [DefineSpriteTag 78]
+    background_mc [Sprite 6]
+      #1 [Shape3 5]
+    panel_mc [Sprite 8]
+      #7 [Shape4 7]
+    #11 [Sprite 49]
+      #1 [Shape 48]
+    #13 [Sprite 51]
+      #1 [Shape 50]
+    #15 [Sprite 55]
+      #1 [Shape 52]
+      #2 [Sprite 54]
+        #2 [Shape3 53]
+    bonusInd [Sprite 19]
+      panel_mc [Sprite 8]
+        #7 [Shape4 7]
+      title_tf [EditText 10]  TEXT CCSmash 34.0 "Bonus!"
+      details_tf [EditText 12]  TEXT Futura Std Medium 16.0 "Special Unit Name"
+      popupBox_tf [EditText 14]  TEXT Futura Std Medium 14.0 "Lorem ipsum dolor sit amet, consectetur adipiscing"
+      reward1_mc [Sprite 18]
+        #1 [Shape3 15]
+        uiloader_mc [Sprite 4]
+        check_mc [Sprite 17]
+    popupBox_tf [EditText 56]  TEXT Futura Std Medium 14.0 "You got lucky this time! The Dark Alliance will st"
+    title01_tf [EditText 57]  TEXT Futura Std Medium 14.0 "REWARDS"
+    rewards_odd [Sprite 58]
+      rewardCard_01 [Sprite 28]
+        icon [Sprite 4]
+        value_tf [EditText 27]  TEXT Futura Std Medium 13.0 "+2500+2500"
+      rewardCard_02 [Sprite 28]
+        icon [Sprite 4]
+        value_tf [EditText 27]  TEXT Futura Std Medium 13.0 "+2500+2500"
+      rewardCard_03 [Sprite 28]
+        icon [Sprite 4]
+        value_tf [EditText 27]  TEXT Futura Std Medium 13.0 "+2500+2500"
+    rewards_even [Sprite 59]
+      rewardCard_01 [Sprite 28]
+        icon [Sprite 4]
+        value_tf [EditText 27]  TEXT Futura Std Medium 13.0 "+2500+2500"
+      rewardCard_02 [Sprite 28]
+        icon [Sprite 4]
+        value_tf [EditText 27]  TEXT Futura Std Medium 13.0 "+2500+2500"
+    clipAnchor_mc [Sprite 61]
+      #1 [Shape4 60]
+    #54 [Shape 62]
+    scarlett_mc [Sprite 75]
+      #6 [Shape4 64]
+      #7 [Sprite 73]
+        #7 [Shape4 65]
+      #16 [Shape4 74]
+    generic_tf [EditText 76]  TEXT Futura Std Medium 16.0 "Great news! The Professor's supply depot is about "
+    title_tf [EditText 77]  TEXT CCSmash 30.0 "TitleTextFieldTitleTextField"
+    exit_bt [Button2 34]
+    orangeButton_01 [Sprite 40]
+      #1 [Sprite 36]
+        #3 [Shape4 35]
+      generic_tf [EditText 37]  TEXT CCSmash 16.0 "Share Rewards"
+  ROOT popupBox_mc [DefineSpriteTag 90]
+    background_mc [Sprite 6]
+      #1 [Shape3 5]
+    panel_mc [Sprite 8]
+      #7 [Shape4 7]
+    #11 [Sprite 49]
+      #1 [Shape 48]
+    #13 [Sprite 80]
+      #1 [Shape 79]
+    #15 [Sprite 82]
+      #1 [Shape 81]
+      #2 [Sprite 54]
+        #2 [Shape3 53]
+    alliesEven [Sprite 83]
+      ally01_mc [Sprite 45]
+        #2 [Shape3 41]
+        name_tf [EditText 42]  TEXT Futura Std Medium 14.0 "Christopher Walken"
+        #4 [Shape 43]
+        icon [Sprite 4]
+        #9 [Shape2 44]
+      ally02_mc [Sprite 45]
+        #2 [Shape3 41]
+        name_tf [EditText 42]  TEXT Futura Std Medium 14.0 "Christopher Walken"
+        #4 [Shape 43]
+        icon [Sprite 4]
+        #9 [Shape2 44]
+      ally03_mc [Sprite 45]
+        #2 [Shape3 41]
+        name_tf [EditText 42]  TEXT Futura Std Medium 14.0 "Christopher Walken"
+        #4 [Shape 43]
+        icon [Sprite 4]
+        #9 [Shape2 44]
+      ally04_mc [Sprite 45]
+        #2 [Shape3 41]
+        name_tf [EditText 42]  TEXT Futura Std Medium 14.0 "Christopher Walken"
+        #4 [Shape 43]
+        icon [Sprite 4]
+        #9 [Shape2 44]
+    alliesOdd [Sprite 84]
+      ally01_mc [Sprite 45]
+        #2 [Shape3 41]
+        name_tf [EditText 42]  TEXT Futura Std Medium 14.0 "Christopher Walken"
+        #4 [Shape 43]
+        icon [Sprite 4]
+        #9 [Shape2 44]
+      ally02_mc [Sprite 45]
+        #2 [Shape3 41]
+        name_tf [EditText 42]  TEXT Futura Std Medium 14.0 "Christopher Walken"
+        #4 [Shape 43]
+        icon [Sprite 4]
+        #9 [Shape2 44]
+      ally03_mc [Sprite 45]
+        #2 [Shape3 41]
+        name_tf [EditText 42]  TEXT Futura Std Medium 14.0 "Christopher Walken"
+        #4 [Shape 43]
+        icon [Sprite 4]
+        #9 [Shape2 44]
+      ally04_mc [Sprite 45]
+        #2 [Shape3 41]
+        name_tf [EditText 42]  TEXT Futura Std Medium 14.0 "Christopher Walken"
+        #4 [Shape 43]
+        icon [Sprite 4]
+        #9 [Shape2 44]
+      ally05_mc [Sprite 45]
+        #2 [Shape3 41]
+        name_tf [EditText 42]  TEXT Futura Std Medium 14.0 "Christopher Walken"
+        #4 [Shape 43]
+        icon [Sprite 4]
+        #9 [Shape2 44]
+    bonusInd [Sprite 19]
+      panel_mc [Sprite 8]
+        #7 [Shape4 7]
+      title_tf [EditText 10]  TEXT CCSmash 34.0 "Bonus!"
+      details_tf [EditText 12]  TEXT Futura Std Medium 16.0 "Special Unit Name"
+      popupBox_tf [EditText 14]  TEXT Futura Std Medium 14.0 "Lorem ipsum dolor sit amet, consectetur adipiscing"
+      reward1_mc [Sprite 18]
+        #1 [Shape3 15]
+        uiloader_mc [Sprite 4]
+        check_mc [Sprite 17]
+    rewards_odd [Sprite 58]
+      rewardCard_01 [Sprite 28]
+        icon [Sprite 4]
+        value_tf [EditText 27]  TEXT Futura Std Medium 13.0 "+2500+2500"
+      rewardCard_02 [Sprite 28]
+        icon [Sprite 4]
+        value_tf [EditText 27]  TEXT Futura Std Medium 13.0 "+2500+2500"
+      rewardCard_03 [Sprite 28]
+        icon [Sprite 4]
+        value_tf [EditText 27]  TEXT Futura Std Medium 13.0 "+2500+2500"
+    rewards_even [Sprite 59]
+      rewardCard_01 [Sprite 28]
+        icon [Sprite 4]
+        value_tf [EditText 27]  TEXT Futura Std Medium 13.0 "+2500+2500"
+      rewardCard_02 [Sprite 28]
+        icon [Sprite 4]
+        value_tf [EditText 27]  TEXT Futura Std Medium 13.0 "+2500+2500"
+    popupBox_tf [EditText 85]  TEXT Futura Std Medium 13.0 "You got lucky this time! The Dark Alliance will st"
+    title01_tf [EditText 86]  TEXT Futura Std Medium 14.0 "REWARDS"
+    title02_tf [EditText 87]  TEXT Futura Std Medium 14.0 "AILLES"
+    clipAnchor_mc [Sprite 61]
+      #1 [Shape4 60]
+    #129 [Shape 62]
+    scarlett_mc [Sprite 75]
+      #6 [Shape4 64]
+      #7 [Sprite 73]
+        #7 [Shape4 65]
+      #16 [Shape4 74]
+    generic_tf [EditText 88]  TEXT Futura Std Medium 14.0 "You got lucky this time! The Dark Alliance will st"
+    title_tf [EditText 89]  TEXT CCSmash 30.0 "TitleTextFieldTitleTextField"
+    exit_bt [Button2 34]
+    orangeButton_01 [Sprite 40]
+      #1 [Sprite 36]
+        #3 [Shape4 35]
+      generic_tf [EditText 37]  TEXT CCSmash 16.0 "Share Rewards"
+== displays/dialogs/PU_FirstVictory.swf
+  ROOT first_victory_mc [DefineSpriteTag 60]
+    background_mc [Sprite 11]
+      #1 [Shape3 10]
+    panel_mc [Sprite 13]
+      #7 [Shape4 12]
+    #11 [Sprite 15]
+      #1 [Shape 14]
+    #13 [Sprite 17]
+      #2 [Shape2 16]
+    #16 [Sprite 34]
+      #1 [Shape 18]
+      #2 [Sprite 20]
+        #2 [Shape3 19]
+      #5 [Shape3 21]
+      #6 [Sprite 24]
+      #8 [Sprite 27]
+      #10 [Sprite 27]
+      #12 [Sprite 33]
+    rewards_mc [Sprite 38]
+      card0_mc [Sprite 37]
+        icon [Sprite 9]
+        value_tf [EditText 36]  TEXT Futura Std Medium 13.0 "+2500\n+2500"
+      card1_mc [Sprite 37]
+        icon [Sprite 9]
+        value_tf [EditText 36]  TEXT Futura Std Medium 13.0 "+2500\n+2500"
+      card2_mc [Sprite 37]
+        icon [Sprite 9]
+        value_tf [EditText 36]  TEXT Futura Std Medium 13.0 "+2500\n+2500"
+    win_tf [EditText 39]  TEXT CCSmash 18.0 "Winner!"
+    title01_tf [EditText 40]  TEXT CCSmash 22.0 "REWARDS"
+    tip_tf [EditText 41]  TEXT Futura Std Medium 14.0 "REWARDS"
+    cards_mc [Sprite 50]
+      card0 [Sprite 49]
+        generic_tf [EditText 43]  TEXT Futura Std Heavy 14.0 "generic_tf"
+        #6 [Shape4 44]
+        #7 [Sprite 46]
+        #9 [Shape 47]
+        icon [Sprite 9]
+        #13 [Shape 48]
+      card1 [Sprite 49]
+        generic_tf [EditText 43]  TEXT Futura Std Heavy 14.0 "generic_tf"
+        #6 [Shape4 44]
+        #7 [Sprite 46]
+        #9 [Shape 47]
+        icon [Sprite 9]
+        #13 [Shape 48]
+      card2 [Sprite 49]
+        generic_tf [EditText 43]  TEXT Futura Std Heavy 14.0 "generic_tf"
+        #6 [Shape4 44]
+        #7 [Sprite 46]
+        #9 [Shape 47]
+        icon [Sprite 9]
+        #13 [Shape 48]
+    anchor3_mc [Sprite 51]
+    anchor1_mc [Sprite 51]
+    anchor2_mc [Sprite 51]
+    rewardAnchor3_mc [Sprite 51]
+    rewardAnchor1_mc [Sprite 51]
+    rewardAnchor2_mc [Sprite 51]
+    generic_tf [EditText 52]  TEXT Futura Std Medium 14.0 "You have succesfully repelled Neil Diamond's force"
+    title_tf [EditText 53]  TEXT CCSmash 45.0 "Victory!"
+    greenButton [Sprite 5]
+      #1 [Sprite 2]
+        #3 [Shape4 1]
+      generic_tf [EditText 4]  TEXT CCSmash 16.0 "Share Rewards"
+    exit_bt [Button2 59]
+== displays/dialogs/PU_Episode.swf
+  ROOT window_mc [DefineSpriteTag 27]
+    #1 [Sprite 8]
+      #4 [Shape4 5]
+      #5 [Sprite 7]
+        #2 [Shape4 6]
+      #8 [Sprite 7]
+        #2 [Shape4 6]
+      #11 [Sprite 7]
+        #2 [Shape4 6]
+      #14 [Sprite 7]
+        #2 [Shape4 6]
+    #17 [Shape4 9]
+    #18 [Shape 10]
+    iconLoader [Sprite 4]
+      #1 [Sprite 2]
+        #1 [Shape 1]
+    close_bt [Sprite 17]
+      #1 [Sprite 14]
+        #2 [Shape4 11]
+        #3 [Sprite 13]
+      generic_tf [EditText 16]  TEXT CCSmash 18.0 "Close"
+    exit_bt [Button2 23]
+    title_tf [EditText 24]  TEXT CCSmash 22.0 "EPISODE 01: PARANOIA STRIKES"
+    description_tf [EditText 26]  TEXT Futura Std Medium 14.0 "Battle Campaigns welfooe dkwer. Qeorermjkelkttien,"
+== displays/dialogs/PU_GenericPopUp.swf
+  ROOT popupBox_mc [DefineSpriteTag 147]
+    panel [Sprite 11]
+      #1 [Shape4 8]
+      #2 [Sprite 10]
+        #2 [Shape4 9]
+      #5 [Sprite 10]
+        #2 [Shape4 9]
+      #8 [Sprite 10]
+        #2 [Shape4 9]
+      #11 [Sprite 10]
+        #2 [Shape4 9]
+      #14 [Sprite 10]
+        #2 [Shape4 9]
+    genericBox [Sprite 15]
+      #1 [Shape4 12]
+      welcome_tf [EditText 14]  TEXT CCSmash Regular 22.0 "GENERIC"
+    accept_bt [Sprite 19]
+      #1 [Sprite 17]
+        #3 [Shape4 16]
+      generic_tf [EditText 18]  TEXT CCSmash Regular 18.0 "Ottieni banconote"
+    cash [Sprite 22]
+      #1 [Shape 21]
+    feed_mc [Sprite 36]
+      #1 [Shape 23]
+      feedImage_mc [Sprite 7]
+        #1 [Sprite 5]
+      feedTitle_tf [EditText 24]  TEXT CCSmash Regular 22.0 "Ask Friend for energy!"
+      feed_tf [EditText 26]  TEXT Futura Std Medium 18.0 "Would you like to ask your friends to send you a y"
+      cancel_bt [Button2 32]
+      accept_bt [Sprite 34]
+        #1 [Sprite 17]
+        generic_tf [EditText 33]  TEXT CCSmash Regular 18.0 "*generic_tf"
+      feedAnchor_mc [Sprite 35]
+    feed2_mc [Sprite 49]
+      #1 [Shape 23]
+      feedImage_mc [Sprite 7]
+        #1 [Sprite 5]
+      feedTitle_tf [EditText 37]  TEXT CCSmash Regular 22.0 "Ask Friend for energy!"
+      feed_tf [EditText 38]  TEXT Futura Std Medium 18.0 "Would you like to ask your friends to send you a y"
+      cancel_bt [Button2 32]
+      accept02_bt [Sprite 40]
+        #1 [Sprite 17]
+        generic_tf [EditText 39]  TEXT CCSmash Regular 18.0 "Ask Friends"
+      accept_bt [Sprite 46]
+        #1 [Sprite 44]
+        generic_tf [EditText 45]  TEXT CCSmash Regular 18.0 "Ask Friends"
+      feedAnchor_mc [Sprite 35]
+      accept03_bt [Sprite 48]
+        #1 [Sprite 17]
+        generic_tf [EditText 47]  TEXT CCSmash Regular 18.0 "Buy for #"
+        #6 [Shape 21]
+    welcomeBox_mc [Sprite 58]
+      #1 [Sprite 54]
+        #4 [Shape4 50]
+        #5 [Shape 51]
+        #6 [Shape 53]
+      #9 [Sprite 56]
+        #1 [Shape4 55]
+      welcome_tf [EditText 57]  TEXT CCSmash Regular 22.0 "WELCOME!"
+      exit_bt [Button2 32]
+    popupBoxAnchor_mc [Sprite 35]
+    popupBox_tf [EditText 59]  TEXT Futura Std Medium 18.0 "This is sample text for the generic pop up text bo"
+    visitBonus_mc [Sprite 73]
+      #1 [Sprite 65]
+        #4 [Shape4 60]
+        #5 [Shape 61]
+        hudsonNormal [Sprite 64]
+      #10 [Sprite 56]
+        #1 [Shape4 55]
+      accept_bt [Sprite 40]
+        #1 [Sprite 17]
+        generic_tf [EditText 39]  TEXT CCSmash Regular 18.0 "Ask Friends"
+      title_tf [EditText 66]  TEXT CCSmash Regular 24.0 "Visit Bonus"
+      message_tf [EditText 67]  TEXT Futura Std Medium 18.0 "You got another 25 coins, 1 energy and 1 stone whi"
+      reward3_mc [Sprite 70]
+        name_tf [EditText 69]  TEXT Futura Std Heavy 14.0 "Reward name"
+        uiloader_mc [Sprite 7]
+      reward1_mc [Sprite 70]
+        name_tf [EditText 69]  TEXT Futura Std Heavy 14.0 "Reward name"
+        uiloader_mc [Sprite 7]
+      reward2_mc [Sprite 70]
+        name_tf [EditText 69]  TEXT Futura Std Heavy 14.0 "Reward name"
+        uiloader_mc [Sprite 7]
+      imageHolder_mc [Sprite 72]
+        #1 [Shape4 71]
+        uiloader_mc [Sprite 7]
+    generic01_mc [Sprite 85]
+      scarlett_mc [Sprite 82]
+        #4 [Shape4 74]
+        #5 [Shape 51]
+        advisor_mc [Sprite 81]
+      #10 [Sprite 56]
+        #1 [Shape4 55]
+      accept_bt [Sprite 40]
+        #1 [Sprite 17]
+        generic_tf [EditText 39]  TEXT CCSmash Regular 18.0 "Ask Friends"
+      messageAnchor_mc [Sprite 35]
+      title_tf [EditText 83]  TEXT CCSmash Regular 22.0 "title_tf"
+      message_tf [EditText 84]  TEXT Futura Std Medium 18.0 "message_tf"
+    generic02_mc [Sprite 88]
+      scarlett_mc [Sprite 82]
+        #4 [Shape4 74]
+        #5 [Shape 51]
+        advisor_mc [Sprite 81]
+      accept_bt [Sprite 40]
+        #1 [Sprite 17]
+        generic_tf [EditText 39]  TEXT CCSmash Regular 18.0 "Ask Friends"
+      #16 [Sprite 56]
+        #1 [Shape4 55]
+      icon [Sprite 7]
+        #1 [Sprite 5]
+      messageAnchor_mc [Sprite 35]
+      title_tf [EditText 86]  TEXT CCSmash Regular 22.0 "title_tf"
+      message_tf [EditText 87]  TEXT Futura Std Medium 18.0 "message_tf"
+    generic03_mc [Sprite 97]
+      scarlett_mc [Sprite 82]
+        #4 [Shape4 74]
+        #5 [Shape 51]
+        advisor_mc [Sprite 81]
+      #10 [Sprite 56]
+        #1 [Shape4 55]
+      cancel_bt [Sprite 94]
+        #1 [Sprite 92]
+        generic_tf [EditText 93]  TEXT CCSmash Regular 18.0 "Skip"
+      accept_bt [Sprite 40]
+        #1 [Sprite 17]
+        generic_tf [EditText 39]  TEXT CCSmash Regular 18.0 "Ask Friends"
+      messageAnchor_mc [Sprite 35]
+      title_tf [EditText 95]  TEXT CCSmash Regular 22.0 "title_tf"
+      message_tf [EditText 96]  TEXT Futura Std Medium 18.0 "message_tf"
+    generic04_mc [Sprite 103]
+      scarlett_mc [Sprite 82]
+        #4 [Shape4 74]
+        #5 [Shape 51]
+        advisor_mc [Sprite 81]
+      accept_bt [Sprite 40]
+        #1 [Sprite 17]
+        generic_tf [EditText 39]  TEXT CCSmash Regular 18.0 "Ask Friends"
+      #16 [Sprite 56]
+        #1 [Shape4 55]
+      input_background [Sprite 99]
+        #1 [Shape4 98]
+      messageAnchor_mc [Sprite 35]
+      title_tf [EditText 100]  TEXT CCSmash Regular 22.0 "title_tf"
+      message_tf [EditText 101]  TEXT Futura Std Medium 18.0 "message_tf"
+      input_tf [EditText 102]  TEXT Futura Std Medium 18.0 "Input Text"
+    energy_mc [Sprite 126]
+      #1 [Sprite 105]
+        #1 [Shape4 104]
+      #3 [Sprite 10]
+        #2 [Shape4 9]
+      #6 [Sprite 10]
+        #2 [Shape4 9]
+      #9 [Sprite 10]
+        #2 [Shape4 9]
+      #12 [Sprite 10]
+        #2 [Shape4 9]
+      #15 [Sprite 10]
+        #2 [Shape4 9]
+      #18 [Shape 106]
+      W2Earn_mc [Sprite 113]
+        #1 [Sprite 105]
+        #3 [Sprite 10]
+        #6 [Sprite 10]
+        #9 [Sprite 10]
+        #12 [Sprite 10]
+        #15 [Sprite 10]
+        #19 [Shape2 107]
+        icon [Sprite 7]
+        info_tf [EditText 108]  TEXT Futura Std Medium 16.0 "New feature! Get free energy by checking out a spo"
+        W2Earn_bt [Sprite 34]
+        #29 [Sprite 110]
+        #31 [Shape4 111]
+        freeEnergy_tf [EditText 112]  TEXT CCSmash Regular 24.0 "+7"
+      card_mc_02 [Sprite 123]
+        #2 [Shape2 114]
+        sunburst_mc [Sprite 3]
+        icon [Sprite 7]
+        ok_bt [Sprite 116]
+        icon_01 [Sprite 7]
+        underlay_mc [Sprite 118]
+        generic_tf [EditText 119]  TEXT Futura Std Medium 14.0 "Energy Boost: + 3"
+        itemName_tf [EditText 120]  TEXT Futura Std Medium 14.0 "Energy 1 asdf asdf asdf asdf"
+        discount_tf [EditText 121]  TEXT CCSmash Regular 14.0 "15% off"
+        cost_tf [EditText 122]  TEXT  14.0 ""
+      card_mc_03 [Sprite 123]
+        #2 [Shape2 114]
+        sunburst_mc [Sprite 3]
+        icon [Sprite 7]
+        ok_bt [Sprite 116]
+        icon_01 [Sprite 7]
+        underlay_mc [Sprite 118]
+        generic_tf [EditText 119]  TEXT Futura Std Medium 14.0 "Energy Boost: + 3"
+        itemName_tf [EditText 120]  TEXT Futura Std Medium 14.0 "Energy 1 asdf asdf asdf asdf"
+        discount_tf [EditText 121]  TEXT CCSmash Regular 14.0 "15% off"
+        cost_tf [EditText 122]  TEXT  14.0 ""
+      title_tf [EditText 124]  TEXT CCSmash Regular 24.0 "Out of Energy!"
+      popupBox_tf [EditText 125]  TEXT Futura Std Heavy 16.0 "You are out of energy!  Ask friends for more energ"
+      exit_bt [Button2 32]
+      card_mc_01 [Sprite 123]
+        #2 [Shape2 114]
+        sunburst_mc [Sprite 3]
+        icon [Sprite 7]
+        ok_bt [Sprite 116]
+        icon_01 [Sprite 7]
+        underlay_mc [Sprite 118]
+        generic_tf [EditText 119]  TEXT Futura Std Medium 14.0 "Energy Boost: + 3"
+        itemName_tf [EditText 120]  TEXT Futura Std Medium 14.0 "Energy 1 asdf asdf asdf asdf"
+        discount_tf [EditText 121]  TEXT CCSmash Regular 14.0 "15% off"
+        cost_tf [EditText 122]  TEXT  14.0 ""
+    obtain_mc [Sprite 133]
+      #1 [Sprite 128]
+        #9 [Shape4 127]
+      #11 [Sprite 130]
+        #1 [Shape 129]
+      card_mc_01 [Sprite 123]
+        #2 [Shape2 114]
+        sunburst_mc [Sprite 3]
+        icon [Sprite 7]
+        ok_bt [Sprite 116]
+        icon_01 [Sprite 7]
+        underlay_mc [Sprite 118]
+        generic_tf [EditText 119]  TEXT Futura Std Medium 14.0 "Energy Boost: + 3"
+        itemName_tf [EditText 120]  TEXT Futura Std Medium 14.0 "Energy 1 asdf asdf asdf asdf"
+        discount_tf [EditText 121]  TEXT CCSmash Regular 14.0 "15% off"
+        cost_tf [EditText 122]  TEXT  14.0 ""
+      card_mc_02 [Sprite 123]
+        #2 [Shape2 114]
+        sunburst_mc [Sprite 3]
+        icon [Sprite 7]
+        ok_bt [Sprite 116]
+        icon_01 [Sprite 7]
+        underlay_mc [Sprite 118]
+        generic_tf [EditText 119]  TEXT Futura Std Medium 14.0 "Energy Boost: + 3"
+        itemName_tf [EditText 120]  TEXT Futura Std Medium 14.0 "Energy 1 asdf asdf asdf asdf"
+        discount_tf [EditText 121]  TEXT CCSmash Regular 14.0 "15% off"
+        cost_tf [EditText 122]  TEXT  14.0 ""
+      title_tf [EditText 131]  TEXT CCSmash Regular 24.0 "Out of Energy!"
+      popupBox_tf [EditText 132]  TEXT Futura Std Medium 16.0 "You are out of energy!  Ask friends for more energ"
+      exit_bt [Button2 32]
+    inviteIdle_mc [Sprite 146]
+      #1 [Shape4 134]
+      #2 [Sprite 10]
+        #2 [Shape4 9]
+      #5 [Sprite 10]
+        #2 [Shape4 9]
+      #8 [Sprite 10]
+        #2 [Shape4 9]
+      #11 [Sprite 10]
+        #2 [Shape4 9]
+      #14 [Sprite 10]
+        #2 [Shape4 9]
+      tip_tf [EditText 135]  TEXT Futura Std Medium 16.0 "Lorem ipsum dolor sit amet, consectetur adipiscing"
+      title_mc [EditText 136]  TEXT CCSmash Regular 24.0 "Invite a Friend"
+      exit_bt [Button2 32]
+      card_mc_0 [Sprite 145]
+        #1 [Shape 137]
+        generic_tf [EditText 138]  TEXT Futura Std Medium 16.0 "Christopher"
+        skip_bt [Sprite 144]
+        ok_bt [Sprite 40]
+        icon [Sprite 7]
+      card_mc_1 [Sprite 145]
+        #1 [Shape 137]
+        generic_tf [EditText 138]  TEXT Futura Std Medium 16.0 "Christopher"
+        skip_bt [Sprite 144]
+        ok_bt [Sprite 40]
+        icon [Sprite 7]
+      card_mc_2 [Sprite 145]
+        #1 [Shape 137]
+        generic_tf [EditText 138]  TEXT Futura Std Medium 16.0 "Christopher"
+        skip_bt [Sprite 144]
+        ok_bt [Sprite 40]
+        icon [Sprite 7]
+== displays/dialogs/PU_ModalPopUp.swf
+  ROOT popupBox_mc [DefineSpriteTag 12]
+    panel_mc [Sprite 6]
+      #9 [Shape4 5]
+    #11 [Shape 8]
+    popupBox_tf [EditText 10]  TEXT Futura Std Medium 18.0 "Empires & Aillies has been enhanced!  Please refre"
+    anchor_mc [Sprite 11]
+== displays/dialogs/PU_battleWarning.swf
+  ROOT screen [DefineSpriteTag 38]
+    #1 [Sprite 9]
+      #10 [Shape4 8]
+    cards [Sprite 15]
+      odd [Sprite 13]
+        card01 [Sprite 12]
+        card02 [Sprite 12]
+        card03 [Sprite 12]
+        card04 [Sprite 12]
+        card05 [Sprite 12]
+      even [Sprite 14]
+        card01 [Sprite 12]
+        card02 [Sprite 12]
+        card03 [Sprite 12]
+        card04 [Sprite 12]
+    #32 [Shape 17]
+    speechBubble_mc [Sprite 19]
+      #1 [Shape4 18]
+    description_tf [EditText 21]  TEXT Futura Std Medium 16.0 "Sir! I don't think our units can win this battle! "
+    title_tf [EditText 23]  TEXT CCSmash 40.0 "Warning!"
+    exit_bt [Button2 29]
+    green_bt [Sprite 33]
+      #1 [Sprite 31]
+        #3 [Shape4 30]
+      generic_tf [EditText 32]  TEXT CCSmash 18.0 "Re-deploy"
+    red_bt [Sprite 37]
+      #1 [Sprite 35]
+        #3 [Shape4 34]
+      generic_tf [EditText 36]  TEXT CCSmash 18.0 "Fight"
+== displays/screens/PU_UnitsContract.swf
+  ROOT #1 [DefineSpriteTag 128]
+    #1 [Sprite 77]
+      #2 [Shape4 76]
+    panel_mc [Sprite 80]
+      #4 [Shape4 78]
+      #8 [Shape2 79]
+    panel_mc [Sprite 82]
+      #9 [Shape4 81]
+    #23 [Sprite 84]
+      #2 [Shape3 83]
+    #26 [Sprite 86]
+      #1 [Shape 85]
+    #55 [Shape3 87]
+    #56 [Sprite 89]
+      #1 [Shape 88]
+    exit_bt [Button2 95]
+    subtitle_tf [EditText 96]  TEXT Futura Std Heavy 14.0 "subtitle_tfsubtitle_tf"
+    title_tf [EditText 97]  TEXT CCSmash Regular 22.0 "CONTRACTS"
+    grid_mc [Sprite 105]
+      mask_mc [Sprite 9]
+        #1 [Shape3 8]
+      anchor_mc [Sprite 45]
+      origin_mc [Sprite 45]
+      arrowLt_bt [Button2 102]
+      arrowRt_bt [Button2 104]
+    elementZ_mc [Sprite 127]
+      alert_mc [Sprite 111]
+        mask_mc [Sprite 107]
+        alert_bt [Sprite 110]
+      #7 [Sprite 113]
+        #1 [Shape 112]
+      glowAnim_mc [Sprite 116]
+        #1 [Sprite 115]
+      base_mc [Sprite 118]
+        #1 [Shape 117]
+      #13 [Shape 119]
+      energyBar_mc [Sprite 122]
+        #1 [Sprite 121]
+      #18 [Shape2 123]
+      label_tf [EditText 124]  TEXT  16.0 ""
+      #20 [Shape 126]
+== displays/screens/PU_ResourceContract.swf
+  ROOT #1 [DefineSpriteTag 63]
+    panel_mc [Sprite 38]
+      #9 [Shape4 37]
+    #11 [Sprite 40]
+      #2 [Shape3 39]
+    #14 [Sprite 42]
+      #1 [Shape 41]
+    #37 [Shape3 43]
+    #38 [Sprite 45]
+      #1 [Shape 44]
+    exit_bt [Button2 51]
+    subtitle_tf [EditText 52]  TEXT Futura Std Medium 14.0 "subtitle_tf"
+    title_tf [EditText 53]  TEXT CCSmash 22.0 "CONTRACTS"
+    grid_mc [Sprite 62]
+      mask_mc [Sprite 6]
+        #1 [Shape3 5]
+      anchor_mc [Sprite 54]
+      origin_mc [Sprite 54]
+      arrowLt_bt [Button2 59]
+      arrowRt_bt [Button2 61]
+  ROOT #51 [DefineSpriteTag 36]
+    sizer_mc [Sprite 6]
+      #1 [Shape3 5]
+    #3 [Sprite 8]
+      #2 [Shape2 7]
+    icon [Sprite 4]
+      #1 [Sprite 2]
+        #1 [Shape 1]
+    itemName_tf [EditText 10]  TEXT Futura Std Medium 14.0 "itemName_tf"
+    detail_mc [Sprite 20]
+      costTitle_tf [EditText 12]  TEXT Futura Std Medium 12.0 "Cost"
+      resourceIcon0 [Sprite 4]
+        #1 [Sprite 2]
+      resource0_tf [EditText 13]  TEXT Futura Std Medium 14.0 "123456"
+      rewardTitle_tf [EditText 14]  TEXT Futura Std Medium 12.0 "Cost"
+      resourceIcon1 [Sprite 4]
+        #1 [Sprite 2]
+      resource1_tf [EditText 15]  TEXT Futura Std Medium 14.0 "123456"
+      duration_tf [EditText 16]  TEXT Futura Std Medium 12.0 "Ready in 20 min"
+      clock_mc [Sprite 19]
+        #1 [Shape 18]
+    locked_mc [Sprite 23]
+      #2 [Shape2 22]
+    level_tf [EditText 24]  TEXT Futura Std Medium 14.0 "level_tflevel_tf"
+    highlightSelect_mc [Sprite 26]
+      #1 [Shape 25]
+    build_bt [Sprite 31]
+      #1 [Sprite 28]
+        #2 [Shape4 27]
+      generic_tf [EditText 30]  TEXT CCSmash 14.0 "Build"
+    buy_bt [Sprite 35]
+      #1 [Sprite 33]
+        #2 [Shape4 32]
+      generic_tf [EditText 34]  TEXT CCSmash 12.0 "Buy Now"
+== displays/screens/PU_ContractMarket.swf
+  ROOT #1 [DefineSpriteTag 60]
+    #4 [Shape4 5]
+    #5 [Sprite 7]
+      #2 [Shape4 6]
+    #8 [Sprite 7]
+      #2 [Shape4 6]
+    #11 [Sprite 7]
+      #2 [Shape4 6]
+    #14 [Sprite 7]
+      #2 [Shape4 6]
+    #17 [Sprite 7]
+      #2 [Shape4 6]
+    #20 [Shape 8]
+    exit_bt [Button2 14]
+    subtitle_tf [EditText 16]  TEXT Futura Std Heavy 14.0 "subtitle_tf"
+    title_tf [EditText 18]  TEXT CCSmash 24.0 "CONTRACTS"
+    slots_mc [Sprite 59]
+      card_mc_0 [Sprite 49]
+        #2 [Shape4 19]
+        build_bt [Sprite 25]
+        costTitle_tf [EditText 27]  TEXT Futura Std Medium 12.0 "cost:"
+        resourceIcon_mc_0 [Sprite 4]
+        resourceIcon_mc_2 [Sprite 4]
+        resourceIcon_mc_1 [Sprite 4]
+        resource_tf_2 [EditText 28]  TEXT Futura Std Heavy 12.0 "123456"
+        resource_tf_1 [EditText 29]  TEXT Futura Std Heavy 12.0 "123456"
+        resource_tf_0 [EditText 30]  TEXT Futura Std Heavy 12.0 "123456"
+        produces_tf_1 [EditText 31]  TEXT Futura Std Heavy 12.0 "123456"
+        produces_tf [EditText 32]  TEXT Futura Std Heavy 12.0 "123456"
+        smallIcon_1 [Sprite 4]
+        smallIcon [Sprite 4]
+        rewardTitle_tf [EditText 33]  TEXT Futura Std Medium 12.0 "reward:"
+        strength_tf [EditText 35]  TEXT Futura Std Extra Bold Condensed 16.0 "123"
+        strengthIcon [Sprite 4]
+        icon [Sprite 4]
+        info_tf [EditText 37]  TEXT Futura Std Medium 12.0 "To build dexterity, try eating them one at a time."
+        duration_tf [EditText 38]  TEXT Futura Std Extra Bold Condensed 14.0 "20min"
+        clock_mc [Sprite 41]
+        itemName_tf [EditText 42]  TEXT Futura Std Heavy 16.0 "itemName_tf"
+        locked_mc [Sprite 45]
+        level_tf [EditText 46]  TEXT Futura Std Heavy 14.0 "level_tflevel_tf"
+        highlightSelect [Sprite 48]
+      card_mc_2 [Sprite 49]
+        #2 [Shape4 19]
+        build_bt [Sprite 25]
+        costTitle_tf [EditText 27]  TEXT Futura Std Medium 12.0 "cost:"
+        resourceIcon_mc_0 [Sprite 4]
+        resourceIcon_mc_2 [Sprite 4]
+        resourceIcon_mc_1 [Sprite 4]
+        resource_tf_2 [EditText 28]  TEXT Futura Std Heavy 12.0 "123456"
+        resource_tf_1 [EditText 29]  TEXT Futura Std Heavy 12.0 "123456"
+        resource_tf_0 [EditText 30]  TEXT Futura Std Heavy 12.0 "123456"
+        produces_tf_1 [EditText 31]  TEXT Futura Std Heavy 12.0 "123456"
+        produces_tf [EditText 32]  TEXT Futura Std Heavy 12.0 "123456"
+        smallIcon_1 [Sprite 4]
+        smallIcon [Sprite 4]
+        rewardTitle_tf [EditText 33]  TEXT Futura Std Medium 12.0 "reward:"
+        strength_tf [EditText 35]  TEXT Futura Std Extra Bold Condensed 16.0 "123"
+        strengthIcon [Sprite 4]
+        icon [Sprite 4]
+        info_tf [EditText 37]  TEXT Futura Std Medium 12.0 "To build dexterity, try eating them one at a time."
+        duration_tf [EditText 38]  TEXT Futura Std Extra Bold Condensed 14.0 "20min"
+        clock_mc [Sprite 41]
+        itemName_tf [EditText 42]  TEXT Futura Std Heavy 16.0 "itemName_tf"
+        locked_mc [Sprite 45]
+        level_tf [EditText 46]  TEXT Futura Std Heavy 14.0 "level_tflevel_tf"
+        highlightSelect [Sprite 48]
+      card_mc_1 [Sprite 49]
+        #2 [Shape4 19]
+        build_bt [Sprite 25]
+        costTitle_tf [EditText 27]  TEXT Futura Std Medium 12.0 "cost:"
+        resourceIcon_mc_0 [Sprite 4]
+        resourceIcon_mc_2 [Sprite 4]
+        resourceIcon_mc_1 [Sprite 4]
+        resource_tf_2 [EditText 28]  TEXT Futura Std Heavy 12.0 "123456"
+        resource_tf_1 [EditText 29]  TEXT Futura Std Heavy 12.0 "123456"
+        resource_tf_0 [EditText 30]  TEXT Futura Std Heavy 12.0 "123456"
+        produces_tf_1 [EditText 31]  TEXT Futura Std Heavy 12.0 "123456"
+        produces_tf [EditText 32]  TEXT Futura Std Heavy 12.0 "123456"
+        smallIcon_1 [Sprite 4]
+        smallIcon [Sprite 4]
+        rewardTitle_tf [EditText 33]  TEXT Futura Std Medium 12.0 "reward:"
+        strength_tf [EditText 35]  TEXT Futura Std Extra Bold Condensed 16.0 "123"
+        strengthIcon [Sprite 4]
+        icon [Sprite 4]
+        info_tf [EditText 37]  TEXT Futura Std Medium 12.0 "To build dexterity, try eating them one at a time."
+        duration_tf [EditText 38]  TEXT Futura Std Extra Bold Condensed 14.0 "20min"
+        clock_mc [Sprite 41]
+        itemName_tf [EditText 42]  TEXT Futura Std Heavy 16.0 "itemName_tf"
+        locked_mc [Sprite 45]
+        level_tf [EditText 46]  TEXT Futura Std Heavy 14.0 "level_tflevel_tf"
+        highlightSelect [Sprite 48]
+      card_mc_3 [Sprite 49]
+        #2 [Shape4 19]
+        build_bt [Sprite 25]
+        costTitle_tf [EditText 27]  TEXT Futura Std Medium 12.0 "cost:"
+        resourceIcon_mc_0 [Sprite 4]
+        resourceIcon_mc_2 [Sprite 4]
+        resourceIcon_mc_1 [Sprite 4]
+        resource_tf_2 [EditText 28]  TEXT Futura Std Heavy 12.0 "123456"
+        resource_tf_1 [EditText 29]  TEXT Futura Std Heavy 12.0 "123456"
+        resource_tf_0 [EditText 30]  TEXT Futura Std Heavy 12.0 "123456"
+        produces_tf_1 [EditText 31]  TEXT Futura Std Heavy 12.0 "123456"
+        produces_tf [EditText 32]  TEXT Futura Std Heavy 12.0 "123456"
+        smallIcon_1 [Sprite 4]
+        smallIcon [Sprite 4]
+        rewardTitle_tf [EditText 33]  TEXT Futura Std Medium 12.0 "reward:"
+        strength_tf [EditText 35]  TEXT Futura Std Extra Bold Condensed 16.0 "123"
+        strengthIcon [Sprite 4]
+        icon [Sprite 4]
+        info_tf [EditText 37]  TEXT Futura Std Medium 12.0 "To build dexterity, try eating them one at a time."
+        duration_tf [EditText 38]  TEXT Futura Std Extra Bold Condensed 14.0 "20min"
+        clock_mc [Sprite 41]
+        itemName_tf [EditText 42]  TEXT Futura Std Heavy 16.0 "itemName_tf"
+        locked_mc [Sprite 45]
+        level_tf [EditText 46]  TEXT Futura Std Heavy 14.0 "level_tflevel_tf"
+        highlightSelect [Sprite 48]
+      arrowLt_bt [Button2 56]
+      arrowRt_bt [Button2 58]
+== displays/screens/PU_MasteryToken.swf
+  ROOT globalPVPReminder_mc [DefineSpriteTag 35]
+    panel_mc [Sprite 6]
+      #7 [Shape4 5]
+    #9 [Sprite 8]
+      #1 [Shape 7]
+    #11 [Sprite 12]
+      #1 [Shape 9]
+      #2 [Sprite 11]
+        #2 [Shape3 10]
+    title_tf [EditText 14]  TEXT CCSmash Regular 28.0 "You got a Mastery Token!You got a Mastery Token!"
+    ask_bt [Sprite 18]
+      #1 [Sprite 16]
+        #3 [Shape4 15]
+      generic_tf [EditText 17]  TEXT CCSmash Regular 18.0 "Share to collect more!"
+    exit_bt [Button2 24]
+    #31 [Sprite 27]
+      #1 [Shape 26]
+    value_tf [EditText 29]  TEXT Futura Std Extra Bold Condensed 32.0 "x3"
+    #34 [Sprite 31]
+      #1 [Shape 30]
+    generic_tf [EditText 33]  TEXT Futura Std Medium 14.0 "Global Reminder Dialog Box Text Global Reminder Di"
+    center_mc [Sprite 34]
+== ZGame zgame.assets.ui.FriendBar.InviteSlot (1694)
+  sizer_mc [Sprite 736]
+    #1 [Shape3 735]
+  #3 [Sprite 1686]
+    #4 [Shape2 1685]
+  #8 [Shape 1277]
+  manIcon_mc [Sprite 1279]
+    #2 [Shape2 1278]
+  profile_mask [Sprite 1276]
+    #1 [Shape 1275]
+  profileloader_mc [Sprite 92]
+    #1 [Sprite 90]
+      #1 [Shape 89]
+  profilename_tf [EditText 1687]  TEXT  12.0 ""
+  highlightSelect_mc [Button2 1688]
+  add_bt [Sprite 1693]
+    #1 [Sprite 1691]
+      #1 [Sprite 1690]
+    generic_tf [EditText 1692]  TEXT CCSmash 14.0 "Ajouter"
+== ZGame GS_Store_fla.buy_bt_67 (957)
+  #1 [Sprite 950]
+    #3 [Shape3 949]
+  generic_tf [EditText 955]  TEXT CCSmash Regular 13.0 "Unlock for 400"
+  #6 [Shape 956]
+== ZGame NeighborPick_fla.RedButton_mc2_5 (1680)
+  #1 [Sprite 1678]
+    #3 [Shape4 1677]
+  generic_tf [EditText 1679]  TEXT CCSmash Regular 16.0 "Reject"
+== ZGame GS_InventoryDialog_fla.tabButton_6 (1007)
+  icon [Sprite 997]
+    icon [Sprite 92]
+      #1 [Sprite 90]
+  tooltip_mc [Sprite 1000]
+    #1 [Shape4 998]
+    generic_tf [EditText 999]  TEXT CCSmash 18.0 "generic"
+  selected_tf [EditText 1001]  TEXT CCSmash 13.0 "Government"
+  hit_mc [Sprite 1003]
+    #1 [Shape3 1002]
+== ZGame GS_Store_fla.tabButton_left_21 (841)
+  icon [Sprite 822]
+    icon [Sprite 92]
+      #1 [Sprite 90]
+  tooltip_mc [Sprite 825]
+    #1 [Shape4 823]
+    generic_tf [EditText 824]  TEXT CCSmash Regular 18.0 "generic"
+  selected_tf [EditText 826]  TEXT CCSmash Regular 13.0 "Government"
+  new_mc [Sprite 829]
+    #1 [Sprite 79]
+      #1 [Shape3 78]
+    #4 [Shape3 828]
+  hit_mc [Sprite 831]
+    #1 [Shape3 830]
+== ZGame zgame.libs.GS_Store.StoreWindow (984)
+  storeDialog_mc [Sprite 983]
+    panel_mc [Sprite 807]
+      #1 [Shape4 804]
+      #2 [Shape 805]
+      #12 [Shape4 806]
+    #14 [Sprite 809]
+      #2 [Shape3 808]
+    #17 [Sprite 811]
+      #1 [Shape 810]
+    #48 [Shape3 812]
+    #49 [Sprite 814]
+      #1 [Shape 813]
+    exit_bt [Button2 820]
+    title_mc [EditText 821]  TEXT CCSmash Regular 36.0 "Build"
+    tab9 [Sprite 837]
+      icon [Sprite 822]
+      tooltip_mc [Sprite 825]
+      selected_tf [EditText 826]  TEXT CCSmash Regular 13.0 "Government"
+      new_mc [Sprite 829]
+      hit_mc [Sprite 831]
+    tab8 [Sprite 839]
+      icon [Sprite 822]
+      tooltip_mc [Sprite 825]
+      selected_tf [EditText 826]  TEXT CCSmash Regular 13.0 "Government"
+      new_mc [Sprite 829]
+      hit_mc [Sprite 831]
+    tab7 [Sprite 839]
+      icon [Sprite 822]
+      tooltip_mc [Sprite 825]
+      selected_tf [EditText 826]  TEXT CCSmash Regular 13.0 "Government"
+      new_mc [Sprite 829]
+      hit_mc [Sprite 831]
+    tab6 [Sprite 839]
+      icon [Sprite 822]
+      tooltip_mc [Sprite 825]
+      selected_tf [EditText 826]  TEXT CCSmash Regular 13.0 "Government"
+      new_mc [Sprite 829]
+      hit_mc [Sprite 831]
+    tab5 [Sprite 839]
+      icon [Sprite 822]
+      tooltip_mc [Sprite 825]
+      selected_tf [EditText 826]  TEXT CCSmash Regular 13.0 "Government"
+      new_mc [Sprite 829]
+      hit_mc [Sprite 831]
+    tab4 [Sprite 839]
+      icon [Sprite 822]
+      tooltip_mc [Sprite 825]
+      selected_tf [EditText 826]  TEXT CCSmash Regular 13.0 "Government"
+      new_mc [Sprite 829]
+      hit_mc [Sprite 831]
+    tab3 [Sprite 839]
+      icon [Sprite 822]
+      tooltip_mc [Sprite 825]
+      selected_tf [EditText 826]  TEXT CCSmash Regular 13.0 "Government"
+      new_mc [Sprite 829]
+      hit_mc [Sprite 831]
+    tab2 [Sprite 839]
+      icon [Sprite 822]
+      tooltip_mc [Sprite 825]
+      selected_tf [EditText 826]  TEXT CCSmash Regular 13.0 "Government"
+      new_mc [Sprite 829]
+      hit_mc [Sprite 831]
+    tab1 [Sprite 839]
+      icon [Sprite 822]
+      tooltip_mc [Sprite 825]
+      selected_tf [EditText 826]  TEXT CCSmash Regular 13.0 "Government"
+      new_mc [Sprite 829]
+      hit_mc [Sprite 831]
+    tab0 [Sprite 841]
+      icon [Sprite 822]
+      tooltip_mc [Sprite 825]
+      selected_tf [EditText 826]  TEXT CCSmash Regular 13.0 "Government"
+      new_mc [Sprite 829]
+      hit_mc [Sprite 831]
+    selectionDialog_mc [Sprite 982]
+      card_mc_0 [Sprite 974]
+      card_mc_1 [Sprite 974]
+      card_mc_2 [Sprite 974]
+      card_mc_3 [Sprite 974]
+      card_mc_4 [Sprite 974]
+      card_mc_5 [Sprite 974]
+      card_mc_6 [Sprite 974]
+      card_mc_7 [Sprite 974]
+      arrowRt_bt [Button2 978]
+      arrowLt_bt [Button2 981]
+== ZGame GS_Store_fla.tabButton_20 (839)
+  icon [Sprite 822]
+    icon [Sprite 92]
+      #1 [Sprite 90]
+  tooltip_mc [Sprite 825]
+    #1 [Shape4 823]
+    generic_tf [EditText 824]  TEXT CCSmash Regular 18.0 "generic"
+  selected_tf [EditText 826]  TEXT CCSmash Regular 13.0 "Government"
+  new_mc [Sprite 829]
+    #1 [Sprite 79]
+      #1 [Shape3 78]
+    #4 [Shape3 828]
+  hit_mc [Sprite 831]
+    #1 [Shape3 830]
+== ZGame NeighborPick_fla.greenButton_mc_3 (1676)
+  #1 [Sprite 1674]
+    #3 [Shape4 1673]
+  generic_tf [EditText 1675]  TEXT CCSmash Regular 16.0 "Dismiss and Gift"
+== ZGame GS_Store_fla.green_bt_68 (959)
+  #1 [Sprite 950]
+    #3 [Shape3 949]
+  generic_tf [EditText 958]  TEXT CCSmash Regular 14.0 "Purchase"
+== ZGame GS_InventoryDialog_fla.tabButton_right_15 (1011)
+  icon [Sprite 997]
+    icon [Sprite 92]
+      #1 [Sprite 90]
+  tooltip_mc [Sprite 1000]
+    #1 [Shape4 998]
+    generic_tf [EditText 999]  TEXT CCSmash 18.0 "generic"
+  selected_tf [EditText 1001]  TEXT CCSmash 13.0 "Government"
+  hit_mc [Sprite 1003]
+    #1 [Shape3 1002]
+== ZGame zgame.assets.ui.NeighborPickDismiss (1829)
+  #1 [Shape4 1825]
+  card_mc [Sprite 1828]
+    #1 [Shape4 1826]
+    dismiss_bt [Sprite 1676]
+      #1 [Sprite 1674]
+      generic_tf [EditText 1675]  TEXT CCSmash Regular 16.0 "Dismiss and Gift"
+    visit_bt [Sprite 1680]
+      #1 [Sprite 1678]
+      generic_tf [EditText 1679]  TEXT CCSmash Regular 16.0 "Reject"
+    popupBox_tf [EditText 1827]  TEXT Futura Std Medium 11.0 "Accept  Help?Accept  Help?"
+  bubble [Sprite 1560]
+    #4 [Shape4 1557]
+    #5 [Shape 1558]
+    portrait_mc [Sprite 92]
+      #1 [Sprite 90]
+    #10 [Shape2 1559]
+== ZGame zgame.assets.ui.NeighborPick (1683)
+  #1 [Shape4 1671]
+  card_mc [Sprite 1682]
+    #1 [Shape4 1672]
+    accept_bt [Sprite 1676]
+      #1 [Sprite 1674]
+      generic_tf [EditText 1675]  TEXT CCSmash Regular 16.0 "Dismiss and Gift"
+    reject_bt [Sprite 1680]
+      #1 [Sprite 1678]
+      generic_tf [EditText 1679]  TEXT CCSmash Regular 16.0 "Reject"
+    popupBox_tf [EditText 1681]  TEXT Futura Std Medium 11.0 "Accept  Help?Accept  Help?"
+  bubble [Sprite 1560]
+    #4 [Shape4 1557]
+    #5 [Shape 1558]
+    portrait_mc [Sprite 92]
+      #1 [Sprite 90]
+    #10 [Shape2 1559]
+== ZGame GS_Store_fla.tabButton_right_10 (837)
+  icon [Sprite 822]
+    icon [Sprite 92]
+      #1 [Sprite 90]
+  tooltip_mc [Sprite 825]
+    #1 [Shape4 823]
+    generic_tf [EditText 824]  TEXT CCSmash Regular 18.0 "generic"
+  selected_tf [EditText 826]  TEXT CCSmash Regular 13.0 "Government"
+  new_mc [Sprite 829]
+    #1 [Sprite 79]
+      #1 [Shape3 78]
+    #4 [Shape3 828]
+  hit_mc [Sprite 831]
+    #1 [Shape3 830]
+== ZGame GS_InventoryDialog_fla.select_bt_42 (1065)
+  #1 [Sprite 1063]
+    #2 [Shape4 1060]
+    #3 [Sprite 1062]
+      #1 [Shape 1061]
+  generic_tf [EditText 1064]  TEXT CCSmash 18.0 "Select"
+== ZGame GS_Store_fla.build_bt_64 (954)
+  #1 [Sprite 950]
+    #3 [Shape3 949]
+  #5 [Sprite 952]
+    #3 [Shape3 951]
+  generic_tf [EditText 953]  TEXT CCSmash Regular 14.0 "Build"
+== ZGame GenericFeedbackTextCentered (1090)
+  text_tf [EditText 1089]  TEXT Futura Std Medium 12.0 "text_tf"
+== ZGame zgame.assets.ui.NeighborPickBubble (1560)
+  #4 [Shape4 1557]
+  #5 [Shape 1558]
+  portrait_mc [Sprite 92]
+    #1 [Sprite 90]
+      #1 [Shape 89]
+  #10 [Shape2 1559]
+== ZGame zgame.assets.displays.screens.GS_InventoryDialog.InventoryWindow (1085)
+  panel_mc [Sprite 988]
+    #1 [Shape4 985]
+    #2 [Shape 986]
+    #12 [Shape4 987]
+  #14 [Sprite 990]
+    #2 [Shape3 989]
+  #17 [Sprite 992]
+    #1 [Shape 991]
+  #48 [Shape3 993]
+  #49 [Sprite 995]
+    #1 [Shape 994]
+  title_mc [EditText 996]  TEXT CCSmash 24.0 "INVENTORY"
+  tab3 [Sprite 1007]
+    icon [Sprite 997]
+      icon [Sprite 92]
+    tooltip_mc [Sprite 1000]
+      #1 [Shape4 998]
+      generic_tf [EditText 999]  TEXT CCSmash 18.0 "generic"
+    selected_tf [EditText 1001]  TEXT CCSmash 13.0 "Government"
+    hit_mc [Sprite 1003]
+      #1 [Shape3 1002]
+  tab4 [Sprite 1007]
+    icon [Sprite 997]
+      icon [Sprite 92]
+    tooltip_mc [Sprite 1000]
+      #1 [Shape4 998]
+      generic_tf [EditText 999]  TEXT CCSmash 18.0 "generic"
+    selected_tf [EditText 1001]  TEXT CCSmash 13.0 "Government"
+    hit_mc [Sprite 1003]
+      #1 [Shape3 1002]
+  tab5 [Sprite 1007]
+    icon [Sprite 997]
+      icon [Sprite 92]
+    tooltip_mc [Sprite 1000]
+      #1 [Shape4 998]
+      generic_tf [EditText 999]  TEXT CCSmash 18.0 "generic"
+    selected_tf [EditText 1001]  TEXT CCSmash 13.0 "Government"
+    hit_mc [Sprite 1003]
+      #1 [Shape3 1002]
+  tab6 [Sprite 1007]
+    icon [Sprite 997]
+      icon [Sprite 92]
+    tooltip_mc [Sprite 1000]
+      #1 [Shape4 998]
+      generic_tf [EditText 999]  TEXT CCSmash 18.0 "generic"
+    selected_tf [EditText 1001]  TEXT CCSmash 13.0 "Government"
+    hit_mc [Sprite 1003]
+      #1 [Shape3 1002]
+  tab0 [Sprite 1009]
+    icon [Sprite 997]
+      icon [Sprite 92]
+    tooltip_mc [Sprite 1000]
+      #1 [Shape4 998]
+      generic_tf [EditText 999]  TEXT CCSmash 18.0 "generic"
+    selected_tf [EditText 1001]  TEXT CCSmash 13.0 "Government"
+    hit_mc [Sprite 1003]
+      #1 [Shape3 1002]
+  tab1 [Sprite 1007]
+    icon [Sprite 997]
+      icon [Sprite 92]
+    tooltip_mc [Sprite 1000]
+      #1 [Shape4 998]
+      generic_tf [EditText 999]  TEXT CCSmash 18.0 "generic"
+    selected_tf [EditText 1001]  TEXT CCSmash 13.0 "Government"
+    hit_mc [Sprite 1003]
+      #1 [Shape3 1002]
+  tab2 [Sprite 1007]
+    icon [Sprite 997]
+      icon [Sprite 92]
+    tooltip_mc [Sprite 1000]
+      #1 [Shape4 998]
+      generic_tf [EditText 999]  TEXT CCSmash 18.0 "generic"
+    selected_tf [EditText 1001]  TEXT CCSmash 13.0 "Government"
+    hit_mc [Sprite 1003]
+      #1 [Shape3 1002]
+  tab7 [Sprite 1007]
+    icon [Sprite 997]
+      icon [Sprite 92]
+    tooltip_mc [Sprite 1000]
+      #1 [Shape4 998]
+      generic_tf [EditText 999]  TEXT CCSmash 18.0 "generic"
+    selected_tf [EditText 1001]  TEXT CCSmash 13.0 "Government"
+    hit_mc [Sprite 1003]
+      #1 [Shape3 1002]
+  tab8 [Sprite 1011]
+    icon [Sprite 997]
+      icon [Sprite 92]
+    tooltip_mc [Sprite 1000]
+      #1 [Shape4 998]
+      generic_tf [EditText 999]  TEXT CCSmash 18.0 "generic"
+    selected_tf [EditText 1001]  TEXT CCSmash 13.0 "Government"
+    hit_mc [Sprite 1003]
+      #1 [Shape3 1002]
+  slots_mc [Sprite 1079]
+    #1 [Shape 1012]
+    card_mc_0 [Sprite 1070]
+      itemCard_mc [Sprite 1069]
+    card_mc_1 [Sprite 1070]
+      itemCard_mc [Sprite 1069]
+    card_mc_2 [Sprite 1070]
+      itemCard_mc [Sprite 1069]
+    card_mc_3 [Sprite 1070]
+      itemCard_mc [Sprite 1069]
+    card_mc_4 [Sprite 1070]
+      itemCard_mc [Sprite 1069]
+    card_mc_5 [Sprite 1070]
+      itemCard_mc [Sprite 1069]
+    card_mc_6 [Sprite 1070]
+      itemCard_mc [Sprite 1069]
+    card_mc_7 [Sprite 1070]
+      itemCard_mc [Sprite 1069]
+    arrowRt_bt [Button2 1076]
+    arrowLt_bt [Button2 1078]
+  exit_bt [Button2 1084]
+== ZGame GS_InventoryDialog_fla.tabButton_left_14 (1009)
+  icon [Sprite 997]
+    icon [Sprite 92]
+      #1 [Sprite 90]
+  tooltip_mc [Sprite 1000]
+    #1 [Shape4 998]
+    generic_tf [EditText 999]  TEXT CCSmash 18.0 "generic"
+  selected_tf [EditText 1001]  TEXT CCSmash 13.0 "Government"
+  hit_mc [Sprite 1003]
+    #1 [Shape3 1002]

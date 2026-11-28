@@ -1,0 +1,27 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 354" itemID="6b064680-0000018a" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 354">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#f2ea7e" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#ffff00"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 684 102| 490 102| 473 104| 454 123| 456 120| 459 103[ 459 75 443 53| 419 23[ 410 15 389 8| 350 0[ 331 -1 308 10[ 284 20 273 32[ 262 43 259 71| 248 99| 168 97| 13 92[ -3 93 1 117[ 5 140 37 213[ 69 285 100 285[ 114 334 134 360[ 153 385 201 387| 248 390| 223 427[ 198 466 200 503[ 202 540 272 561[ 296 611 370 609[ 443 607 495 565[ 546 523 546 485| 507 398| 553 395[ 591 391 614 365[ 637 339 644 317[ 650 294 659 288[ 689 266 710 217| 746 134[ 758 100 684 102"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

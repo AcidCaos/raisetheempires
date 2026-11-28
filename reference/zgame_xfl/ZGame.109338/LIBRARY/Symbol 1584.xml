@@ -1,0 +1,108 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1584" itemID="6b064680-00000457" lastModified="1795532417" linkageClassName="DeccoCardTooltip_mc" linkageIdentifier="DeccoCardTooltip_mc" linkageExportForAS="true">
+     <timeline>
+          <DOMTimeline name="Symbol 1584">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#bfc4ef">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1583" name="info_mc2" centerPoint3DX="0.0" centerPoint3DY="-59.05">
+                                             <matrix>
+                                                  <Matrix tx="-75.15" ty="-88.5"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2" color="#659aa5">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1583" name="info_mc1" centerPoint3DX="0.0" centerPoint3DY="-116.05">
+                                             <matrix>
+                                                  <Matrix tx="-75.15" ty="-145.5"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 3" color="#ac4dba">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMDynamicText fontRenderingMode="device" name="aoe_tf" width="146.35" height="19.95" renderAsHTML="true" isSelectable="false">
+                                             <matrix>
+                                                  <Matrix tx="-73.65" ty="-166.25"/>
+                                             </matrix>
+                                             <textRuns>
+                                                  <DOMTextRun>
+                                                       <characters>Medium</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="right" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" letterSpacing="0.2" lineSpacing="0.0" rightMargin="0.0" size="14" bitmapSize="280" face="Futura Std Medium" fillColor="#342d29"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                             </textRuns>
+                                        </DOMDynamicText>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 4" color="#60a1d1">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMDynamicText fontRenderingMode="device" name="title_tf" width="145.15" height="16.0" renderAsHTML="true" isSelectable="false">
+                                             <matrix>
+                                                  <Matrix tx="-73.15" ty="-183.2"/>
+                                             </matrix>
+                                             <textRuns>
+                                                  <DOMTextRun>
+                                                       <characters>Bonus</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="left" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" letterSpacing="-0.2" lineSpacing="0.0" rightMargin="0.0" size="16" bitmapSize="320" face="CCSmash" fillColor="#fba900"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                             </textRuns>
+                                             <filters>
+                                                  <DropShadowFilter angle="44.999253346524966" blurX="9" blurY="9" color="#ffffcc" distance="1" inner="true" quality="1" strength="0.89"/>
+                                                  <BevelFilter blurX="9" blurY="9" quality="1" angle="259.9991830589993" distance="5.0" highlightColor="#ffffff" shadowColor="#df5f20" strength="1.46"/>
+                                                  <BevelFilter blurX="2" blurY="2" quality="1" angle="89.9993809572637" distance="1.0" highlightColor="#ffffff" shadowColor="#dd6822" strength="1.03"/>
+                                                  <GlowFilter blurX="4" blurY="4" color="#000000" quality="1" strength="10"/>
+                                                  <DropShadowFilter angle="44.999253346524966" blurX="1" blurY="1" color="#000000" distance="3" quality="1" strength="0.34"/>
+                                             </filters>
+                                        </DOMDynamicText>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 5" color="#fd83f5" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1577" name="bubble_mc" centerPoint3DX="66.0" centerPoint3DY="49.6">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="-0.25" a="1.25384521484375" d="1.7777862548828125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <DropShadowFilter angle="44.999253346524966" blurX="1" blurY="1" color="#000000" distance="3" quality="1" strength="0.5"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

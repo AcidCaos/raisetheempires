@@ -1,0 +1,42 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 101" itemID="6b064680-000000fd" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 101">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#e09d27" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="29.9" ty="10.25" a="-1.52587890625E-5" d="-1.52587890625E-5" b="0.020965576171875" c="0.0076141357421875"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#231604" ratio="0.03529412"/>
+                                                            <GradientEntry color="#d79c58" ratio="0.14117648"/>
+                                                            <GradientEntry color="#f7ca30" ratio="0.2784314"/>
+                                                            <GradientEntry color="#fdf7bc" ratio="0.33333334"/>
+                                                            <GradientEntry color="#fbe990" ratio="0.38039216"/>
+                                                            <GradientEntry color="#d0a928" ratio="0.4627451"/>
+                                                            <GradientEntry color="#f8d44c" ratio="0.57254905"/>
+                                                            <GradientEntry color="#cda94f" ratio="0.6627451"/>
+                                                            <GradientEntry color="#a78456" ratio="0.7764706"/>
+                                                            <GradientEntry color="#d1ae55" ratio="0.92156863"/>
+                                                            <GradientEntry color="#fefccd" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 1700 0| 0 0| 0 360| 1700 360| 1700 0"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

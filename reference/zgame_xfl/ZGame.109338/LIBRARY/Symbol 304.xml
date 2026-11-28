@@ -1,0 +1,27 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 304" itemID="6b064680-00000172" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 304">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#e767ad" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#ed1e22"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 452 451[ 381 522 281 522[ 181 522 110 451[ 39 380 39 280[ 39 180 110 109[ 181 38 281 38[ 381 38 452 109[ 523 180 523 280[ 523 380 452 451"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

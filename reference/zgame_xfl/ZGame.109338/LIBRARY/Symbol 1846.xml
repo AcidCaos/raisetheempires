@@ -1,0 +1,40 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1846" itemID="6b064680-000004f0" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 1846">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#8ef145">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 92" name="icon_mc" centerPoint3DX="28.5" centerPoint3DY="28.5">
+                                             <matrix>
+                                                  <Matrix tx="-21.5" ty="-21.5" a="0.42999267578125" d="0.42999267578125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2" color="#c5f222" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1845" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="-72.9" ty="-72.95" a="0.05279846116900444" d="0.052854157984256744"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

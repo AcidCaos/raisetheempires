@@ -1,0 +1,54 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 963" itemID="6b064680-000002e6" lastModified="1795532417" symbolType="graphic">
+     <timeline>
+          <DOMTimeline name="Symbol 963" currentFrame="0">
+               <layers>
+                    <DOMLayer name="Layer 1">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#bd0022"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 14140 2660| 13640 4900| 15900 5300| 14580 7180| 16500 8400| 14580 9640| 14680 9760| 15900 11500| 13640 11900| 14140 14140| 11900 13640| 11500 15900| 9760 14680| 9620 14600| 8400 16520| 7260 14720| 7160 14600| 5300 15900| 4900 13640| 2660 14140| 3120 12060| 3140 11900| 900 11500| 2200 9640| 2080 9540| 280 8400| 2200 7180| 2120 7040| 900 5300| 3140 4900| 3120 4740| 2660 2660| 4900 3160| 5300 900| 7040 2120| 7160 2220| 8400 300| 9620 2220| 11500 900| 11900 3160| 14140 2660"/>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 14340 2460| 12020 2980| 11620 640| 9680 2000| 8400 0| 7120 2000| 5180 640| 4760 2960| 2460 2460| 2960 4780| 640 5180| 1980 7120| 0 8400| 1980 9680| 640 11620| 2960 12040| 2460 14340| 4760 13840| 5180 16160| 7120 14820| 8400 16800| 9680 14820| 11620 16160| 12020 13840| 14340 14340| 13820 12040| 16160 11620| 14800 9680| 16800 8400| 14800 7120| 16160 5180| 13840 4780| 14340 2460"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <RadialGradient focalPointRatio="0">
+                                                            <matrix>
+                                                                 <Matrix tx="498.0" ty="650.0" a="0.75469970703125" d="-0.75469970703125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#e5002b" ratio="0.2509804"/>
+                                                            <GradientEntry color="#e5002b" ratio="0.49803922"/>
+                                                            <GradientEntry color="#b90e30" ratio="1.0"/>
+                                                       </RadialGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 14240 2560| 13740 4840| 16020 5240| 14700 7140| 16660 8400| 14700 9660| 16020 11560| 13740 11980| 14240 14240| 11960 13740| 11560 16040| 9660 14700| 8400 16660| 7140 14700| 5240 16040| 4820 13740| 2560 14240| 3060 11980| 760 11560| 2100 9660| 140 8400| 2100 7140| 760 5240| 3060 4840| 2560 2560| 4820 3060| 5240 780| 7140 2100| 8400 140| 9660 2100| 11560 780| 11960 3060| 14240 2560"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

@@ -1,0 +1,383 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 345" itemID="6b064680-00000184" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 345">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#ef77e4">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 344" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="87.55" ty="56.0" a="2.0159912109375" d="1.9720916748046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="1" duration="6" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 343" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="87.55" ty="56.0" a="2.0159912109375" d="1.9720916748046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="7" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="8" duration="6" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 343" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="87.55" ty="56.0" a="2.0159912109375" d="1.9720916748046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="14" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="15" duration="6" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 343" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="87.55" ty="56.0" a="2.0159912109375" d="1.9720916748046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="21" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="22" duration="6" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 343" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="87.55" ty="56.0" a="2.0159912109375" d="1.9720916748046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="28" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="29" duration="6" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 343" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="87.55" ty="56.0" a="2.0159912109375" d="1.9720916748046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="35" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="36" duration="6" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 343" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="87.55" ty="56.0" a="2.0159912109375" d="1.9720916748046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="42" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="43" duration="6" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 343" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="87.55" ty="56.0" a="2.0159912109375" d="1.9720916748046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2" color="#e4c60e">
+                         <frames>
+                              <DOMFrame index="0" duration="49" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 343" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="87.55" ty="56.0" a="2.0159912109375" d="1.9720916748046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 3" color="#d631d9">
+                         <frames>
+                              <DOMFrame index="0" duration="7" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="7" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 344" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="87.55" ty="56.0" a="2.0159912109375" d="1.9720916748046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="8" duration="41" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 4" color="#59d460">
+                         <frames>
+                              <DOMFrame index="0" duration="49" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 343" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="87.55" ty="56.0" a="2.0159912109375" d="1.9720916748046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 5" color="#e3ed4e">
+                         <frames>
+                              <DOMFrame index="0" duration="14" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="14" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 344" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="87.55" ty="56.0" a="2.0159912109375" d="1.9720916748046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="15" duration="34" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 6" color="#f3389e">
+                         <frames>
+                              <DOMFrame index="0" duration="49" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 343" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="87.55" ty="56.0" a="2.0159912109375" d="1.9720916748046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 7" color="#99b73d">
+                         <frames>
+                              <DOMFrame index="0" duration="21" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="21" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 344" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="87.55" ty="56.0" a="2.0159912109375" d="1.9720916748046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="22" duration="27" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 8" color="#31dc7e">
+                         <frames>
+                              <DOMFrame index="0" duration="49" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 343" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="87.55" ty="56.0" a="2.0159912109375" d="1.9720916748046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 9" color="#9edd48">
+                         <frames>
+                              <DOMFrame index="0" duration="28" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="28" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 344" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="87.55" ty="56.0" a="2.0159912109375" d="1.9720916748046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="29" duration="20" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 10" color="#54c4fc">
+                         <frames>
+                              <DOMFrame index="0" duration="49" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 343" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="87.55" ty="56.0" a="2.0159912109375" d="1.9720916748046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 11" color="#f8568a">
+                         <frames>
+                              <DOMFrame index="0" duration="35" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="35" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 344" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="87.55" ty="56.0" a="2.0159912109375" d="1.9720916748046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="36" duration="13" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 12" color="#e210c2">
+                         <frames>
+                              <DOMFrame index="0" duration="49" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 343" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="87.55" ty="56.0" a="2.0159912109375" d="1.9720916748046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 13" color="#b7f6a9">
+                         <frames>
+                              <DOMFrame index="0" duration="42" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="42" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 344" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="87.55" ty="56.0" a="2.0159912109375" d="1.9720916748046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="43" duration="6" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 14" color="#38dacc" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" duration="49" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills/>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="1.0" scaleMode="normal">
+                                                            <fill>
+                                                                 <SolidColor color="#990000"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="0" strokeStyle="1" edges="! 1805 451[ 1675 376 1528 334[ 1426 306 1317 293| 1127 282| 938 293[ 828 306 727 334[ 579 376 450 450[ 388 486 330 530[ 14 767 0 1097| 0 1108[ 14 887 330 728| 334 727[ 467 660 622 621[ 744 590 881 576| 1127 563| 1374 576[ 1510 590 1633 621[ 1788 660 1921 727| 1924 728[ 2228 879 2254 1091[ 2237 765 1924 530[ 1866 486 1805 451"/>
+                                                  <Edge fillStyle0="0" fillStyle1="0" strokeStyle="1" edges="! 0 1108| 0 1123[ 5 1016 292 938| 330 928[ 445 899 577 881| 853 853| 1127 845| 1402 853| 1679 881[ 1810 899 1924 928| 1962 938[ 2250 1016 2255 1123| 2255 1116| 2255 1112| 2255 1099| 2254 1091[ 2242 648 1924 330[ 1612 18 1179 1| 1142 0| 1136 0| 1129 0| 1127 0| 1095 0[ 649 11 330 330[ 11 649 0 1097"/>
+                                                  <Edge fillStyle0="0" fillStyle1="0" strokeStyle="1" edges="! 2255 1123| 2255 1125| 2255 1127| 2255 1129| 2255 1136| 2255 1140| 2255 1165| 2254 1173| 2253 1179[ 2236 1612 1924 1925[ 1608 2241 1166 2254| 1156 2255| 1142 2255| 1138 2255| 1131 2255| 1129 2255| 1118 2255| 1114 2255| 1075 2254[ 642 2237 330 1925[ 19 1613 2 1181| 1 1154| 0 1140| 0 1138| 0 1131| 0 1129| 0 1127| 0 1125| 0 1123"/>
+                                                  <Edge fillStyle0="0" fillStyle1="0" strokeStyle="1" edges="! 0 1131[ 5 1238 292 1317| 330 1327[ 445 1355 577 1374| 853 1401| 1127 1409| 1401 1401| 1679 1374| 1924 1327| 1962 1317[ 2252 1238 2255 1129"/>
+                                                  <Edge fillStyle0="0" fillStyle1="0" strokeStyle="1" edges="! 2 1181[ 25 1497 330 1726| 451 1805[ 580 1880 727 1921[ 828 1950 938 1962| 1127 1973| 1317 1962[ 1426 1950 1527 1921[ 1675 1880 1804 1805[ 1866 1769 1924 1726[ 2230 1496 2253 1179[ 2218 1379 1924 1525| 1921 1527[ 1788 1593 1633 1633[ 1510 1664 1374 1679| 1127 1691| 881 1679[ 744 1664 622 1633[ 467 1594 334 1527| 330 1525[ 19 1370 1 1154"/>
+                                                  <Edge fillStyle0="0" fillStyle1="0" strokeStyle="1" edges="! 1166 2254| 1164 2254| 1156 2255"/>
+                                                  <Edge fillStyle0="0" fillStyle1="0" strokeStyle="1" edges="! 0 1127| 2255 1127"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

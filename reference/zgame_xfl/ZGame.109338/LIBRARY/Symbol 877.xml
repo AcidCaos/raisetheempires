@@ -1,0 +1,606 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 877" itemID="6b064680-000002bd" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 877">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#9c26d4">
+                         <frames>
+                              <DOMFrame index="0" duration="36" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 876" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2" color="#44f8d4">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.899993896484375" d="0.899993896484375"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="1" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.899932861328125" d="0.899932861328125" b="0.0083160400390625" c="-0.0083160400390625"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="2" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8997802734375" d="0.8997802734375" b="0.0196380615234375" c="-0.0196380615234375"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="3" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8994598388671875" d="0.8994598388671875" b="0.0279998779296875" c="-0.0279998779296875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="4" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8990020751953125" d="0.8990020751953125" b="0.0392913818359375" c="-0.0392913818359375"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="5" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8985595703125" d="0.8985595703125" b="0.0476531982421875" c="-0.0476531982421875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="6" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8978729248046875" d="0.8978729248046875" b="0.0589447021484375" c="-0.0589447021484375"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="7" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.897247314453125" d="0.897247314453125" b="0.0672454833984375" c="-0.0672454833984375"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="8" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.89630126953125" d="0.89630126953125" b="0.078521728515625" c="-0.078521728515625"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="9" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8955078125" d="0.8955078125" b="0.08685302734375" c="-0.08685302734375"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="10" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8943023681640625" d="0.8943023681640625" b="0.0980987548828125" c="-0.0980987548828125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="11" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.893341064453125" d="0.893341064453125" b="0.1063995361328125" c="-0.1063995361328125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="12" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.891876220703125" d="0.891876220703125" b="0.11761474609375" c="-0.11761474609375"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="13" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8907318115234375" d="0.8907318115234375" b="0.12591552734375" c="-0.12591552734375"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="14" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8890380859375" d="0.8890380859375" b="0.1370697021484375" c="-0.1370697021484375"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="15" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8877105712890625" d="0.8877105712890625" b="0.14532470703125" c="-0.14532470703125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="16" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.885772705078125" d="0.885772705078125" b="0.1564788818359375" c="-0.1564788818359375"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="17" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8842620849609375" d="0.8842620849609375" b="0.1647186279296875" c="-0.1647186279296875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="18" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.882080078125" d="0.882080078125" b="0.175811767578125" c="-0.175811767578125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="19" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.88037109375" d="0.88037109375" b="0.1840057373046875" c="-0.1840057373046875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="20" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.877960205078125" d="0.877960205078125" b="0.195068359375" c="-0.195068359375"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="21" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8760833740234375" d="0.8760833740234375" b="0.2031707763671875" c="-0.2031707763671875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="22" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8734283447265625" d="0.8734283447265625" b="0.21417236328125" c="-0.21417236328125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="23" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.871368408203125" d="0.871368408203125" b="0.2222900390625" c="-0.2222900390625"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="24" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8684844970703125" d="0.8684844970703125" b="0.2332305908203125" c="-0.2332305908203125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="25" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8662567138671875" d="0.8662567138671875" b="0.2413177490234375" c="-0.2413177490234375"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="26" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8631134033203125" d="0.8631134033203125" b="0.2521820068359375" c="-0.2521820068359375"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="27" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8607025146484375" d="0.8607025146484375" b="0.26019287109375" c="-0.26019287109375"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="28" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8573455810546875" d="0.8573455810546875" b="0.2709808349609375" c="-0.2709808349609375"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="29" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8547515869140625" d="0.8547515869140625" b="0.2789459228515625" c="-0.2789459228515625"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="30" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8511505126953125" d="0.8511505126953125" b="0.2896728515625" c="-0.2896728515625"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="31" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8484039306640625" d="0.8484039306640625" b="0.297576904296875" c="-0.297576904296875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="32" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8445587158203125" d="0.8445587158203125" b="0.3082122802734375" c="-0.3082122802734375"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="33" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8416290283203125" d="0.8416290283203125" b="0.3160552978515625" c="-0.3160552978515625"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="34" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.837554931640625" d="0.837554931640625" b="0.326629638671875" c="-0.326629638671875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="35" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 873" centerPoint3DX="147.0" centerPoint3DY="148.65">
+                                             <matrix>
+                                                  <Matrix tx="74.0" ty="75.65" a="0.8344573974609375" d="0.8344573974609375" b="0.3371429443359375" c="-0.3371429443359375"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="180"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 3" color="#a8da19" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" duration="36" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#ffffff" alpha="1.0"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="2">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="81.05" ty="181.5" a="0.0" d="0.0" b="0.01953125" c="-0.091552734375"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#0089ff" alpha="1.0" ratio="0.0"/>
+                                                            <GradientEntry color="#7ab5ff" alpha="1.0" ratio="0.8784314"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="2.0" pixelHinting="true" scaleMode="normal">
+                                                            <fill>
+                                                                 <SolidColor color="#b8d6ff"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="1" edges="! 3000 3316| 3000 137[ 3000 2 2892 0| 112 0[ 0 0 0 137| 0 3316"/>
+                                                  <Edge fillStyle0="1" fillStyle1="2" strokeStyle="0" edges="! 0 3316| 3000 3316"/>
+                                                  <Edge fillStyle0="0" fillStyle1="2" strokeStyle="1" edges="! 3000 3316| 3000 3812[ 2997 3938 2892 3940| 112 3940[ 4 3940 0 3812| 0 3316"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

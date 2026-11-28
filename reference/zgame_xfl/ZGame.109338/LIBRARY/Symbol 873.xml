@@ -1,0 +1,33 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 873" itemID="6b064680-000002ba" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 873">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#b7b451" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <RadialGradient focalPointRatio="0">
+                                                            <matrix>
+                                                                 <Matrix tx="0.0" ty="0.0" a="0.090301513671875" d="0.090301513671875"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#ffcc00" alpha="1.0" ratio="0.49803922"/>
+                                                            <GradientEntry color="#ffffff" alpha="0.0" ratio="1.0"/>
+                                                       </RadialGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 296 -1432| 9 -23| 560 -1354[ 697 -1297 822 -1210| 14 -12| 1033 -1032[ 1142 -923 1223 -802| 29 -12| 1353 -561[ 1409 -426 1436 -278| 12 -2| 10 0| 1460 0[ 1460 151 1434 292| 8 2| 5 3| 1353 561[ 1297 696 1212 818| 5 4| 7 7| 1032 1032[ 926 1138 809 1218| 7 7| 4 4| 7 19| 560 1354[ 427 1408 283 1435| 7 19| 2 9| 1 18| 1 1460| 0 1460[ -149 1460 -287 1434| 1 18| 1 6| -9 21| -561 1353[ -693 1298 -815 1215| -9 21| -5 9| -16 17| -1032 1033| -1033 1032[ -1138 927 -1216 812| -16 17| -1 2| -5 2| -1353 561[ -1409 426 -1435 280| -5 2| -1 1| -2 0| -3 0| -1460 0[ -1460 -151 -1433 -291| -3 0| -1354 -559[ -1298 -695 -1212 -818| -1 -1| -1033 -1033[ -925 -1141 -806 -1221| -5 -12| -561 -1353[ -425 -1410 -276 -1436| 1 -14| 1 -1460[ 154 -1460 296 -1432"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

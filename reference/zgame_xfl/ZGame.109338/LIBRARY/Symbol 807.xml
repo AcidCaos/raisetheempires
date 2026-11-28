@@ -1,0 +1,101 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 807" itemID="6b064680-0000029f" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 807">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#4ffc4a">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 806" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2" color="#c8d754" layerType="mask" locked="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#f0e9dc"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 15064 820| 15064 10780[ 15064 10860 15008 10917[ 14951 10974 14870 10974| 272 10974[ 191 10974 134 10917[ 78 10860 78 10780| 78 820[ 78 739 134 682[ 192 626 272 626| 3938 626| 3938 273[ 3938 193 3995 135[ 4052 78 4132 78| 11010 78[ 11090 78 11147 135[ 11204 193 11204 273| 11204 626| 14870 626[ 14950 626 15008 682[ 15064 739 15064 820"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 3" color="#d6bd68" parentLayerIndex="1" locked="true">
+                         <frames>
+                              <DOMFrame index="0" duration="1" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 4" color="#bc07de" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="382.95" ty="275.95" a="0.0" d="0.0" b="-0.33447265625" c="0.45733642578125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#ffca5f" alpha="1.0" ratio="0.14509805"/>
+                                                            <GradientEntry color="#f0e9dc" alpha="1.0" ratio="0.52156866"/>
+                                                            <GradientEntry color="#f0e9dc" alpha="1.0" ratio="0.9019608"/>
+                                                            <GradientEntry color="#ffca5f" alpha="1.0" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="4.0" scaleMode="normal">
+                                                            <fill>
+                                                                 <SolidColor color="#f2f2f2"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                                  <StrokeStyle index="2">
+                                                       <SolidStroke weight="4.0" scaleMode="normal">
+                                                            <fill>
+                                                                 <SolidColor color="#d4872e"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                                  <StrokeStyle index="3">
+                                                       <SolidStroke weight="2.0" scaleMode="normal">
+                                                            <fill>
+                                                                 <SolidColor color="#663300"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="1" edges="! 15008 682[ 15064 739 15064 820| 15064 10780[ 15064 10860 15008 10917[ 14951 10974 14870 10974| 272 10974[ 191 10974 134 10917[ 78 10860 78 10780| 78 820[ 78 739 134 682[ 192 626 272 626| 3938 626| 3938 273[ 3938 193 3995 135[ 4052 78 4132 78| 11010 78[ 11090 78 11147 135[ 11204 193 11204 273| 11204 626| 14870 626[ 14950 626 15008 682"/>
+                                                  <Edge fillStyle0="0" fillStyle1="0" strokeStyle="3" edges="! 15062 627[ 14982 547 14870 547| 11282 547| 11282 273[ 11282 161 11202 80[ 11122 0 11010 0| 4132 0[ 4020 0 3940 80[ 3860 161 3860 273| 3860 547| 272 547[ 160 547 80 627[ 0 707 0 820| 0 10780[ 0 10893 80 10973[ 159 11053 272 11053| 14870 11053[ 14983 11053 15062 10973[ 15142 10893 15142 10780| 15142 820[ 15142 707 15062 627"/>
+                                                  <Edge fillStyle0="0" fillStyle1="0" strokeStyle="2" edges="! 15035 655[ 14967 586 14870 586| 11243 586| 11243 273[ 11243 176 11175 108[ 11106 39 11010 39| 4132 39[ 4036 39 3967 108[ 3899 176 3899 273| 3899 586| 272 586[ 175 586 107 655[ 39 724 39 820| 39 10780[ 39 10876 107 10945[ 175 11013 272 11013| 14870 11013[ 14967 11013 15035 10945[ 15103 10876 15103 10780| 15103 820[ 15103 724 15035 655"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

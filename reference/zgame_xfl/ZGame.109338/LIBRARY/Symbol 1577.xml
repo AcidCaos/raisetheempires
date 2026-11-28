@@ -1,0 +1,40 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1577" itemID="6b064680-00000455" lastModified="1795532417" scaleGridLeft="-33" scaleGridRight="33" scaleGridTop="-68" scaleGridBottom="-25.5">
+     <timeline>
+          <DOMTimeline name="Symbol 1577">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#9ae35e" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#e5ddce" alpha="1.0"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="2">
+                                                       <SolidColor color="#ffffff" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="2.0" pixelHinting="true" scaleMode="normal" caps="none" joints="miter">
+                                                            <fill>
+                                                                 <SolidColor color="#6699ff"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="2" strokeStyle="1" edges="! 1300 -1410| 1300 -1361| 1300 -509| 1300 -424[ 1300 -340 1195 -340| 661 -340| 300 -340| 1 -40| -300 -340| -661 -340| -1198 -340[ -1300 -340 -1300 -424| -1300 -509| -1300 -1361| -1300 -1410"/>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="1" edges="! -1300 -1410| -1300 -1906[ -1297 -1986 -1198 -1986| -661 -1986| 661 -1986| 1195 -1986[ 1297 -1986 1300 -1906| 1300 -1410"/>
+                                                  <Edge fillStyle0="2" fillStyle1="1" strokeStyle="0" edges="! 1300 -1410| 661 -1410| -661 -1410| -1300 -1410"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

@@ -1,0 +1,27 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 332" itemID="6b064680-0000017e" lastModified="1795532417" scaleGridLeft="49.7" scaleGridRight="149.1" scaleGridTop="19.05" scaleGridBottom="57.3">
+     <timeline>
+          <DOMTimeline name="Symbol 332">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#deea98" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#990000"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 102 0| 993 0| 2983 0| 3874 0[ 3916 0 3946 28[ 3976 56 3976 95| 3976 380| 3976 1147| 3976 1431[ 3976 1471 3946 1499[ 3916 1527 3874 1527| 2983 1527| 993 1527| 102 1527[ 60 1527 30 1499[ 0 1471 0 1431| 0 1147| 0 380| 0 95[ 0 56 30 28[ 60 0 102 0"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

@@ -1,0 +1,35 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1484" itemID="6b064680-00000418" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 1484">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#a3e949" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <RadialGradient focalPointRatio="0">
+                                                            <matrix>
+                                                                 <Matrix tx="60.0" ty="60.0" a="0.0732421875" d="-0.0732421875"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#f37e5e" alpha="0.0" ratio="0.2"/>
+                                                            <GradientEntry color="#f37e5e" alpha="1.0" ratio="0.69803923"/>
+                                                            <GradientEntry color="#ec1e22" alpha="1.0" ratio="0.8980392"/>
+                                                            <GradientEntry color="#cf2429" alpha="1.0" ratio="0.9882353"/>
+                                                       </RadialGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 2400 1200[ 2400 1697 2048 2048[ 1697 2400 1200 2400[ 703 2400 351 2048[ 0 1697 0 1200[ 0 703 351 351[ 703 0 1200 0[ 1697 0 2048 351[ 2400 703 2400 1200"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

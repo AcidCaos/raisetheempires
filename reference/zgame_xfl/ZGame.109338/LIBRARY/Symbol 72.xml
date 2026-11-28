@@ -1,0 +1,27 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 72" itemID="6b064680-000000f0" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 72">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#a069b6" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#ff9900"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 1747 0| 1780 6[ 1795 11 1808 22| 1827 47| 1833 75| 1833 278[ 1833 309 1808 332[ 1781 354 1745 354| 88 354[ 52 354 26 332[ 0 309 0 278| 0 93| 0 91| 2 60[ 7 39 26 22[ 42 9 62 4| 86 0| 88 0| 1745 0| 1747 0"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

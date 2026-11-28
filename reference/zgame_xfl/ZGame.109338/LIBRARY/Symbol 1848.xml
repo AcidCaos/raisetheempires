@@ -1,0 +1,34 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1848" itemID="6b064680-000004f1" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 1848">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#9d46b7" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMDynamicText fontRenderingMode="device" name="title_tf" width="321.0" height="37.15" renderAsHTML="true" isSelectable="false" lineType="multiline">
+                                             <matrix>
+                                                  <Matrix tx="22.0" ty="2.15"/>
+                                             </matrix>
+                                             <textRuns>
+                                                  <DOMTextRun>
+                                                       <characters> POISON GAS!</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="center" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" letterSpacing="2.0" lineSpacing="0.0" rightMargin="0.0" size="31" bitmapSize="620" face="CCSmash Regular" fillColor="#ffffff"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                             </textRuns>
+                                             <filters>
+                                                  <GlowFilter blurX="2" blurY="2" color="#3399cc" quality="3" strength="10"/>
+                                                  <GlowFilter blurX="2" blurY="2" color="#000099" quality="3" strength="10"/>
+                                                  <DropShadowFilter angle="44.999253346524966" blurX="0" blurY="0" color="#000066" distance="2" quality="1" strength="0.5"/>
+                                             </filters>
+                                        </DOMDynamicText>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

@@ -1,0 +1,66 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 900" itemID="6b064680-000002ca" lastModified="1795532417" symbolType="graphic">
+     <timeline>
+          <DOMTimeline name="Symbol 900" currentFrame="0">
+               <layers>
+                    <DOMLayer name="Layer 1">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#734495" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 950 583| 1736 931| 982 1375| 1229 1647| 557 1305| 1248 836| 950 583"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#8e60a8" alpha="1.0"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="2">
+                                                       <SolidColor color="#8e60a8" alpha="0.49803922"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="3">
+                                                       <SolidColor color="#8e60a8" alpha="0.16078432"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="4">
+                                                       <SolidColor color="#8e60a8" alpha="0.32941177"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="5">
+                                                       <SolidColor color="#8e60a8" alpha="0.6627451"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="6">
+                                                       <SolidColor color="#8e60a8" alpha="0.83137256"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="3" strokeStyle="0" edges="! -14 -46| 20 -43| 2050 879[ 2067 886 2074 903[ 2081 919 2076 937[ 2070 954 2054 964| 1268 1421| 2238 2190[ 2252 2201 2256 2219[ 2259 2236 2249 2252[ 2239 2268 2222 2273| 2188 2271| 234 1373[ 217 1365 210 1349[ 203 1332 208 1315[ 214 1298 229 1288| 971 832| -30 38[ -44 26 -47 9[ -50 -9 -41 -25[ -31 -41 -14 -46"/>
+                                                  <Edge fillStyle0="3" fillStyle1="4" strokeStyle="0" edges="! -12 -38| 17 -36| 2047 886| 2067 906[ 2073 920 2068 935[ 2063 949 2050 957| 1254 1420| 2233 2196[ 2245 2205 2248 2220[ 2250 2235 2242 2248[ 2234 2261 2220 2266| 2192 2264| 238 1366[ 224 1359 218 1345[ 211 1331 216 1317[ 220 1303 233 1295| 985 833| -25 32[ -37 22 -39 7[ -42 -8 -34 -21| -12 -38"/>
+                                                  <Edge fillStyle0="4" fillStyle1="2" strokeStyle="0" edges="! -9 -30| 13 -29| 2043 893| 2060 909[ 2064 920 2061 932[ 2057 943 2046 950| 1240 1419| 2228 2202| 2240 2222[ 2242 2233 2236 2244[ 2229 2254 2218 2258| 2195 2256| 241 1358[ 230 1353 225 1342[ 220 1331 224 1320[ 227 1308 237 1302| 998 834| -20 25| -31 6[ -34 -6 -27 -16[ -21 -27 -9 -30"/>
+                                                  <Edge fillStyle0="2" fillStyle1="5" strokeStyle="0" edges="! -7 -23| 10 -22| 2040 900| 2052 913[ 2056 921 2053 930| 2042 943| 1226 1418| 2223 2208| 2232 2223| 2229 2240| 2215 2250| 2198 2249| 244 1351| 232 1339[ 228 1330 231 1322[ 234 1313 242 1309| 1012 835| -15 19| -23 4| -20 -12| -7 -23"/>
+                                                  <Edge fillStyle0="5" fillStyle1="6" strokeStyle="0" edges="! -4 -15| 7 -14| 2037 908| 2045 916| 2045 927| 2038 936| 1212 1417| 2218 2215[ 2223 2218 2224 2224| 2222 2236| 2213 2243| 2202 2242| 248 1344| 240 1336| 239 1325| 246 1316| 1026 836| -10 13| -15 3| -13 -8| -4 -15"/>
+                                                  <Edge fillStyle0="6" fillStyle1="1" strokeStyle="0" edges="! -2 -7| 4 -7| 2034 915| 2038 919| 2038 925| 2034 929| 1198 1416| 2213 2221| 2216 2226| 2215 2231| 2211 2235| 2205 2235| 251 1337| 247 1332| 247 1327| 250 1322| 1040 836| -5 7| -8 2| -7 -4| -2 -7"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

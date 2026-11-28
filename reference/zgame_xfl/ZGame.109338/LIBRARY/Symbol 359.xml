@@ -1,0 +1,58 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 359" itemID="6b064680-0000018e" lastModified="1795532417" symbolType="graphic">
+     <timeline>
+          <DOMTimeline name="Symbol 359" currentFrame="0">
+               <layers>
+                    <DOMLayer name="Layer 1">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <RadialGradient focalPointRatio="0">
+                                                            <matrix>
+                                                                 <Matrix tx="59.0" ty="58.95" a="0.0400543212890625" d="0.0400543212890625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#ff0000" alpha="1.0" ratio="0.8627451"/>
+                                                            <GradientEntry color="#ff0000" alpha="0.0" ratio="1.0"/>
+                                                       </RadialGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 1180 499[ 1461 499 1659 698[ 1860 898 1860 1179[ 1860 1463 1659 1660[ 1461 1859 1180 1859[ 898 1859 698 1660[ 500 1463 500 1179[ 500 898 698 698[ 898 499 1180 499"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <RadialGradient focalPointRatio="0">
+                                                            <matrix>
+                                                                 <Matrix tx="59.0" ty="58.95" a="0.069488525390625" d="0.069488525390625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#ff0000" alpha="1.0" ratio="0.11372549"/>
+                                                            <GradientEntry color="#ff0000" alpha="0.0" ratio="1.0"/>
+                                                       </RadialGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 2013 344[ 2359 690 2359 1179[ 2359 1669 2013 2013[ 1669 2359 1180 2359[ 691 2359 344 2013[ 0 1669 0 1179[ 0 690 344 344[ 691 0 1180 0[ 1669 0 2013 344"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

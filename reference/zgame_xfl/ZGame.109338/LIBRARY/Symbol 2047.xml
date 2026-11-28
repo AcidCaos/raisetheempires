@@ -1,0 +1,55 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 2047" itemID="6b064680-00000566" lastModified="1795532417" symbolType="graphic">
+     <timeline>
+          <DOMTimeline name="Symbol 2047" currentFrame="0">
+               <layers>
+                    <DOMLayer name="Layer 1">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <RadialGradient focalPointRatio="0">
+                                                            <matrix>
+                                                                 <Matrix tx="360.0" ty="360.0" a="0.41168212890625" d="-0.41168212890625" b="6.103515625E-4" c="6.103515625E-4"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#e673e1" ratio="0.36078432"/>
+                                                            <GradientEntry color="#d968d5" ratio="0.49803922"/>
+                                                            <GradientEntry color="#b94ab5" ratio="0.7490196"/>
+                                                            <GradientEntry color="#93288f" ratio="1.0"/>
+                                                       </RadialGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 11980 2440[ 13960 4420 13960 7220[ 13960 10000 11980 11980[ 10000 13960 7200 13960[ 4420 13960 2440 11980[ 460 10000 460 7200[ 460 4420 2440 2440[ 4420 460 7220 460[ 10000 460 11980 2440"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#2e3192"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 7220 920[ 4620 920 2760 2760[ 920 4600 900 7200[ 900 9780 2740 11660[ 4620 13500 7200 13500[ 9800 13500 11660 11660[ 13500 9820 13520 7220[ 13520 4640 11680 2760[ 9800 920 7220 920"/>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 12300 2120[ 14440 4280 14400 7220[ 14400 10200 12300 12300[ 10180 14400 7200 14400[ 4220 14400 2120 12300[ 0 10140 0 7200[ 20 4220 2120 2120[ 4240 0 7220 0[ 10220 40 12300 2120"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

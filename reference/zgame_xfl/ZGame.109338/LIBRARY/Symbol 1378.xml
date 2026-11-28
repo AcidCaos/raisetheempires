@@ -1,0 +1,33 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1378" itemID="6b064680-000003d7" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 1378">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#dba0a1" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-69.1" ty="25.8" a="0.0" d="0.0" b="-0.088897705078125" c="0.08624267578125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#ffffff" alpha="1.0" ratio="0.0"/>
+                                                            <GradientEntry color="#ffffff" alpha="0.0" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 431 76| 457 70[ 530 61 588 108[ 647 156 656 234[ 663 289 640 337| 664 352[ 706 387 713 443[ 719 497 687 540[ 654 583 602 591[ 549 597 506 562| 476 529[ 453 556 418 561| 378 559| 381 574[ 387 628 355 673[ 323 715 270 723[ 217 729 174 695[ 136 663 127 612| 114 615[ 72 620 39 593[ 6 566 1 523[ -4 478 22 444| 41 424| 36 397[ 28 325 71 267| 75 261[ 63 245 61 224[ 57 191 76 167[ 95 142 125 138| 160 141| 152 112[ 148 71 173 38[ 197 5 237 1[ 276 -6 308 21| 325 38[ 327 31 332 25[ 346 6 370 3[ 393 0 411 14[ 430 30 432 54| 431 76"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

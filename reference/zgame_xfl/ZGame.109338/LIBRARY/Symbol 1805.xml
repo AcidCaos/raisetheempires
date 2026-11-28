@@ -1,0 +1,2111 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1805" itemID="6b064680-000004d3" lastModified="1795532417" linkageClassName="StrangerBar_fla.Door_anim_mc_62" linkageIdentifier="StrangerBar_fla.Door_anim_mc_62" linkageExportForAS="true">
+     <timeline>
+          <DOMTimeline name="Symbol 1805">
+               <layers>
+                    <DOMLayer name="Labels Layer" color="#acbbc9">
+                         <frames>
+                              <DOMFrame index="0" duration="4" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="4" keyMode="9728" name="_reveal0" labelType="name">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="5" duration="7" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="12" keyMode="9728" name="_reveal1" labelType="name">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="13" duration="11" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="24" keyMode="9728" name="_activate0" labelType="name">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="25" duration="19" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="44" keyMode="9728" name="_revealNextDoor" labelType="name">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="45" duration="24" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="69" keyMode="9728" name="_activate1" labelType="name">
+                                   <elements/>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Script Layer" color="#4d64e9">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <Actionscript>
+                                        <script>stop();
+</script>
+                                   </Actionscript>
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="1" duration="11" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="12" keyMode="9728">
+                                   <Actionscript>
+                                        <script>stop();
+</script>
+                                   </Actionscript>
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="13" duration="31" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="44" keyMode="9728">
+                                   <Actionscript>
+                                        <script>dispatchEvent(new Event("triggerNextCard"));
+</script>
+                                   </Actionscript>
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="45" duration="24" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="69" keyMode="9728">
+                                   <Actionscript>
+                                        <script>stop();
+</script>
+                                   </Actionscript>
+                                   <elements/>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 3" color="#de6cc7">
+                         <frames>
+                              <DOMFrame index="0" duration="4" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1800" name="num_mc" centerPoint3DX="31.6" centerPoint3DY="255.3">
+                                             <matrix>
+                                                  <Matrix tx="-2.75" ty="226.45"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="0"/>
+                                                  <GlowFilter blurX="0" blurY="0" color="#ff0000" quality="1" strength="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="4" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1800" name="num_mc" centerPoint3DX="32.95" centerPoint3DY="34.1">
+                                             <matrix>
+                                                  <Matrix tx="-1.4" ty="5.25"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.0"/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="0"/>
+                                                  <GlowFilter blurX="0" blurY="0" color="#ff0000" quality="1" strength="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="5" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1800" name="num_mc" centerPoint3DX="32.95" centerPoint3DY="34.1">
+                                             <matrix>
+                                                  <Matrix tx="-1.4" ty="5.25"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.359375"/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="0"/>
+                                                  <GlowFilter blurX="0" blurY="0" color="#ff0000" quality="1" strength="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="6" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1800" name="num_mc" centerPoint3DX="32.95" centerPoint3DY="34.1">
+                                             <matrix>
+                                                  <Matrix tx="-1.4" ty="5.25"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.640625"/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="0"/>
+                                                  <GlowFilter blurX="0" blurY="0" color="#ff0000" quality="1" strength="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="7" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1800" name="num_mc" centerPoint3DX="32.95" centerPoint3DY="34.1">
+                                             <matrix>
+                                                  <Matrix tx="-1.4" ty="5.25"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.83984375"/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="0"/>
+                                                  <GlowFilter blurX="0" blurY="0" color="#ff0000" quality="1" strength="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="8" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1800" name="num_mc" centerPoint3DX="32.95" centerPoint3DY="34.1">
+                                             <matrix>
+                                                  <Matrix tx="-1.4" ty="5.25"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.9609375"/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="0"/>
+                                                  <GlowFilter blurX="0" blurY="0" color="#ff0000" quality="1" strength="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="9" duration="16" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1800" name="num_mc" centerPoint3DX="32.95" centerPoint3DY="34.1">
+                                             <matrix>
+                                                  <Matrix tx="-1.4" ty="5.25"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="0"/>
+                                                  <GlowFilter blurX="0" blurY="0" color="#ff0000" quality="1" strength="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="25" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1800" name="num_mc" centerPoint3DX="32.95" centerPoint3DY="34.1">
+                                             <matrix>
+                                                  <Matrix tx="-1.4" ty="5.25"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.80078125"/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="0"/>
+                                                  <GlowFilter blurX="0" blurY="0" color="#ff0000" quality="1" strength="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="26" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1800" name="num_mc" centerPoint3DX="32.95" centerPoint3DY="34.1">
+                                             <matrix>
+                                                  <Matrix tx="-1.4" ty="5.25"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.6015625"/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="0"/>
+                                                  <GlowFilter blurX="0" blurY="0" color="#ff0000" quality="1" strength="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="27" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1800" name="num_mc" centerPoint3DX="32.95" centerPoint3DY="34.1">
+                                             <matrix>
+                                                  <Matrix tx="-1.4" ty="5.25"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.3984375"/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="0"/>
+                                                  <GlowFilter blurX="0" blurY="0" color="#ff0000" quality="1" strength="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="28" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1800" name="num_mc" centerPoint3DX="32.95" centerPoint3DY="34.1">
+                                             <matrix>
+                                                  <Matrix tx="-1.4" ty="5.25"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.19921875"/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="0"/>
+                                                  <GlowFilter blurX="0" blurY="0" color="#ff0000" quality="1" strength="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="29" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1800" name="num_mc" centerPoint3DX="32.95" centerPoint3DY="34.1">
+                                             <matrix>
+                                                  <Matrix tx="-1.4" ty="5.25"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.0"/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="0"/>
+                                                  <GlowFilter blurX="0" blurY="0" color="#ff0000" quality="1" strength="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="30" duration="50" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1800" name="num_mc" centerPoint3DX="31.6" centerPoint3DY="255.3">
+                                             <matrix>
+                                                  <Matrix tx="-2.75" ty="226.45"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="0"/>
+                                                  <GlowFilter blurX="0" blurY="0" color="#ff0000" quality="1" strength="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 4" color="#fbadda">
+                         <frames>
+                              <DOMFrame index="0" duration="40" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="106.7" centerPoint3DY="260.2">
+                                             <matrix>
+                                                  <Matrix tx="72.75" ty="243.8"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="40" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="90.1" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="56.15" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.0"/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="0"/>
+                                                  <GlowFilter blurX="0" blurY="0" color="#ff0000" quality="1" strength="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="41" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="93.65" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="59.7" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.2109375"/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="12" hue="-180"/>
+                                                  <GlowFilter blurX="1.049346923828125" blurY="1.049346923828125" color="#ff0000" quality="1" strength="0.45"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="42" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="96.8" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="62.85" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.39453125"/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="23" hue="-180"/>
+                                                  <GlowFilter blurX="1.975250244140625" blurY="1.975250244140625" color="#ff0000" quality="1" strength="0.85"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="43" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="99.55" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="65.6" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.5546875"/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="32" hue="-180"/>
+                                                  <GlowFilter blurX="2.7777099609375" blurY="2.7777099609375" color="#ff0000" quality="1" strength="1.2"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="44" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="101.85" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="67.9" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.69140625"/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="40" hue="-180"/>
+                                                  <GlowFilter blurX="3.45672607421875" blurY="3.45672607421875" color="#ff0000" quality="1" strength="1.5"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="45" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="103.75" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="69.8" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.80078125"/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="47" hue="-180"/>
+                                                  <GlowFilter blurX="4.012298583984375" blurY="4.012298583984375" color="#ff0000" quality="1" strength="1.74"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="46" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="105.2" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="71.25" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.890625"/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="52" hue="-180"/>
+                                                  <GlowFilter blurX="4.444427490234375" blurY="4.444427490234375" color="#ff0000" quality="1" strength="1.92"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="47" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="106.25" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="72.3" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.94921875"/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="55" hue="-180"/>
+                                                  <GlowFilter blurX="4.7530364990234375" blurY="4.7530364990234375" color="#ff0000" quality="1" strength="2.06"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="48" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="106.9" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="72.95" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.98828125"/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="57" hue="-180"/>
+                                                  <GlowFilter blurX="4.938201904296875" blurY="4.938201904296875" color="#ff0000" quality="1" strength="2.14"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="49" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="107.1" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="73.15" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="58" hue="-180"/>
+                                                  <GlowFilter blurX="5" blurY="5" color="#ff0000" quality="1" strength="2.17"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="50" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="107.1" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="73.15" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="56" hue="-180"/>
+                                                  <GlowFilter blurX="4.8000335693359375" blurY="4.8000335693359375" color="#ff0000" quality="1" strength="2.08"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="51" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="107.1" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="73.15" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="50" hue="-180"/>
+                                                  <GlowFilter blurX="4.2000579833984375" blurY="4.2000579833984375" color="#ff0000" quality="1" strength="1.82"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="52" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="107.1" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="73.15" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="41" hue="-180"/>
+                                                  <GlowFilter blurX="3.2000732421875" blurY="3.2000732421875" color="#ff0000" quality="1" strength="1.38"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="53" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="107.1" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="73.15" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="27" hue="-180"/>
+                                                  <GlowFilter blurX="1.8000030517578125" blurY="1.8000030517578125" color="#ff0000" quality="1" strength="0.78"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="54" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="107.1" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="73.15" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="10" hue="-180"/>
+                                                  <GlowFilter blurX="0" blurY="0" color="#ff0000" quality="1" strength="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="55" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="107.1" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="73.15" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="12" hue="-180"/>
+                                                  <GlowFilter blurX="0.1999664306640625" blurY="0.1999664306640625" color="#ff0000" quality="1" strength="0.08"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="56" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="107.1" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="73.15" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="18" hue="-180"/>
+                                                  <GlowFilter blurX="0.7999420166015625" blurY="0.7999420166015625" color="#ff0000" quality="1" strength="0.34"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="57" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="107.1" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="73.15" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="27" hue="0"/>
+                                                  <GlowFilter blurX="1.7999267578125" blurY="1.7999267578125" color="#ff0000" quality="1" strength="0.78"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="58" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="107.1" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="73.15" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="41" hue="-180"/>
+                                                  <GlowFilter blurX="3.1999969482421875" blurY="3.1999969482421875" color="#ff0000" quality="1" strength="1.38"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="59" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="107.1" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="73.15" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="58" hue="-180"/>
+                                                  <GlowFilter blurX="5" blurY="5" color="#ff0000" quality="1" strength="2.17"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="60" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="107.1" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="73.15" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="56" hue="-180"/>
+                                                  <GlowFilter blurX="4.8000335693359375" blurY="4.8000335693359375" color="#ff0000" quality="1" strength="2.08"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="61" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="107.1" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="73.15" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="50" hue="-180"/>
+                                                  <GlowFilter blurX="4.2000579833984375" blurY="4.2000579833984375" color="#ff0000" quality="1" strength="1.82"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="62" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="107.1" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="73.15" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="41" hue="-180"/>
+                                                  <GlowFilter blurX="3.2000732421875" blurY="3.2000732421875" color="#ff0000" quality="1" strength="1.38"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="63" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="107.1" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="73.15" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="27" hue="-180"/>
+                                                  <GlowFilter blurX="1.8000030517578125" blurY="1.8000030517578125" color="#ff0000" quality="1" strength="0.78"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="64" duration="2" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="107.1" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="73.15" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="10" hue="-180"/>
+                                                  <GlowFilter blurX="0" blurY="0" color="#ff0000" quality="1" strength="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="66" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="107.1" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="73.15" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="8" hue="0"/>
+                                                  <GlowFilter blurX="0" blurY="0" color="#ff0000" quality="1" strength="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="67" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="107.1" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="73.15" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="6" hue="180"/>
+                                                  <GlowFilter blurX="0" blurY="0" color="#ff0000" quality="1" strength="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="68" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="107.1" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="73.15" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="4" hue="0"/>
+                                                  <GlowFilter blurX="0" blurY="0" color="#ff0000" quality="1" strength="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="69" duration="11" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1797" name="spin_mc" centerPoint3DX="107.1" centerPoint3DY="86.95">
+                                             <matrix>
+                                                  <Matrix tx="73.15" ty="70.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="0"/>
+                                                  <GlowFilter blurX="0" blurY="0" color="#ff0000" quality="1" strength="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 5" color="#bf9290">
+                         <frames>
+                              <DOMFrame index="0" duration="29" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1795" name="fight_mc" centerPoint3DX="33.7" centerPoint3DY="259.4">
+                                             <matrix>
+                                                  <Matrix tx="-2.7" ty="250.2"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="29" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1795" name="fight_mc" centerPoint3DX="15.7" centerPoint3DY="88.2">
+                                             <matrix>
+                                                  <Matrix tx="-20.7" ty="79.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="30" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1795" name="fight_mc" centerPoint3DX="19.5" centerPoint3DY="88.2">
+                                             <matrix>
+                                                  <Matrix tx="-16.9" ty="79.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="31" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1795" name="fight_mc" centerPoint3DX="22.8" centerPoint3DY="88.2">
+                                             <matrix>
+                                                  <Matrix tx="-13.6" ty="79.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="32" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1795" name="fight_mc" centerPoint3DX="25.7" centerPoint3DY="88.2">
+                                             <matrix>
+                                                  <Matrix tx="-10.7" ty="79.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="33" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1795" name="fight_mc" centerPoint3DX="28.15" centerPoint3DY="88.2">
+                                             <matrix>
+                                                  <Matrix tx="-8.25" ty="79.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="34" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1795" name="fight_mc" centerPoint3DX="30.15" centerPoint3DY="88.2">
+                                             <matrix>
+                                                  <Matrix tx="-6.25" ty="79.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="35" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1795" name="fight_mc" centerPoint3DX="31.7" centerPoint3DY="88.2">
+                                             <matrix>
+                                                  <Matrix tx="-4.7" ty="79.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="36" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1795" name="fight_mc" centerPoint3DX="32.8" centerPoint3DY="88.2">
+                                             <matrix>
+                                                  <Matrix tx="-3.6" ty="79.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="37" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1795" name="fight_mc" centerPoint3DX="33.5" centerPoint3DY="88.2">
+                                             <matrix>
+                                                  <Matrix tx="-2.9" ty="79.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="38" duration="42" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1795" name="fight_mc" centerPoint3DX="33.7" centerPoint3DY="88.2">
+                                             <matrix>
+                                                  <Matrix tx="-2.7" ty="79.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 6" color="#8099a1">
+                         <frames>
+                              <DOMFrame index="0" duration="36" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1793" name="arrow_mc" centerPoint3DX="58.6" centerPoint3DY="270.05">
+                                             <matrix>
+                                                  <Matrix tx="39.65" ty="258.65" a="-1.0" d="-1.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <DropShadowFilter angle="44.999253346524966" blurX="1" blurY="1" color="#660000" distance="2" quality="1" strength="0.5"/>
+                                                  <GlowFilter blurX="5" blurY="5" color="#660000" quality="1" strength="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="36" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1793" name="arrow_mc" centerPoint3DX="58.6" centerPoint3DY="97.6">
+                                             <matrix>
+                                                  <Matrix tx="39.65" ty="86.2" a="-1.0" d="-1.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.0"/>
+                                             </color>
+                                             <filters>
+                                                  <DropShadowFilter angle="44.999253346524966" blurX="1" blurY="1" color="#660000" distance="2" quality="1" strength="0.5"/>
+                                                  <GlowFilter blurX="5" blurY="5" color="#660000" quality="1" strength="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="37" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1793" name="arrow_mc" centerPoint3DX="62.55" centerPoint3DY="97.6">
+                                             <matrix>
+                                                  <Matrix tx="43.6" ty="86.2" a="-1.0" d="-1.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.3046875"/>
+                                             </color>
+                                             <filters>
+                                                  <DropShadowFilter angle="44.999253346524966" blurX="1" blurY="1" color="#660000" distance="2" quality="1" strength="0.5"/>
+                                                  <GlowFilter blurX="5" blurY="5" color="#660000" quality="1" strength="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="38" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1793" name="arrow_mc" centerPoint3DX="65.8" centerPoint3DY="97.6">
+                                             <matrix>
+                                                  <Matrix tx="46.85" ty="86.2" a="-1.0" d="-1.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.5546875"/>
+                                             </color>
+                                             <filters>
+                                                  <DropShadowFilter angle="44.999253346524966" blurX="1" blurY="1" color="#660000" distance="2" quality="1" strength="0.5"/>
+                                                  <GlowFilter blurX="5" blurY="5" color="#660000" quality="1" strength="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="39" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1793" name="arrow_mc" centerPoint3DX="68.35" centerPoint3DY="97.6">
+                                             <matrix>
+                                                  <Matrix tx="49.4" ty="86.2" a="-1.0" d="-1.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.75"/>
+                                             </color>
+                                             <filters>
+                                                  <DropShadowFilter angle="44.999253346524966" blurX="1" blurY="1" color="#660000" distance="2" quality="1" strength="0.5"/>
+                                                  <GlowFilter blurX="5" blurY="5" color="#660000" quality="1" strength="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="40" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1793" name="arrow_mc" centerPoint3DX="70.15" centerPoint3DY="97.6">
+                                             <matrix>
+                                                  <Matrix tx="51.2" ty="86.2" a="-1.0" d="-1.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.890625"/>
+                                             </color>
+                                             <filters>
+                                                  <DropShadowFilter angle="44.999253346524966" blurX="1" blurY="1" color="#660000" distance="2" quality="1" strength="0.5"/>
+                                                  <GlowFilter blurX="5" blurY="5" color="#660000" quality="1" strength="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="41" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1793" name="arrow_mc" centerPoint3DX="71.25" centerPoint3DY="97.6">
+                                             <matrix>
+                                                  <Matrix tx="52.3" ty="86.2" a="-1.0" d="-1.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.97265625"/>
+                                             </color>
+                                             <filters>
+                                                  <DropShadowFilter angle="44.999253346524966" blurX="1" blurY="1" color="#660000" distance="2" quality="1" strength="0.5"/>
+                                                  <GlowFilter blurX="5" blurY="5" color="#660000" quality="1" strength="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="42" duration="38" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1793" name="arrow_mc" centerPoint3DX="71.6" centerPoint3DY="97.6">
+                                             <matrix>
+                                                  <Matrix tx="52.65" ty="86.2" a="-1.0" d="-1.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <DropShadowFilter angle="44.999253346524966" blurX="1" blurY="1" color="#660000" distance="2" quality="1" strength="0.5"/>
+                                                  <GlowFilter blurX="5" blurY="5" color="#660000" quality="1" strength="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 7" color="#49e072">
+                         <frames>
+                              <DOMFrame index="0" duration="29" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1791" name="fight_bt" centerPoint3DX="27.3" centerPoint3DY="257.6">
+                                             <matrix>
+                                                  <Matrix tx="-3.8" ty="243.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="29" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1791" name="fight_bt" centerPoint3DX="10.1" centerPoint3DY="86.6">
+                                             <matrix>
+                                                  <Matrix tx="-21.0" ty="72.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.0"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="30" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1791" name="fight_bt" centerPoint3DX="13.65" centerPoint3DY="86.6">
+                                             <matrix>
+                                                  <Matrix tx="-17.45" ty="72.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.2109375"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="31" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1791" name="fight_bt" centerPoint3DX="16.8" centerPoint3DY="86.6">
+                                             <matrix>
+                                                  <Matrix tx="-14.3" ty="72.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.39453125"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="32" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1791" name="fight_bt" centerPoint3DX="19.55" centerPoint3DY="86.6">
+                                             <matrix>
+                                                  <Matrix tx="-11.55" ty="72.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.5546875"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="33" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1791" name="fight_bt" centerPoint3DX="21.85" centerPoint3DY="86.6">
+                                             <matrix>
+                                                  <Matrix tx="-9.25" ty="72.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.69140625"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="34" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1791" name="fight_bt" centerPoint3DX="23.75" centerPoint3DY="86.6">
+                                             <matrix>
+                                                  <Matrix tx="-7.35" ty="72.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.80078125"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="35" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1791" name="fight_bt" centerPoint3DX="25.2" centerPoint3DY="86.6">
+                                             <matrix>
+                                                  <Matrix tx="-5.9" ty="72.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.890625"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="36" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1791" name="fight_bt" centerPoint3DX="26.25" centerPoint3DY="86.6">
+                                             <matrix>
+                                                  <Matrix tx="-4.85" ty="72.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.94921875"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="37" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1791" name="fight_bt" centerPoint3DX="26.9" centerPoint3DY="86.6">
+                                             <matrix>
+                                                  <Matrix tx="-4.2" ty="72.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.98828125"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="38" duration="42" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1791" name="fight_bt" centerPoint3DX="27.1" centerPoint3DY="86.6">
+                                             <matrix>
+                                                  <Matrix tx="-4.0" ty="72.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 8" color="#edf1ba">
+                         <frames>
+                              <DOMFrame index="0" duration="5" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1788" name="gray_mc" centerPoint3DX="35.85" centerPoint3DY="49.55">
+                                             <matrix>
+                                                  <Matrix tx="0.5" ty="0.5"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="5" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1788" name="gray_mc" centerPoint3DX="35.85" centerPoint3DY="49.55">
+                                             <matrix>
+                                                  <Matrix tx="0.5" ty="0.5"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.640625"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="6" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1788" name="gray_mc" centerPoint3DX="35.85" centerPoint3DY="49.55">
+                                             <matrix>
+                                                  <Matrix tx="0.5" ty="0.5"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.359375"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="7" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1788" name="gray_mc" centerPoint3DX="35.85" centerPoint3DY="49.55">
+                                             <matrix>
+                                                  <Matrix tx="0.5" ty="0.5"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.16015625"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="8" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1788" name="gray_mc" centerPoint3DX="35.85" centerPoint3DY="49.55">
+                                             <matrix>
+                                                  <Matrix tx="0.5" ty="0.5"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.0390625"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="9" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1788" name="gray_mc" centerPoint3DX="35.85" centerPoint3DY="49.55">
+                                             <matrix>
+                                                  <Matrix tx="0.5" ty="0.5"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.0"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="10" duration="70" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 9" color="#e962e6">
+                         <frames>
+                              <DOMFrame index="0" duration="25" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1784" name="icon" centerPoint3DX="31.95" centerPoint3DY="62.95">
+                                             <matrix>
+                                                  <Matrix tx="2.0" ty="33.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="25" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1784" name="icon" centerPoint3DX="31.95" centerPoint3DY="62.95">
+                                             <matrix>
+                                                  <Matrix tx="2.0" ty="33.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.8984375"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="26" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1784" name="icon" centerPoint3DX="31.95" centerPoint3DY="62.95">
+                                             <matrix>
+                                                  <Matrix tx="2.0" ty="33.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.80078125"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="27" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1784" name="icon" centerPoint3DX="31.95" centerPoint3DY="62.95">
+                                             <matrix>
+                                                  <Matrix tx="2.0" ty="33.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.69921875"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="28" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1784" name="icon" centerPoint3DX="31.95" centerPoint3DY="62.95">
+                                             <matrix>
+                                                  <Matrix tx="2.0" ty="33.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.6015625"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="29" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1784" name="icon" centerPoint3DX="31.95" centerPoint3DY="62.95">
+                                             <matrix>
+                                                  <Matrix tx="2.0" ty="33.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.5"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="30" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1784" name="icon" centerPoint3DX="31.95" centerPoint3DY="62.95">
+                                             <matrix>
+                                                  <Matrix tx="2.0" ty="33.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.3984375"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="31" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1784" name="icon" centerPoint3DX="31.95" centerPoint3DY="62.95">
+                                             <matrix>
+                                                  <Matrix tx="2.0" ty="33.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.30078125"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="32" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1784" name="icon" centerPoint3DX="31.95" centerPoint3DY="62.95">
+                                             <matrix>
+                                                  <Matrix tx="2.0" ty="33.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.19921875"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="33" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1784" name="icon" centerPoint3DX="31.95" centerPoint3DY="62.95">
+                                             <matrix>
+                                                  <Matrix tx="2.0" ty="33.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.1015625"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="34" duration="46" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1784" name="icon" centerPoint3DX="31.95" centerPoint3DY="62.95">
+                                             <matrix>
+                                                  <Matrix tx="2.0" ty="33.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.0"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 10" color="#0ff781">
+                         <frames>
+                              <DOMFrame index="0" duration="4" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                              <DOMFrame index="4" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1804" centerPoint3DX="86.2" centerPoint3DY="99.5">
+                                             <matrix>
+                                                  <Matrix tx="32.45" ty="45.75"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.0"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="5" blurY="5" quality="2"/>
+                                                  <AdjustColorFilter brightness="-32" contrast="29" saturation="0" hue="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="5" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1804" centerPoint3DX="86.2" centerPoint3DY="99.5">
+                                             <matrix>
+                                                  <Matrix tx="32.45" ty="45.75"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.359375"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="5" blurY="5" quality="2"/>
+                                                  <AdjustColorFilter brightness="-32" contrast="29" saturation="0" hue="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="6" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1804" centerPoint3DX="86.2" centerPoint3DY="99.5">
+                                             <matrix>
+                                                  <Matrix tx="32.45" ty="45.75"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.640625"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="5" blurY="5" quality="2"/>
+                                                  <AdjustColorFilter brightness="-32" contrast="29" saturation="0" hue="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="7" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1804" centerPoint3DX="86.2" centerPoint3DY="99.5">
+                                             <matrix>
+                                                  <Matrix tx="32.45" ty="45.75"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.83984375"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="5" blurY="5" quality="2"/>
+                                                  <AdjustColorFilter brightness="-32" contrast="29" saturation="0" hue="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="8" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1804" centerPoint3DX="86.2" centerPoint3DY="99.5">
+                                             <matrix>
+                                                  <Matrix tx="32.45" ty="45.75"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.9609375"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="5" blurY="5" quality="2"/>
+                                                  <AdjustColorFilter brightness="-32" contrast="29" saturation="0" hue="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="9" duration="16" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1804" centerPoint3DX="86.2" centerPoint3DY="99.5">
+                                             <matrix>
+                                                  <Matrix tx="32.45" ty="45.75"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="5" blurY="5" quality="2"/>
+                                                  <AdjustColorFilter brightness="-32" contrast="29" saturation="0" hue="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="25" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1804" centerPoint3DX="86.2" centerPoint3DY="99.5">
+                                             <matrix>
+                                                  <Matrix tx="32.45" ty="45.75"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.8984375"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="5" blurY="5" quality="2"/>
+                                                  <AdjustColorFilter brightness="-32" contrast="29" saturation="0" hue="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="26" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1804" centerPoint3DX="86.2" centerPoint3DY="99.5">
+                                             <matrix>
+                                                  <Matrix tx="32.45" ty="45.75"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.80078125"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="5" blurY="5" quality="2"/>
+                                                  <AdjustColorFilter brightness="-32" contrast="29" saturation="0" hue="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="27" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1804" centerPoint3DX="86.2" centerPoint3DY="99.5">
+                                             <matrix>
+                                                  <Matrix tx="32.45" ty="45.75"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.69921875"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="5" blurY="5" quality="2"/>
+                                                  <AdjustColorFilter brightness="-32" contrast="29" saturation="0" hue="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="28" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1804" centerPoint3DX="86.2" centerPoint3DY="99.5">
+                                             <matrix>
+                                                  <Matrix tx="32.45" ty="45.75"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.6015625"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="5" blurY="5" quality="2"/>
+                                                  <AdjustColorFilter brightness="-32" contrast="29" saturation="0" hue="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="29" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1804" centerPoint3DX="86.2" centerPoint3DY="99.5">
+                                             <matrix>
+                                                  <Matrix tx="32.45" ty="45.75"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.5"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="5" blurY="5" quality="2"/>
+                                                  <AdjustColorFilter brightness="-32" contrast="29" saturation="0" hue="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="30" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1804" centerPoint3DX="86.2" centerPoint3DY="99.5">
+                                             <matrix>
+                                                  <Matrix tx="32.45" ty="45.75"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.3984375"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="5" blurY="5" quality="2"/>
+                                                  <AdjustColorFilter brightness="-32" contrast="29" saturation="0" hue="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="31" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1804" centerPoint3DX="86.2" centerPoint3DY="99.5">
+                                             <matrix>
+                                                  <Matrix tx="32.45" ty="45.75"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.30078125"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="5" blurY="5" quality="2"/>
+                                                  <AdjustColorFilter brightness="-32" contrast="29" saturation="0" hue="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="32" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1804" centerPoint3DX="86.2" centerPoint3DY="99.5">
+                                             <matrix>
+                                                  <Matrix tx="32.45" ty="45.75"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.19921875"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="5" blurY="5" quality="2"/>
+                                                  <AdjustColorFilter brightness="-32" contrast="29" saturation="0" hue="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="33" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1804" centerPoint3DX="86.2" centerPoint3DY="99.5">
+                                             <matrix>
+                                                  <Matrix tx="32.45" ty="45.75"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.1015625"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="5" blurY="5" quality="2"/>
+                                                  <AdjustColorFilter brightness="-32" contrast="29" saturation="0" hue="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="34" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1804" centerPoint3DX="86.2" centerPoint3DY="99.5">
+                                             <matrix>
+                                                  <Matrix tx="32.45" ty="45.75"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color alphaMultiplier="0.0"/>
+                                             </color>
+                                             <filters>
+                                                  <BlurFilter blurX="5" blurY="5" quality="2"/>
+                                                  <AdjustColorFilter brightness="-32" contrast="29" saturation="0" hue="0"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="35" duration="45" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 11" color="#f48e3e" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" duration="25" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1783" centerPoint3DX="33.5" centerPoint3DY="48.5">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="25" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1783" centerPoint3DX="33.5" centerPoint3DY="46.95">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="-1.55"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="26" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1783" centerPoint3DX="33.5" centerPoint3DY="45.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="-2.75"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="27" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1783" centerPoint3DX="33.5" centerPoint3DY="44.9">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="-3.6"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="28" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1783" centerPoint3DX="33.5" centerPoint3DY="44.35">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="-4.15"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="29" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1783" centerPoint3DX="33.5" centerPoint3DY="44.2">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="-4.3"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="30" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1783" centerPoint3DX="33.5" centerPoint3DY="45.7">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="-2.8"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="31" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1783" centerPoint3DX="33.5" centerPoint3DY="50.15">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="1.65"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="32" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1783" centerPoint3DX="33.5" centerPoint3DY="57.55">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="9.05"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="33" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1783" centerPoint3DX="33.5" centerPoint3DY="67.95">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="19.45"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="34" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1783" centerPoint3DX="33.5" centerPoint3DY="81.3">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="32.8"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="35" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1783" centerPoint3DX="33.5" centerPoint3DY="97.6">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="49.1"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="36" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1783" centerPoint3DX="33.5" centerPoint3DY="116.9">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="68.4"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="37" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1783" centerPoint3DX="33.5" centerPoint3DY="139.15">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="90.65"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="38" duration="42" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1783" centerPoint3DX="33.5" centerPoint3DY="164.4">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="115.9"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

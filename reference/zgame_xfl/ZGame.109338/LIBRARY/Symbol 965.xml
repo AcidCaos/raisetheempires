@@ -1,0 +1,33 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 965" itemID="6b064680-000002e7" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 965">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#d57c3e" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="15.2" ty="12.8" a="0.0103607177734375" d="-0.0103607177734375" b="0.01898193359375" c="0.01898193359375"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#ffffff" ratio="0.0"/>
+                                                            <GradientEntry color="#000000" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 689 234| 697 223| 596 206| 618 106| 518 128| 501 27| 417 86| 362 0| 307 86| 223 27| 205 128| 106 106| 127 206| 27 223| 85 307| 0 362| 85 417| 27 501| 102 514[ 200 423 342 352[ 489 279 660 240| 689 234"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

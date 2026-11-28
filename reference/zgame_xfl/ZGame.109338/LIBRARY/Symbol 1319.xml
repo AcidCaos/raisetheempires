@@ -1,0 +1,88 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1319" itemID="6b064680-000003ae" lastModified="1795532417" linkageClassName="zgame.assets.ui.FriendBar.ContextualMenu2" linkageIdentifier="zgame.assets.ui.FriendBar.ContextualMenu2" linkageExportForAS="true">
+     <timeline>
+          <DOMTimeline name="Symbol 1319">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#9b2fbf">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 121" name="anchor" centerPoint3DX="24.0" centerPoint3DY="-52.65">
+                                             <matrix>
+                                                  <Matrix tx="24.0" ty="-52.65"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2" color="#02bcef">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1318" name="requestMetal" centerPoint3DX="79.5" centerPoint3DY="6.0">
+                                             <matrix>
+                                                  <Matrix tx="20.0" ty="-14.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 3" color="#f2a026">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1315" name="market" centerPoint3DX="76.5" centerPoint3DY="39.0">
+                                             <matrix>
+                                                  <Matrix tx="18.0" ty="19.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 4" color="#f77654">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1309" name="sendGift" centerPoint3DX="77.0" centerPoint3DY="-29.0">
+                                             <matrix>
+                                                  <Matrix tx="18.0" ty="-49.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 5" color="#f2a3dc" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1303" name="frame" centerPoint3DX="83.0" centerPoint3DY="124.0">
+                                             <matrix>
+                                                  <Matrix tx="0.5" ty="52.0" a="1.0" d="0.7253570556640625"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

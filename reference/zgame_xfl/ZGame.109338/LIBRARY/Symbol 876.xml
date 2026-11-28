@@ -1,0 +1,83 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 876" itemID="6b064680-000002bc" lastModified="1795532417" symbolType="graphic">
+     <timeline>
+          <DOMTimeline name="Symbol 876" currentFrame="0">
+               <layers>
+                    <DOMLayer name="Layer 1">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <RadialGradient focalPointRatio="0">
+                                                            <matrix>
+                                                                 <Matrix tx="122.65" ty="131.8" a="0.0318603515625" d="0.0318603515625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#cee7ff" ratio="0.5411765"/>
+                                                            <GradientEntry color="#63aad8" ratio="0.8039216"/>
+                                                       </RadialGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 2461 2162| 2512 2240| 2583 2178| 2613 2267[ 2655 2247 2696 2226| 2703 2319| 2795 2301| 2776 2392| 2869 2398| 2828 2482| 2916 2512| 2855 2582| 2932 2635| 2855 2686| 2916 2757| 2828 2786| 2869 2870| 2776 2877| 2795 2968| 2703 2950| 2696 3043| 2613 3002| 2583 3091| 2512 3029| 2461 3106| 2408 3029| 2338 3091| 2308 3002[ 2266 3023 2224 3043| 2218 2950| 2126 2968| 2145 2877| 2052 2870| 2093 2786| 2005 2757| 2066 2686| 1988 2635| 2066 2582| 2005 2512| 2093 2482| 2052 2398| 2145 2392| 2126 2301| 2218 2319| 2224 2226| 2308 2267| 2338 2178| 2408 2240| 2461 2162"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <RadialGradient focalPointRatio="0">
+                                                            <matrix>
+                                                                 <Matrix tx="74.6" ty="131.75" a="0.0316314697265625" d="0.0316314697265625" b="0.003753662109375" c="-0.003753662109375"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#cee7ff" ratio="0.5411765"/>
+                                                            <GradientEntry color="#63aad8" ratio="0.8039216"/>
+                                                       </RadialGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 1556 2166| 1598 2249| 1675 2196| 1695 2288| 1783 2256| 1779 2350| 1872 2343| 1842 2431| 1934 2448| 1884 2527| 1967 2566| 1898 2629| 1969 2690| 1886 2732| 1938 2810| 1848 2828| 1878 2917| 1785 2913| 1793 3005| 1704 2976| 1686 3067| 1608 3018| 1568 3102| 1505 3033| 1445 3103| 1402 3020| 1325 3073| 1306 2982| 1217 3012| 1222 2919| 1129 2926| 1159 2838| 1067 2820| 1118 2741| 1034 2703| 1103 2639| 1032 2579| 1115 2536| 1063 2459| 1154 2440| 1123 2351| 1216 2356| 1208 2264| 1297 2293| 1314 2201| 1393 2252| 1432 2167| 1495 2236| 1556 2166"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 3">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <RadialGradient focalPointRatio="0">
+                                                            <matrix>
+                                                                 <Matrix tx="26.65" ty="131.8" a="0.0318603515625" d="0.0318603515625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#cee7ff" ratio="0.5411765"/>
+                                                            <GradientEntry color="#63aad8" ratio="0.8039216"/>
+                                                       </RadialGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 541 2162| 592 2240| 663 2178| 693 2267| 776 2226| 783 2319| 875 2301| 856 2392| 949 2398| 908 2482| 996 2512| 935 2582| 1012 2635| 935 2686| 996 2757| 908 2786| 949 2870| 856 2877| 875 2968| 783 2950| 776 3043| 693 3002| 663 3091| 592 3029| 541 3106| 488 3029| 418 3091| 388 3002| 304 3043| 298 2950| 206 2968| 225 2877| 132 2870| 173 2786| 85 2757| 146 2686| 68 2635| 146 2582| 85 2512| 173 2482| 132 2398| 225 2392| 206 2301| 298 2319| 304 2226| 388 2267| 418 2178| 488 2240| 541 2162"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

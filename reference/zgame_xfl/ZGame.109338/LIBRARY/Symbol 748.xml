@@ -1,0 +1,104 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 748" itemID="6b064680-0000027a" lastModified="1795532417" scaleGridLeft="87.6" scaleGridRight="273.25" scaleGridTop="79.95" scaleGridBottom="91.3">
+     <timeline>
+          <DOMTimeline name="Symbol 748">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#50dab5" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="182.0" ty="59.8" a="4.57763671875E-5" d="-4.57763671875E-5" b="0.0737152099609375" c="0.0737152099609375"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#f0e9dc" alpha="1.0" ratio="0.0"/>
+                                                            <GradientEntry color="#ffffff" alpha="1.0" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="2">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="182.0" ty="60.5" a="-4.57763671875E-5" d="4.57763671875E-5" b="-0.0737152099609375" c="-0.0737152099609375"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#f0e9dc" alpha="1.0" ratio="0.0"/>
+                                                            <GradientEntry color="#ffffff" alpha="1.0" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="3">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="182.0" ty="49.0" a="-4.57763671875E-5" d="4.57763671875E-5" b="-0.0737152099609375" c="-0.0737152099609375"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#f0e9dc" alpha="1.0" ratio="0.0"/>
+                                                            <GradientEntry color="#ffffff" alpha="1.0" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="4">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="182.0" ty="45.5" a="-4.57763671875E-5" d="4.57763671875E-5" b="-0.0737152099609375" c="-0.0737152099609375"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#f0e9dc" alpha="1.0" ratio="0.0"/>
+                                                            <GradientEntry color="#ffffff" alpha="1.0" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="5">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="182.0" ty="56.5" a="-4.57763671875E-5" d="4.57763671875E-5" b="-0.0737152099609375" c="-0.0737152099609375"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#f0e9dc" alpha="1.0" ratio="0.0"/>
+                                                            <GradientEntry color="#ffffff" alpha="1.0" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="6">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="182.0" ty="71.5" a="-4.57763671875E-5" d="4.57763671875E-5" b="-0.0737152099609375" c="-0.0737152099609375"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#f0e9dc" alpha="1.0" ratio="0.0"/>
+                                                            <GradientEntry color="#ffffff" alpha="1.0" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="7">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="182.0" ty="59.8" a="-4.57763671875E-5" d="-4.57763671875E-5" b="0.0737152099609375" c="-0.0737152099609375"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#f0e9dc" alpha="1.0" ratio="0.0"/>
+                                                            <GradientEntry color="#ffffff" alpha="1.0" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="8">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="182.0" ty="59.8" a="-3.0517578125E-5" d="-3.0517578125E-5" b="-0.0737152099609375" c="0.0737152099609375"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#f0e9dc" alpha="1.0" ratio="0.0"/>
+                                                            <GradientEntry color="#ffffff" alpha="1.0" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="2.0" scaleMode="normal">
+                                                            <fill>
+                                                                 <SolidColor color="#663300"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="8" fillStyle1="0" strokeStyle="1" edges="! 6732 200[ 6732 117 6674 59[ 6615 0 6532 0| 200 0[ 117 0 59 59[ 0 118 0 200| 0 2207[ 0 2290 59 2349[ 117 2407 200 2407| 6532 2407[ 6615 2407 6674 2349[ 6732 2290 6732 2207| 6732 1003[ 6925 900 7171 1016[ 7227 1045 7271 1076| 7280 1083| 7278 1076| 7254 1016[ 7192 882 7091 761[ 6941 581 6732 467| 6732 200"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

@@ -1,0 +1,49 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1376" itemID="6b064680-000003d6" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 1376">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#ee8d51">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-9.5" ty="-3.25" a="-0.00921630859375" d="-0.00799560546875"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#ffffff" alpha="1.0" ratio="0.0"/>
+                                                            <GradientEntry color="#ffffff" alpha="0.0" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! -346 -105| -319 -83[ -292 -52 -296 -12[ -300 24 -328 51| -6 5| -263 -4| -51 -17| -195 -62| -123 -53| -297 -169[ -312 -132 -344 -106| -346 -105"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2" color="#3bbadd" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1374" centerPoint3DX="-26.75" centerPoint3DY="9.95">
+                                             <matrix>
+                                                  <Matrix tx="-37.6" ty="0.55" a="0.3674163818359375" d="0.3674163818359375" b="-0.9288482666015625" c="0.9288482666015625"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

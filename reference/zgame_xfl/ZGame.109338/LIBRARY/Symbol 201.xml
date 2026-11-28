@@ -1,0 +1,36 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 201" itemID="6b064680-00000131" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 201">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#d16354" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="41.5" ty="9.0" a="0.0" d="0.0" b="0.010986328125" c="0.02532958984375"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#e5a5fe" ratio="0.0"/>
+                                                            <GradientEntry color="#b759e0" ratio="0.36078432"/>
+                                                            <GradientEntry color="#b04ddd" ratio="0.54901963"/>
+                                                            <GradientEntry color="#9d2dd5" ratio="0.89411765"/>
+                                                            <GradientEntry color="#9722d2" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 1660 360| 0 360| 0 0| 1660 0| 1660 360"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

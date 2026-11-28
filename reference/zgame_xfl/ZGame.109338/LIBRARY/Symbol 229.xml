@@ -1,0 +1,24 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 229" itemID="6b064680-00000141" lastModified="1795532417" linkageClassName="TutorialArrow" linkageIdentifier="TutorialArrow" linkageExportForAS="true">
+     <timeline>
+          <DOMTimeline name="Symbol 229">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#9093cf" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" duration="60" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 228" centerPoint3DX="46.6" centerPoint3DY="100.6">
+                                             <matrix>
+                                                  <Matrix tx="22.2" ty="54.25"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

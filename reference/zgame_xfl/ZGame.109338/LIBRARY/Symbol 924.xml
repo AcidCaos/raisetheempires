@@ -1,0 +1,55 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 924" itemID="6b064680-000002d7" lastModified="1795532417" symbolType="graphic">
+     <timeline>
+          <DOMTimeline name="Symbol 924" currentFrame="0">
+               <layers>
+                    <DOMLayer name="Layer 1">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-37.0" ty="10.0" a="0.0" d="0.0" b="0.010986328125" c="-0.010986328125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#fffa03" ratio="0.0"/>
+                                                            <GradientEntry color="#ffca00" ratio="0.36078432"/>
+                                                            <GradientEntry color="#ffbe00" ratio="0.6313726"/>
+                                                            <GradientEntry color="#ffa600" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 120 20| 100 20[ 20 20 20 100| 20 300[ 20 380 100 380| 120 380| 1120 380| 1140 380[ 1220 380 1220 300| 1220 100[ 1220 20 1140 20| 1120 20| 120 20"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#333300"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 120 0| 100 0[ 0 0 0 100| 0 300[ 0 400 100 400| 120 400| 1120 400| 1140 400[ 1240 400 1240 300| 1240 100[ 1240 0 1140 0| 1120 0| 120 0"/>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 120 360| 100 360[ 40 360 40 300| 40 100[ 40 40 100 40| 120 40| 1120 40| 1140 40[ 1200 40 1200 100| 1200 300[ 1200 360 1140 360| 1120 360| 120 360"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

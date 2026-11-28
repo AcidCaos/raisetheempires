@@ -1,0 +1,33 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 294" itemID="6b064680-0000016d" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 294">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#e4c124" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <RadialGradient focalPointRatio="0">
+                                                            <matrix>
+                                                                 <Matrix tx="43.75" ty="43.75" a="0.0329132080078125" d="0.0329132080078125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#fee99a" alpha="1.0" ratio="0.50980395"/>
+                                                            <GradientEntry color="#fee99a" alpha="0.0" ratio="0.9019608"/>
+                                                       </RadialGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 872 876| 420 1063[ 385 977 385 877| 385 875| 872 875| 421 689[ 456 601 528 528| 875 874| 688 421[ 774 385 875 385| 875 873| 1063 420[ 1150 456 1223 528| 878 873| 1330 686[ 1366 773 1366 875| 876 875| 878 878| 1330 1065[ 1294 1152 1223 1223| 878 878| 877 878| 1065 1331[ 978 1367 876 1367| 875 1367| 875 877| 874 876| 687 1331[ 599 1295 528 1223| 874 876| 872 876"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

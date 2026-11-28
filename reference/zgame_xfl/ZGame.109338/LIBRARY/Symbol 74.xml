@@ -1,0 +1,33 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 74" itemID="6b064680-000000f1" lastModified="1795532417" scaleGridLeft="22.9" scaleGridRight="68.75" scaleGridTop="4.4" scaleGridBottom="13.3">
+     <timeline>
+          <DOMTimeline name="Symbol 74">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#7ed976" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="45.8" ty="8.85" a="-6.103515625E-5" d="-6.103515625E-5" b="-0.01080322265625" c="0.01080322265625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#ff9900" ratio="0.0"/>
+                                                            <GradientEntry color="#ffff00" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 88 0| 457 0| 1376 0| 1745 0| 1747 0| 1780 6[ 1795 11 1808 22| 1827 47| 1833 75| 1833 87| 1833 267| 1833 278[ 1833 309 1808 332[ 1781 354 1745 354| 1376 354| 457 354| 88 354[ 52 354 26 332[ 0 309 0 278| 0 267| 0 93| 0 91| 1 87| 2 60[ 7 39 26 22[ 42 9 62 4| 86 0| 88 0"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

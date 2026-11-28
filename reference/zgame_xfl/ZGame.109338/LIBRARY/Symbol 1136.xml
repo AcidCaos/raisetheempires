@@ -1,0 +1,33 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1136" itemID="6b064680-00000350" lastModified="1795532417" scaleGridLeft="22" scaleGridRight="125" scaleGridTop="22" scaleGridBottom="124">
+     <timeline>
+          <DOMTimeline name="Symbol 1136">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#da4771" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="121.6" ty="86.55" a="0.0" d="0.0" b="-0.06695556640625" c="0.0755615234375"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#ffe6b3" ratio="0.0"/>
+                                                            <GradientEntry color="#ffffcc" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 0 2729[ 0 2770 50 2821[ 101 2871 142 2871| 439 2871| 1352 2868| 1472 2980| 1588 2868| 2501 2867| 2789 2866[ 2830 2866 2881 2816[ 2931 2765 2931 2724| 2933 2481| 2945 439| 2947 142[ 2947 101 2897 50[ 2846 0 2805 0| 2501 1| 439 3| 142 3[ 101 3 50 53[ 0 104 0 145| 0 439| 0 2481| 0 2729"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

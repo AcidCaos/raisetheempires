@@ -1,0 +1,15 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 121" itemID="6b064680-0000010a" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 121">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#5cfa34" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" duration="1" keyMode="9728">
+                                   <elements/>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

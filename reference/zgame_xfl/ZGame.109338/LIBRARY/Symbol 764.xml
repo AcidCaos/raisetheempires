@@ -1,0 +1,74 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 764" itemID="6b064680-00000285" lastModified="1795532417" symbolType="graphic">
+     <timeline>
+          <DOMTimeline name="Symbol 764" currentFrame="0">
+               <layers>
+                    <DOMLayer name="Layer 1">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#f0e9dc" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 5380 3700| 4360 3700| 4360 2640| 3680 2640| 3680 3700| 2600 3700| 2600 4380| 3680 4380| 3680 5460| 4360 5460| 4360 4380| 5380 4380| 5380 3700"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#f0e9dc" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 8200 7080| 7060 5940[ 6840 5680 6440 5720| 6140 5420[ 6660 4660 6580 3760[ 6500 2840 5840 2200[ 5080 1440 4040 1440[ 3000 1440 2240 2200[ 1500 2940 1500 4000[ 1500 5040 2240 5780[ 2980 6540 4040 6540[ 4800 6540 5460 6100| 5760 6400[ 5720 6800 5980 7020| 7120 8160[ 7340 8380 7660 8380[ 8000 8380 8200 8160[ 8420 7940 8420 7620[ 8420 7300 8200 7080"/>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 5980 4000[ 5980 4800 5400 5360[ 4840 5920 4040 5920[ 3260 5920 2660 5360[ 2100 4800 2100 4000[ 2100 3200 2660 2620[ 3260 2060 4040 2060[ 4840 2060 5400 2620[ 5980 3200 5980 4000"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 3">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#663300" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="40.0" scaleMode="normal" caps="none" joints="miter" miterLimit="4.0">
+                                                            <fill>
+                                                                 <SolidColor color="#663300"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="1" edges="! 8200 7080| 7060 5940[ 6840 5680 6440 5720| 6140 5420[ 6660 4660 6580 3760[ 6500 2840 5840 2200[ 5080 1440 4040 1440[ 3000 1440 2240 2200[ 1500 2940 1500 4000[ 1500 5040 2240 5780[ 2980 6540 4040 6540[ 4800 6540 5460 6100| 5760 6400[ 5720 6800 5980 7020| 7120 8160[ 7340 8380 7660 8380[ 8000 8380 8200 8160[ 8420 7940 8420 7620[ 8420 7300 8200 7080"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

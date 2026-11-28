@@ -1,0 +1,24 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1982" itemID="6b064680-00000540" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 1982">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#7d2efc" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1958" name="arrow_dn" centerPoint3DX="33.7" centerPoint3DY="37.2">
+                                             <matrix>
+                                                  <Matrix tx="-6.0" ty="-4.65"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

@@ -1,0 +1,5 @@
+JPEXS Free Flash Decompiler v.26.2.1
+------------------------------------
+Exporting XFL...
+Export finished. Total export time: 06:51.890
+OK

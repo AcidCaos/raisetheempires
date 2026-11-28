@@ -1,0 +1,100 @@
+0 tut_step_start {"advanceOnRefresh": "true"} :: disableStrategicMap ; setUnsellable(V61,U01,Z11) ; lockItemPurchase(U01) ; enableNeighborBar(false) ; waitForEpisodeContinue
+1 tut_step_startSpeech {"text": "tut_stepA03_00"} :: setPVPTutorialMode(true) ; showSpeechBubble(Speech_Scarlett_0516_01) ; waitForSpeechPopupContinue
+2 tut_step_openStore {"text": "tut_stepA03_02"} :: showBar(true,UPPER_LEFT) ; sendEvent(UI_STORE,stencil=true) ; setStoreTab(Military) ; arrowTarget(Z11) ; waitForStoreClick
+3 tut_step_buyBarracks {"rewindOnRefresh": "true"} :: clearStencil ; showBar(false) ; waitForMarketBuyClick
+4 tut_step_placeBarracksClient {"text": "tut_stepA03_04", "rewindOnRefresh": "true", "rewindSteps": "2"} :: showBar(true,UPPER_LEFT) ; clearStencil ; clearArrows ; waitForObjectPlacedClient(Z11)
+5 tut_step_buildBarracks {"text": "tut_step03_06", "validateClientStep": "built", "validateClientItem": "Z11", "validateActionTrue": "advance", "advanceSteps": "3"} :: showBar(true,UPPER_LEFT) ; arrowAttach(Z11) ; sendEvent(UI_ENABLE) ; waitForObjectSelected(Z11)
+6 tut_step_buildBarracks2 {"validateClientStep": "built", "validateClientItem": "Z11", "validateActionTrue": "advance", "advanceSteps": "2"} :: waitForObjectSelected(Z11)
+7 tut_step_buildBarracks3 {"validateClientStep": "built", "validateClientItem": "Z11", "validateActionTrue": "advance"} :: showBar(false) ; waitForObjectSelected(Z11)
+8 tut_step_placeBarracksServer {"validateClientStep": "placed", "validateClientItem": "Z11", "validatePlacement": "Z11", "validateActionTrue": "advance", "validateActionFalse": "rewind", "rewindSteps": "3"} :: waitForObjectPlaced(Z11)
+9 tut_step_barracksQuestComplete {"validateClientStep": "questComplete", "validateClientItem": "Q0516", "validateActionTrue": "setStep", "jumpToStep": "tut_step_setupTrainCadets"} :: clearArrows ; waitForQuestCompletion(Q0516)
+10 tut_step_setupTrainCadets {"text": "tut_stepA07_02"} :: showBar(true,UPPER_RIGHT) ; clearArrows ; clearLockedPurchaseItems ; waitForObjectSelected(Z11,branch=tut_step_waitForContractScreenCadet) ; waitForTaskClick
+11 tut_step_cadetsSelectBarracks {} :: showBar(false) ; arrowAttach(Z11) ; waitForObjectSelected(Z11)
+12 tut_step_waitForContractScreenCadet {"rewindOnRefresh": "true"} :: showBar(false) ; waitForContractScreenLoaded
+13 tut_step_addArrowToCadet {"rewindOnRefresh": "true", "rewindSteps": "2"} :: arrowTarget(U01) ; waitForContractMarketBuyClick
+14 tut_step_cadetsComplete {"text": "tut_stepA03_12"} :: clearArrows ; showBar(false) ; pauseTutorial
+15 tut_step_startFirstInvasion {"text": "tut_stepA01_00"} :: hideCombatUI ; showBar(false) ; waitForPVPMarkerLoaded ; waitForBattleStart(branch=tut_step_firstInvasionCombatSequence)
+16 tut_step_firstInvasionRepelOrPopup {"validateClientStep": "questComplete", "validateClientItem": "Q6016", "validateActionTrue": "setStep", "jumpToStep": "tut_step_postFirstInvasionResumeQuests"} :: waitForPopupContinue ; waitForRepelClick(branch=tut_step_firstInvasionStart)
+17 tut_step_firstInvasionClickOnRepel {"text": "tut_stepA01_01", "rewindOnRefresh": "true", "validateClientStep": "questComplete", "validateClientItem": "Q6016", "validateActionTrue": "setStep", "jumpToStep": "tut_step_postFirstInvasionResumeQuests"} :: showBar(true,UPPER_RIGHT) ; sendEvent(UI_PVP_PORTRAIT) ; waitForRepelClick
+18 tut_step_firstInvasionStart {"rewindOnRefresh": "true", "rewindSteps": "2", "validateClientStep": "questComplete", "validateClientItem": "Q6016", "validateActionTrue": "setStep", "jumpToStep": "tut_step_postFirstInvasionResumeQuests"} :: clearArrows ; showBar(true,UPPER_LEFT) ; waitForBattleStart
+19 tut_step_firstInvasionCombatSequence {"text": "tut_stepA01_02", "rewindOnRefresh": "true", "rewindSteps": "3"} :: arrowAttach(PU1,offset=0,0) ; showBar(true,UPPER_LEFT) ; waitForBattlePause(branch=tut_step_firstInvasionClickOnRepel) ; waitForCombatSequence
+20 tut_step_firstInvasionClientBattleEnd {"combatStep": "true", "combatEventWait": "BattleStart"} :: showBar(false) ; sendEvent(UI_ENABLE) ; pauseQuestStarts ; waitForBattleHostBattleEnd
+21 tut_step_firstInvasionEnd {"advanceOnRefresh": "true"} :: waitForCombatEnd
+22 tut_step_episode2 {"advanceOnRefresh": "true"} :: showCombatUI ; clearArrows ; waitForEpisodeContinue
+23 tut_step_postFirstInvasionResumeQuests {} :: resumeQuestStarts ; showCombatUI ; clearArrows ; progressStep
+24 tut_step_placeFlagStart {"text": "tut_stepA04_00"} :: waitForTaskClick ; waitForInventoryClick(branch=tut_step_placeFlagWaitForInventoryOpen)
+25 tut_step_placeFlagQuestDialog {} :: waitForPopupContinue(quest=Q6011)
+26 tut_step_placeFlagWaitForInventory {} :: sendEvent(UI_INVENTORY) ; waitForInventoryClick
+27 tut_step_placeFlagWaitForInventoryOpen {"rewindOnRefresh": "true"} :: showBar(false) ; clearArrows ; arrowTarget(S6) ; waitForInventoryClosed
+28 tut_step_placeFlagEnd {"text": "tut_stepA04_02"} :: sendEvent(UI_ENABLE) ; waitForQuestCompletion(Q6011)
+29 tut_step_newNationViral {} :: clearArrows ; waitForNewNationContinue
+30 tut_step_newNationViralEndPauseTutorial {"validateClientStep": "questComplete,popCap", "validateClientItem": "Q0591", "validateActionTrue": "advance", "advanceSteps": "5"} :: resumeQuestStarts ; showBar(false) ; waitForPopupContinue(quest=Q0591) ; waitForStoreClick(branch=tut_step_buyHouse) ; waitForQuestCompletion(Q0591,branch=tut_step_buildFarm)
+31 tut_step_openStoreHouses {"validateClientStep": "questComplete,popCap", "validateClientItem": "Q0591", "validateActionTrue": "advance", "advanceSteps": "4"} :: arrowTarget(H16) ; showBar(false) ; sendEvent(UI_STORE) ; setStoreTab(Houses) ; waitForStoreClick ; waitForQuestCompletion(Q0591,branch=tut_step_buildFarm)
+32 tut_step_buyHouse {"rewindOnRefresh": "true", "validateClientStep": "questComplete,popCap", "validateClientItem": "Q0591", "validateActionTrue": "advance", "advanceSteps": "3"} :: setStoreTab(Houses) ; arrowTarget(H16) ; showBar(false) ; sendEvent(UI_ENABLE) ; waitForMarketBuyClick ; waitForQuestCompletion(Q0591,branch=tut_step_buildFarm)
+33 tut_step_placeHouseClient {"rewindOnRefresh": "true", "rewindSteps": "2", "validateClientStep": "questComplete,popCap", "validateClientItem": "Q0591", "validateActionTrue": "advance", "advanceSteps": "2"} :: clearArrows ; waitForObjectPlacedClient(H16) ; waitForQuestCompletion(Q0591,branch=tut_step_buildFarm)
+34 tut_step_placeHouseEnd {} :: showBar(false) ; clearArrows ; sendEvent(UI_ENABLE) ; waitForQuestCompletion(Q0591)
+35 tut_step_buildFarm {"validateClientStep": "built", "validateClientItem": "F01", "validateActionTrue": "setStep", "jumpToStep": "tut_step_arrowFarmAgain"} :: sendEvent(UI_ENABLE) ; waitForPopupContinue(quest=Q0571) ; waitForStoreClick(branch=tut_step_buyFarm)
+36 tut_step_openStoreFarms {} :: showBar(false) ; sendEvent(UI_STORE) ; setStoreTab(Industry) ; arrowTarget(F01) ; waitForStoreClick
+37 tut_step_buyFarm {"rewindOnRefresh": "true"} :: showBar(false) ; sendEvent(UI_ENABLE) ; waitForMarketBuyClick
+38 tut_step_placeFarmClient {"rewindOnRefresh": "true", "rewindSteps": "2"} :: clearArrows ; sendEvent(UI_ENABLE) ; waitForObjectPlacedClient(F01)
+39 tut_step_farmBuilt {"validateClientStep": "placed", "validateClientItem": "F01", "validatePlacement": "F01", "validateActionTrue": "advance", "validateActionFalse": "rewind", "rewindSteps": "3"} :: sendEvent(UI_ENABLE) ; waitForObjectBuilt
+40 tut_step_arrowFarmAgain {"validateClientStep": "questComplete", "validateClientItem": "Q0571", "validateActionTrue": "advance", "advanceSteps": "3"} :: sendEvent(UI_ENABLE) ; arrowAttach(F01) ; waitForObjectSelected(F01)
+41 tut_step_waitForFarmOpened {"rewindOnRefresh": "true"} :: clearArrows ; waitForContractScreenLoaded
+42 tut_step_arrowCorn {"rewindOnRefresh": "true", "rewindSteps": "2"} :: arrowTarget(SG) ; waitForContractMarketBuyClick
+43 tut_step_placeFarmEnd {} :: pickLock(none) ; pickUnlock(none) ; showBar(false) ; clearArrows ; sendEvent(UI_ENABLE) ; pauseTutorial
+44 tut_step_zoomStart {"text": "tut_stepA12_00"} :: waitForZoomOutClick(branch=tut_stepA12_02) ; waitForFullScreenClick(branch=tut_stepA12_02) ; waitForPopupContinue(quest=Q0633)
+45 tut_step_zoomFullSreen {} :: sendEvent(UI_FULL_SCREEN) ; waitForZoomOutClick(branch=tut_step12_02) ; waitForFullScreenClick
+46 tut_step_zoomEndPauseTutorial {"text": "tut_stepA12_02"} :: showBar(false) ; sendEvent(UI_ENABLE) ; clearArrows ; pauseTutorial
+47 tut_step_invasion2RepelClick {"text": "tut_stepA02_11"} :: movecamera(54,48) ; waitForRepelClick
+48 tut_step_invasion2SelectUnit {"text": "tut_stepA02_12", "combatStep": "true", "combatEventWait": "BattleStart"} :: enablePreBattleUIControls ; pickLock(none) ; showBar(true,UPPER_LEFT) ; combatLockSelection(V61) ; hideCombatUI ; clearStencil ; alwaysShowCombatClassIcon(true) ; arrowAttach(V61) ; waitForCombatUnitClick(V61)
+49 tut_step_invasion2SelectEnemy {"text": "tut_stepA02_14", "combatStep": "true", "combatEventWait": "BattleStart"} :: clearArrows ; combatUnlockSelection ; showBar(true,UPPER_LEFT) ; arrowAttach(PU3) ; waitForCombatUnitClick(PU3)
+50 tut_step_invasion2Wait1 {"combatStep": "true", "combatEventWait": "BattleStart"} :: clearArrows ; showBar(false) ; waitForCombatSequence
+51 tut_step_invasion2FlashClassIcons {"text": "tut_stepA02_16", "combatStep": "true", "combatEventWait": "BattleStart"} :: showBar(true,UPPER_LEFT) ; highlightCombatUnitClassIcon(PU3) ; highlightPlayerClassCombatIcon(1) ; waitForCombatSequence
+52 tut_step_invasion2Wait2 {"combatStep": "true", "combatEventWait": "BattleStart"} :: waitForCombatSequence
+53 tut_step_invasion2ClientBattleEnd {"combatStep": "true", "combatEventWait": "BattleStart"} :: pauseQuestStarts ; waitForBattleHostBattleEnd
+54 tut_step_invasion2BattleExit {"advanceOnRefresh": "true"} :: showBar(false) ; removePlayerClassCombatIcon ; removeHighlightCombatUnitClassIcon ; combatUnlockSelection ; alwaysShowCombatClassIcon(false) ; waitForCombatEnd
+55 tut_step_darkAllianceStart {} :: showCombatUI ; pickUnlock(none) ; pickLock(none) ; showBar(false) ; showSpeechBubble(Speech_Scarlett_E1_03) ; waitForSpeechPopupContinue
+56 tut_step_darkAllianceDossier {} :: showBar(false) ; showLetter(Quest_Q1045_End) ; attachArrowToDossier ; waitForLetterClose
+57 tut_step_steeleVisitStart {} :: showBar(false) ; setPVPTutorialMode(false) ; resumeQuestStarts ; enableNeighborBar(true) ; waitForPopupContinue(quest=Q0651) ; waitForNeighborVisitClick(-1,branch=tut_stepA02_13)
+58 tut_step_steeleVisitClick {"text": "tut_step06_00"} :: highlightNeighbor(-1) ; waitForNeighborVisitClick(-1)
+59 tut_step_steeleVisitWorldLoaded {"text": "tut_stepA02_13", "rewindOnRefresh": "true"} :: waitForWorldLoaded(-1)
+60 tut_step_steeleVisitTendComplete {"rewindOnRefresh": "true", "rewindSteps": "2"} :: pauseQuestStarts ; enableNeighborBar(false) ; disableIslandReturnHomeButton ; waitForQuestCompletePopupContinue
+61 tut_step_steeleVisitReturHome {"text": "tut_stepA09_02", "advanceOnRefresh": "true"} :: showBar(true,UPPER_RIGHT) ; enableIslandReturnHomeButton ; enableNeighborBar(true) ; sendEvent(UI_HOME) ; waitForReturnHome
+62 tut_step_inviteFriendsViral {"text": "tut_stepA08_00"} :: showBar(false) ; resumeQuestStarts ; sendEvent(UI_ENABLE) ; showViral(invite_friends) ; waitForInviteFriendsContinue
+63 tut_step_inviteFriendsEndPauseTutorial {} :: pauseTutorial
+64 tut_step_krunsch1Start {"text": "tut_stepA02_02"} :: showBar(false) ; enableStrategicMap ; waitForStratMapClick
+65 tut_step_krunsch1StratMap {"rewindOnRefresh": "true"} :: waitForStratMapLoaded
+66 tut_step_krunsch1IslandClick {"text": "tut_stepA06_02", "rewindOnRefresh": "true", "rewindSteps": "2"} :: showBar(true,UPPER_RIGHT) ; highlightStratMapVillain(v04) ; arrowIsland(island01) ; waitForStratMapHomeClick(branch=tut_step_krunsch1Start) ; waitForIslandClick(0,branch=tut_stepA02_07)
+67 tut_step_krunsch1ClearAndProgress {} :: showBar(false) ; clearArrows ; progressStep
+68 tut_step_krunsch1SetupBattle {"text": "tut_stepA02_07", "rewindOnRefresh": "true", "rewindSteps": "4"} :: showBar(false) ; clearArrows ; disableUnitCardRemove ; waitForPreBattleUI
+69 tut_step_krunsch1SelectCannon {"text": "tut_stepA02_06", "combatStep": "true", "combatEventWait": "PreBattleUI"} :: disablePreBattleUIControls ; hideCombatUI ; pickLock(all) ; configureGridForItem(V61) ; arrowTarget(V61) ; pickUnlock(V61) ; stencilCombatUIItem(V61,stencilMod=.50) ; showBar(true,UPPER_LEFT) ; waitForCombatUnitAdd
+70 tut_step_krunsch1SelectCadet {"text": "tut_stepA02_08", "rewindOnRefresh": "true", "combatStep": "true", "combatEventWait": "PreBattleUI"} :: enableIslandReturnHomeButton ; configureGridForItem(U01) ; arrowTarget(U01) ; pickUnlock(U01) ; stencilCombatUIItem(U01) ; showBar(true,UPPER_LEFT) ; waitForCombatUnitAdd
+71 tut_step_krunsch1FightButtonClick {"text": "tut_stepA02_10", "rewindOnRefresh": "true", "rewindSteps": "2", "combatStep": "true", "combatEventWait": "PreBattleUI"} :: pickUnlock(none) ; pickLock(none) ; showBar(true,UPPER_LEFT) ; clearStencil ; clearArrows ; sendEvent(UI_COMBAT_FIGHT,stencil=true) ; waitForCombatFightClick
+72 tut_step_krunsch1BattleEndClient {"combatStep": "true", "combatEventWait": "BattleStart"} :: showBar(false) ; enableCombatPauseRetreatButtons(false) ; waitForBattleHostBattleEnd
+73 tut_step_krunshc1ExitBattle1 {"advanceOnRefresh": "true"} :: waitForCombatEnd
+74 tut_step_krunsch1Battle2Speeech {"advanceOnRefresh": "true"} :: enableUnitCardRemove ; enableCombatPauseRetreatButtons(true) ; showCombatUI ; showSpeechBubble(Speech_Scarlett_E3_03) ; waitForSpeechPopupContinue
+75 tut_step_krunsch1Battle2IslandClick {} :: sendEvent(UI_ENABLE) ; waitForIslandClick(1)
+76 tut_step_krunsch1AlliesStart {"rewindOnRefresh": "true"} :: pickLock(all) ; limitAllySelection(-1) ; waitForCombatAllySelectScreen
+77 tut_step_krunsch1AlliesAllyAdd {"text": "tut_step07_02", "rewindOnRefresh": "true", "rewindSteps": "2"} :: showBar(true,UPPER_LEFT) ; pickUnlock(-1) ; disablePreBattleUIControls ; hideCombatUI ; limitAllySelection(-1) ; arrowTarget(-1) ; stencilCombatAllyItem(-1) ; waitForCombatAllyAdd
+78 tut_step_krunsch1AlliesAllyNext {"rewindOnRefresh": "true", "rewindSteps": "3"} :: sendEvent(UI_COMBAT_SETUP_NEXT,stencil=true) ; pickLock(none) ; pickUnlock(none) ; showBar(false) ; clearStencil ; waitForCombatAllyNext
+79 tut_step_krunsch1AlliesBattleStart {"rewindOnRefresh": "true", "rewindSteps": "4"} :: sendEvent(UI_ENABLE) ; clearArrows ; showBar(false) ; clearStencil ; waitForSpecificBattleStart(C000,1)
+80 tut_step_krunsch1AllyUsed {"text": "tut_step07_04", "allyConsumable": "N04", "combatStep": "true", "combatEventWait": "BattleStart"} :: enablePreBattleUIControls ; hideCombatUI ; arrowTarget(-1) ; showBar(true,UPPER_RIGHT) ; stencilCombatAlly(-1) ; waitForCombatAllyUsed
+81 tut_step_krunsch1AllyClientBattleEnd {"combatStep": "true", "combatEventWait": "BattleStart"} :: clearArrows ; clearStencil ; showBar(false) ; waitForBattleHostBattleEnd
+82 tut_step_krunsch1AllyCombatExit {"advanceOnRefresh": "true"} :: waitForCombatEnd
+83 tut_step_krunsch1EndPauseTutorial {} :: showCombatUI ; clearUnsellable ; pauseTutorial
+84 tut_step_powerUpStart {"text": "tut_stepA10_00"} :: showBar(false) ; enableStrategicMap ; progressStep
+85 tut_step_remindCombatUI {"text": "tut_step05_00"} :: showBar(false) ; waitForStratMapClick
+86 tut_step_remindCombatUIWaitForIslandClick {} :: showBar(false) ; waitForStratMapHomeClick(branch=tut_step_remindCombatUI) ; waitForIslandClick(0)
+87 tut_step_remindCombatUIWaitForPreBattleUI {"text": "tut_step_A06_03", "rewindOnRefresh": "true"} :: alwaysShowCombatClassIcon(true) ; showBar(false) ; waitForStratMapHomeClick(branch=tut_step_remindCombatUI) ; waitForPreBattleUI
+88 tut_step_remindCombatUIShowCircles {"text": "tut_stepA06_04", "rewindOnRefresh": "true", "rewindSteps": "2"} :: showBar(true,UPPER_LEFT) ; highlightCombatUnitClassIcon(V61) ; highlightCombatTooltipClassIcon(artillery) ; waitForBattleCancel(branch=tut_step_remindCombatUIWaitForIslandClick) ; waitForCombatFightClick
+89 tut_step_remindCombatUIClearCircles {} :: showBar(false) ; alwaysShowCombatClassIcon(false) ; clearHighlightCombatTooltipClassIcon ; removeHighlightCombatUnitClassIcon ; progressStep
+90 tut_step_powerUpBattleStart {"text": "tut_step05_03"} :: showBar(false) ; waitForSpecificBattleStart(C004,5)
+91 tut_step_powerUpBattleSequence1 {} :: disableSpecialPowers(combatStep=true,combatEventWait=BattleStart) ; enableCombatPauseRetreatButtons(false) ; waitForCombatSequence
+92 tut_step_powerUpBattleSequence2 {} :: disableSpecialPowers(combatStep=true,combatEventWait=BattleStart) ; waitForCombatSequence
+93 tut_step_powerUpSelectButton {"text": "tut_step05_02", "combatStep": "true", "combatEventWait": "BattleStartWaitForTweens", "validateClientStep": "fleetInventory", "validateActionTrue": "setStep", "jumpToStep": "tut_step_powerUpTutorialEnableCombatButtons"} :: enableSpecialPowers ; disableSpecialPowerSelectionUIControls ; combatLockSelection(U73) ; sendEvent(UI_SPECIAL_POWER,stencil=true) ; showBar(true,UPPER_LEFT) ; pickLock(all) ; pickUnlock(N36) ; waitforCombatSpecialPowerSelectScreenPreAnim
+94 tut_step_powerUpWaitForPowerScren {"combatStep": "true", "combatEventWait": "BattleStart", "rewindOnRefresh": "true", "validateClientStep": "fleetInventory", "validateActionTrue": "setStep", "jumpToStep": "tut_step_powerUpTutorialEnableCombatButtons"} :: showBar(false) ; clearArrows ; enableSpecialPowerSelectionTooltip(false) ; waitForCombatSpecialPowerSelectScreen
+95 tut_step_powerUpPowerSelected {"text": "tut_step05_03", "combatStep": "true", "combatEventWait": "BattleStart", "rewindOnRefresh": "true", "rewindSteps": "2", "validateClientStep": "fleetInventory", "validateActionTrue": "setStep", "jumpToStep": "tut_step_powerUpTutorialEnableCombatButtons"} :: arrowTarget(N36) ; combatUnlockSelection ; waitForCombatConsumableSelected
+96 tut_step_powerUpPowerUsed {"text": "tut_step05_04", "combatStep": "true", "combatEventWait": "BattleStart", "rewindOnRefresh": "true", "rewindSteps": "3", "validateClientStep": "fleetInventory", "validateActionTrue": "setStep", "jumpToStep": "tut_step_powerUpTutorialEnableCombatButtons"} :: pickLock(none) ; pickUnlock(none) ; arrowAttach(PCK) ; combatLockSelection(PCK) ; clearStencil ; waitForCombatUnitClick(PCK)
+97 tut_step_powerUpEndClient {"text": "tut_step05_10", "combatStep": "true", "combatEventWait": "BattleStart"} :: showBar(false) ; clearArrows ; enableSpecialPowerSelectionTooltip(true) ; enableSpecialPowerSelectionUIControls ; combatUnlockSelection ; waitForBattleHostBattleEnd
+98 tut_step_powerupTutorialCombatEnd {"advanceOnRefresh": "true"} :: waitForCombatEnd
+99 tut_step_powerUpTutorialEnableCombatButtons {"restoreState": "false"} :: sendEvent(UI_ENABLE) ; showBar(false) ; clearArrows ; enableSpecialPowerSelectionTooltip(true) ; enableSpecialPowerSelectionUIControls ; combatUnlockSelection ; enableCombatPauseRetreatButtons(true) ; pauseTutorial

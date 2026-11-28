@@ -1,0 +1,558 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 177" itemID="6b064680-00000125" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 177">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#39eb8e">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMDynamicText fontRenderingMode="device" name="generic_tf" width="221.9" height="20.0" renderAsHTML="true" isSelectable="false">
+                                             <matrix>
+                                                  <Matrix tx="16.1" ty="16.0"/>
+                                             </matrix>
+                                             <textRuns>
+                                                  <DOMTextRun>
+                                                       <characters>Legion 1 0f 6</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="center" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" lineSpacing="0.0" rightMargin="0.0" size="20" bitmapSize="400" face="CCSmash Regular" fillColor="#000000"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                             </textRuns>
+                                             <filters>
+                                                  <GlowFilter blurX="3" blurY="3" color="#ffffff" quality="1" strength="4.56"/>
+                                                  <GradientGlowFilter angle="89.9993809572637" blurX="13" blurY="13" quality="1" distance="-6" strength="0.53">
+                                                       <GradientEntry color="#ffffff" alpha="0.0" ratio="0"/>
+                                                       <GradientEntry color="#ffffff" ratio="1"/>
+                                                  </GradientGlowFilter>
+                                                  <GlowFilter blurX="9" blurY="9" color="#714917" quality="1" strength="6.75"/>
+                                             </filters>
+                                        </DOMDynamicText>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2" color="#a4e26c">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 175" centerPoint3DX="234.95" centerPoint3DY="137.4">
+                                             <matrix>
+                                                  <Matrix tx="3.65" ty="8.6" a="0.5086822509765625" d="0.1228179931640625"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 3" color="#b4b51b" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-927.25" ty="-233.15" a="-0.2480010986328125" d="0.0610198974609375" b="0.2915191650390625" c="0.07183837890625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.047058824"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="2">
+                                                       <SolidColor color="#cccccc"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="3">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-17833.5" ty="-90.75" a="-16.769805908203125" d="0.0610198974609375" b="0.2915191650390625" c="4.8577117919921875"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.015686275"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="4">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-20.3" ty="-96.7" a="0.023651123046875" d="0.0302886962890625" b="0.158966064453125" c="-0.189727783203125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#cc8a39" ratio="0.0"/>
+                                                            <GradientEntry color="#9d6526" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="5">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-241.95" ty="-90.75" a="-0.2480010986328125" d="0.0610198974609375" b="0.2915191650390625" c="0.07183837890625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.015686275"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="6">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-106.1" ty="-259.0" a="-0.2480010986328125" d="0.0610198974609375" b="0.2915191650390625" c="0.07183837890625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.03137255"/>
+                                                            <GradientEntry color="#626262" ratio="0.36078432"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="7">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-983.25" ty="-233.15" a="-0.2480010986328125" d="0.0610198974609375" b="0.2915191650390625" c="0.07183837890625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.047058824"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="8">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-17889.5" ty="-90.75" a="-16.769805908203125" d="0.0610198974609375" b="0.2915191650390625" c="4.8577117919921875"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.015686275"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="9">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-76.3" ty="-96.7" a="0.023651123046875" d="0.0302886962890625" b="0.158966064453125" c="-0.189727783203125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#cc8a39" ratio="0.0"/>
+                                                            <GradientEntry color="#9d6526" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="10">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-170.4" ty="444.7" a="-0.312469482421875" d="-0.0787811279296875" b="-0.203704833984375" c="0.0513458251953125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.03137255"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="11">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-170.4" ty="4142.5" a="-0.312469482421875" d="-0.8164520263671875" b="-2.111114501953125" c="0.0513458251953125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.03137255"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="12">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="366.55" ty="-96.15" a="0.2480010986328125" d="0.0610198974609375" b="0.2915191650390625" c="-0.07183837890625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.015686275"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="13">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-1000.25" ty="-233.15" a="-0.2480010986328125" d="0.0610198974609375" b="0.2915191650390625" c="0.07183837890625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.047058824"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="14">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="445.95" ty="2231.45" a="0.349609375" d="-0.9135589599609375" b="-2.3619232177734375" c="-0.0574493408203125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.03137255"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="15">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-17906.5" ty="-90.75" a="-16.769805908203125" d="0.0610198974609375" b="0.2915191650390625" c="4.8577117919921875"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.015686275"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="16">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-93.3" ty="-96.7" a="0.023651123046875" d="0.0302886962890625" b="0.158966064453125" c="-0.189727783203125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#cc8a39" ratio="0.0"/>
+                                                            <GradientEntry color="#9d6526" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="17">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-170.4" ty="-399.3" a="-0.312469482421875" d="0.0787811279296875" b="0.203704833984375" c="0.0513458251953125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.03137255"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="18">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="445.95" ty="-2186.05" a="0.349609375" d="0.9135589599609375" b="2.3619232177734375" c="-0.0574493408203125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.03137255"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="19">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-93.3" ty="-116.7" a="0.023651123046875" d="0.0302886962890625" b="0.158966064453125" c="-0.189727783203125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#cc8a39" ratio="0.0"/>
+                                                            <GradientEntry color="#9d6526" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="20">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-20.3" ty="-116.7" a="0.023651123046875" d="0.0302886962890625" b="0.158966064453125" c="-0.189727783203125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#cc8a39" ratio="0.0"/>
+                                                            <GradientEntry color="#9d6526" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="21">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-76.3" ty="-116.7" a="0.023651123046875" d="0.0302886962890625" b="0.158966064453125" c="-0.189727783203125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#cc8a39" ratio="0.0"/>
+                                                            <GradientEntry color="#9d6526" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="22">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-927.25" ty="278.55" a="-0.2480010986328125" d="-0.0610198974609375" b="-0.2915191650390625" c="0.07183837890625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.047058824"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="23">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-106.1" ty="304.4" a="-0.2480010986328125" d="-0.0610198974609375" b="-0.2915191650390625" c="0.07183837890625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.03137255"/>
+                                                            <GradientEntry color="#626262" ratio="0.36078432"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="24">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-170.4" ty="-443.3" a="-0.312469482421875" d="0.0787811279296875" b="0.203704833984375" c="0.0513458251953125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.03137255"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="25">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="445.95" ty="-2230.05" a="0.349609375" d="0.9135589599609375" b="2.3619232177734375" c="-0.0574493408203125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.03137255"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="26">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-17906.5" ty="92.15" a="-16.769805908203125" d="-0.0610198974609375" b="-0.2915191650390625" c="4.8577117919921875"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.015686275"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="27">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-93.3" ty="-160.7" a="0.023651123046875" d="0.0302886962890625" b="0.158966064453125" c="-0.189727783203125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#cc8a39" ratio="0.0"/>
+                                                            <GradientEntry color="#9d6526" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="28">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-86.7" ty="-462.9" a="-0.277740478515625" d="0.0787811279296875" b="0.181060791015625" c="0.0513458251953125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.047058824"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="29">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="366.55" ty="97.55" a="0.2480010986328125" d="-0.0610198974609375" b="-0.2915191650390625" c="-0.07183837890625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.015686275"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="30">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-17889.5" ty="92.15" a="-16.769805908203125" d="-0.0610198974609375" b="-0.2915191650390625" c="4.8577117919921875"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.015686275"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="31">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-76.3" ty="-160.7" a="0.023651123046875" d="0.0302886962890625" b="0.158966064453125" c="-0.189727783203125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#cc8a39" ratio="0.0"/>
+                                                            <GradientEntry color="#9d6526" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="32">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-20.3" ty="-160.7" a="0.023651123046875" d="0.0302886962890625" b="0.158966064453125" c="-0.189727783203125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#cc8a39" ratio="0.0"/>
+                                                            <GradientEntry color="#9d6526" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="33">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-17833.5" ty="92.15" a="-16.769805908203125" d="-0.0610198974609375" b="-0.2915191650390625" c="4.8577117919921875"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.015686275"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="34">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="12759.2" ty="-468.3" a="18.780776977539062" d="0.0787811279296875" b="0.181060791015625" c="-3.4720001220703125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.047058824"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="35">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="12742.2" ty="-468.3" a="18.780776977539062" d="0.0787811279296875" b="0.181060791015625" c="-3.4720001220703125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.047058824"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="36">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="12815.2" ty="-468.3" a="18.780776977539062" d="0.0787811279296875" b="0.181060791015625" c="-3.4720001220703125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.047058824"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="37">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-106.1" ty="260.4" a="-0.2480010986328125" d="-0.0610198974609375" b="-0.2915191650390625" c="0.07183837890625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.03137255"/>
+                                                            <GradientEntry color="#626262" ratio="0.36078432"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="38">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-927.25" ty="234.55" a="-0.2480010986328125" d="-0.0610198974609375" b="-0.2915191650390625" c="0.07183837890625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.047058824"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="39">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-241.95" ty="92.15" a="-0.2480010986328125" d="-0.0610198974609375" b="-0.2915191650390625" c="0.07183837890625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.015686275"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="40">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="211.3" ty="-468.3" a="0.277740478515625" d="0.0787811279296875" b="0.181060791015625" c="-0.0513458251953125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#c4c4c4" ratio="0.047058824"/>
+                                                            <GradientEntry color="#626262" ratio="0.32156864"/>
+                                                            <GradientEntry color="#000000" ratio="0.8039216"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="7" fillStyle1="0" strokeStyle="0" edges="! 3974 -2| 3808 -2"/>
+                                                  <Edge fillStyle0="7" fillStyle1="1" strokeStyle="0" edges="! 3808 -2| 3808 83"/>
+                                                  <Edge fillStyle0="7" fillStyle1="2" strokeStyle="0" edges="! 3808 83| 3974 83"/>
+                                                  <Edge fillStyle0="7" fillStyle1="13" strokeStyle="0" edges="! 3974 83| 3974 -2"/>
+                                                  <Edge fillStyle0="0" fillStyle1="13" strokeStyle="0" edges="! 3974 -2| 4886 -2[ 4966 4 5008 51"/>
+                                                  <Edge fillStyle0="0" fillStyle1="10" strokeStyle="0" edges="! 5008 51| 5048 101[ 5070 135 5073 168| 5073 223"/>
+                                                  <Edge fillStyle0="0" fillStyle1="11" strokeStyle="0" edges="! 5073 223| 5073 599| 5073 620"/>
+                                                  <Edge fillStyle0="0" fillStyle1="17" strokeStyle="0" edges="! 5073 620| 5073 638| 5073 666| 5073 671"/>
+                                                  <Edge fillStyle0="0" fillStyle1="24" strokeStyle="0" edges="! 5073 671| 5073 906| 5070 924[ 5064 948 5048 973| 5008 1023"/>
+                                                  <Edge fillStyle0="0" fillStyle1="28" strokeStyle="0" edges="! 5008 1023[ 4966 1070 4886 1076| 4588 1076| 4575 1076"/>
+                                                  <Edge fillStyle0="0" fillStyle1="35" strokeStyle="0" edges="! 4575 1076| 3974 1076"/>
+                                                  <Edge fillStyle0="0" fillStyle1="34" strokeStyle="0" edges="! 3974 1076| 3808 1076"/>
+                                                  <Edge fillStyle0="0" fillStyle1="36" strokeStyle="0" edges="! 3808 1076| 964 1078| 442 1078| 431 1078"/>
+                                                  <Edge fillStyle0="0" fillStyle1="40" strokeStyle="0" edges="! 431 1078| 167 1078| 125 1072[ 74 1058 45 1025"/>
+                                                  <Edge fillStyle0="0" fillStyle1="38" strokeStyle="0" edges="! 45 1025[ 8 983 0 908| 0 673"/>
+                                                  <Edge fillStyle0="0" fillStyle1="22" strokeStyle="0" edges="! 0 673| 0 668| 0 640| 0 622"/>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 0 622| 0 599| 0 170[ 8 95 45 53[ 75 19 125 6| 167 0| 431 0| 442 0| 964 0| 3808 -2"/>
+                                                  <Edge fillStyle0="10" fillStyle1="12" strokeStyle="0" edges="! 4959 103| 4960 103| 4943 120"/>
+                                                  <Edge fillStyle0="10" fillStyle1="2" strokeStyle="0" edges="! 4943 120| 4967 152[ 4977 171 4977 210"/>
+                                                  <Edge fillStyle0="10" fillStyle1="11" strokeStyle="0" edges="! 4977 210| 5073 223"/>
+                                                  <Edge fillStyle0="2" fillStyle1="13" strokeStyle="0" edges="! 4943 120| 4922 103[ 4899 87 4869 83| 4575 83| 4566 83| 4314 83| 3974 83"/>
+                                                  <Edge fillStyle0="13" fillStyle1="12" strokeStyle="0" edges="! 4943 120| 4959 103"/>
+                                                  <Edge fillStyle0="13" fillStyle1="10" strokeStyle="0" edges="! 4959 103| 5008 51"/>
+                                                  <Edge fillStyle0="14" fillStyle1="2" strokeStyle="0" edges="! 4953 620| 4953 599| 4953 223[ 4940 163 4921 144"/>
+                                                  <Edge fillStyle0="14" fillStyle1="15" strokeStyle="0" edges="! 4921 144| 4890 177| 4839 230"/>
+                                                  <Edge fillStyle0="14" fillStyle1="16" strokeStyle="0" edges="! 4839 230[ 4872 266 4879 327| 4879 599| 4879 620"/>
+                                                  <Edge fillStyle0="14" fillStyle1="18" strokeStyle="0" edges="! 4879 620| 4953 620"/>
+                                                  <Edge fillStyle0="2" fillStyle1="18" strokeStyle="0" edges="! 4953 620| 4953 671"/>
+                                                  <Edge fillStyle0="2" fillStyle1="25" strokeStyle="0" edges="! 4953 671| 4953 851[ 4940 911 4921 930"/>
+                                                  <Edge fillStyle0="2" fillStyle1="26" strokeStyle="0" edges="! 4921 930| 4943 954"/>
+                                                  <Edge fillStyle0="2" fillStyle1="24" strokeStyle="0" edges="! 4943 954| 4967 922[ 4977 903 4977 864| 4975 851| 4976 681| 4976 671"/>
+                                                  <Edge fillStyle0="2" fillStyle1="17" strokeStyle="0" edges="! 4976 671| 4976 666| 4976 638| 4976 620"/>
+                                                  <Edge fillStyle0="2" fillStyle1="11" strokeStyle="0" edges="! 4976 620| 4976 599| 4975 223| 4977 210"/>
+                                                  <Edge fillStyle0="15" fillStyle1="2" strokeStyle="0" edges="! 4921 144| 4943 120| 4921 143[ 4887 109 4828 103| 3974 103"/>
+                                                  <Edge fillStyle0="15" fillStyle1="8" strokeStyle="0" edges="! 3974 103| 3974 187"/>
+                                                  <Edge fillStyle0="15" fillStyle1="16" strokeStyle="0" edges="! 3974 187| 4748 187[ 4806 193 4839 230"/>
+                                                  <Edge fillStyle0="19" fillStyle1="18" strokeStyle="0" edges="! 4879 671| 4879 666| 4879 638| 4879 620"/>
+                                                  <Edge fillStyle0="19" fillStyle1="16" strokeStyle="0" edges="! 4879 620| 3974 620"/>
+                                                  <Edge fillStyle0="19" fillStyle1="21" strokeStyle="0" edges="! 3974 620| 3974 671"/>
+                                                  <Edge fillStyle0="19" fillStyle1="27" strokeStyle="0" edges="! 3974 671| 4879 671"/>
+                                                  <Edge fillStyle0="18" fillStyle1="25" strokeStyle="0" edges="! 4879 671| 4953 671"/>
+                                                  <Edge fillStyle0="27" fillStyle1="25" strokeStyle="0" edges="! 4839 844[ 4861 821 4871 787| 4876 771| 4879 747| 4879 681| 4879 671"/>
+                                                  <Edge fillStyle0="26" fillStyle1="2" strokeStyle="0" edges="! 3974 971| 4828 971[ 4887 965 4921 931| 4943 954"/>
+                                                  <Edge fillStyle0="24" fillStyle1="29" strokeStyle="0" edges="! 4943 954| 4960 971| 4959 971"/>
+                                                  <Edge fillStyle0="24" fillStyle1="28" strokeStyle="0" edges="! 4959 971| 5008 1023"/>
+                                                  <Edge fillStyle0="26" fillStyle1="25" strokeStyle="0" edges="! 4921 930| 4890 897| 4839 844"/>
+                                                  <Edge fillStyle0="26" fillStyle1="27" strokeStyle="0" edges="! 4839 844[ 4806 881 4748 887| 3974 887"/>
+                                                  <Edge fillStyle0="26" fillStyle1="30" strokeStyle="0" edges="! 3974 887| 3974 971"/>
+                                                  <Edge fillStyle0="2" fillStyle1="30" strokeStyle="0" edges="! 3974 971| 3808 971"/>
+                                                  <Edge fillStyle0="2" fillStyle1="33" strokeStyle="0" edges="! 3808 971| 964 973| 442 973| 431 973"/>
+                                                  <Edge fillStyle0="2" fillStyle1="39" strokeStyle="0" edges="! 431 973| 225 973[ 166 967 132 933| 125 941| 110 956"/>
+                                                  <Edge fillStyle0="2" fillStyle1="40" strokeStyle="0" edges="! 110 956| 125 969| 131 973[ 154 989 184 993| 431 993"/>
+                                                  <Edge fillStyle0="2" fillStyle1="36" strokeStyle="0" edges="! 431 993| 442 993| 964 993| 3808 991"/>
+                                                  <Edge fillStyle0="2" fillStyle1="34" strokeStyle="0" edges="! 3808 991| 3974 991"/>
+                                                  <Edge fillStyle0="2" fillStyle1="35" strokeStyle="0" edges="! 3974 991| 4575 991"/>
+                                                  <Edge fillStyle0="2" fillStyle1="28" strokeStyle="0" edges="! 4575 991| 4588 991| 4869 991[ 4899 987 4922 971| 4943 954"/>
+                                                  <Edge fillStyle0="29" fillStyle1="28" strokeStyle="0" edges="! 4943 954| 4959 971"/>
+                                                  <Edge fillStyle0="17" fillStyle1="24" strokeStyle="0" edges="! 4976 671| 5073 671"/>
+                                                  <Edge fillStyle0="11" fillStyle1="17" strokeStyle="0" edges="! 4976 620| 5073 620"/>
+                                                  <Edge fillStyle0="8" fillStyle1="2" strokeStyle="0" edges="! 3974 103| 3808 103"/>
+                                                  <Edge fillStyle0="8" fillStyle1="3" strokeStyle="0" edges="! 3808 103| 3808 187"/>
+                                                  <Edge fillStyle0="8" fillStyle1="9" strokeStyle="0" edges="! 3808 187| 3974 187"/>
+                                                  <Edge fillStyle0="16" fillStyle1="9" strokeStyle="0" edges="! 3974 187| 3974 599| 3974 620"/>
+                                                  <Edge fillStyle0="21" fillStyle1="9" strokeStyle="0" edges="! 3974 620| 3808 620"/>
+                                                  <Edge fillStyle0="21" fillStyle1="20" strokeStyle="0" edges="! 3808 620| 3808 671"/>
+                                                  <Edge fillStyle0="21" fillStyle1="31" strokeStyle="0" edges="! 3808 671| 3974 671"/>
+                                                  <Edge fillStyle0="27" fillStyle1="31" strokeStyle="0" edges="! 3974 671| 3974 887"/>
+                                                  <Edge fillStyle0="30" fillStyle1="31" strokeStyle="0" edges="! 3974 887| 3808 887"/>
+                                                  <Edge fillStyle0="30" fillStyle1="33" strokeStyle="0" edges="! 3808 887| 3808 971"/>
+                                                  <Edge fillStyle0="4" fillStyle1="9" strokeStyle="0" edges="! 3808 620| 3808 599| 3808 187"/>
+                                                  <Edge fillStyle0="4" fillStyle1="3" strokeStyle="0" edges="! 3808 187| 964 189| 442 189| 431 189"/>
+                                                  <Edge fillStyle0="4" fillStyle1="5" strokeStyle="0" edges="! 431 189| 305 189[ 247 195 214 232"/>
+                                                  <Edge fillStyle0="4" fillStyle1="6" strokeStyle="0" edges="! 214 232[ 172 278 165 338| 165 599| 165 622"/>
+                                                  <Edge fillStyle0="4" fillStyle1="20" strokeStyle="0" edges="! 165 622| 3808 620"/>
+                                                  <Edge fillStyle0="32" fillStyle1="31" strokeStyle="0" edges="! 3808 887| 3808 671"/>
+                                                  <Edge fillStyle0="32" fillStyle1="20" strokeStyle="0" edges="! 3808 671| 165 673"/>
+                                                  <Edge fillStyle0="32" fillStyle1="37" strokeStyle="0" edges="! 165 673| 165 740| 172 773| 178 789[ 190 820 214 846"/>
+                                                  <Edge fillStyle0="32" fillStyle1="39" strokeStyle="0" edges="! 214 846[ 247 883 305 889| 431 889"/>
+                                                  <Edge fillStyle0="32" fillStyle1="33" strokeStyle="0" edges="! 431 889| 442 889| 964 889| 3808 887"/>
+                                                  <Edge fillStyle0="34" fillStyle1="36" strokeStyle="0" edges="! 3808 991| 3808 1076"/>
+                                                  <Edge fillStyle0="34" fillStyle1="35" strokeStyle="0" edges="! 3974 1076| 3974 991"/>
+                                                  <Edge fillStyle0="28" fillStyle1="35" strokeStyle="0" edges="! 4575 991| 4575 1076"/>
+                                                  <Edge fillStyle0="2" fillStyle1="3" strokeStyle="0" edges="! 431 105| 442 105| 964 105| 3808 103"/>
+                                                  <Edge fillStyle0="1" fillStyle1="2" strokeStyle="0" edges="! 110 122| 125 109| 131 105[ 154 89 184 85| 431 85| 442 85| 964 85| 3808 83"/>
+                                                  <Edge fillStyle0="5" fillStyle1="3" strokeStyle="0" edges="! 431 189| 431 105"/>
+                                                  <Edge fillStyle0="5" fillStyle1="2" strokeStyle="0" edges="! 431 105| 225 105[ 166 111 132 145| 125 137| 110 122| 125 138| 132 146"/>
+                                                  <Edge fillStyle0="5" fillStyle1="6" strokeStyle="0" edges="! 132 146| 168 183| 214 232"/>
+                                                  <Edge fillStyle0="1" fillStyle1="5" strokeStyle="0" edges="! 110 122| 93 105| 94 105| 110 122"/>
+                                                  <Edge fillStyle0="2" fillStyle1="1" strokeStyle="0" edges="! 110 122[ 97 135 86 154[ 71 183 66 224| 66 599| 66 622"/>
+                                                  <Edge fillStyle0="2" fillStyle1="22" strokeStyle="0" edges="! 66 622| 66 640| 66 668| 66 673"/>
+                                                  <Edge fillStyle0="2" fillStyle1="38" strokeStyle="0" edges="! 66 673| 66 854[ 71 895 86 924| 110 956"/>
+                                                  <Edge fillStyle0="2" fillStyle1="39" strokeStyle="0" edges="! 110 956| 125 940| 132 932"/>
+                                                  <Edge fillStyle0="2" fillStyle1="37" strokeStyle="0" edges="! 132 932| 125 924[ 97 888 86 823| 86 683| 86 673"/>
+                                                  <Edge fillStyle0="2" fillStyle1="23" strokeStyle="0" edges="! 86 673| 86 668| 86 640| 86 622"/>
+                                                  <Edge fillStyle0="2" fillStyle1="6" strokeStyle="0" edges="! 86 622| 86 599| 86 255[ 96 190 125 154| 132 146"/>
+                                                  <Edge fillStyle0="22" fillStyle1="38" strokeStyle="0" edges="! 0 673| 66 673"/>
+                                                  <Edge fillStyle0="22" fillStyle1="1" strokeStyle="0" edges="! 66 622| 0 622"/>
+                                                  <Edge fillStyle0="23" fillStyle1="20" strokeStyle="0" edges="! 165 673| 165 668| 165 640| 165 622"/>
+                                                  <Edge fillStyle0="23" fillStyle1="6" strokeStyle="0" edges="! 165 622| 86 622"/>
+                                                  <Edge fillStyle0="23" fillStyle1="37" strokeStyle="0" edges="! 86 673| 165 673"/>
+                                                  <Edge fillStyle0="38" fillStyle1="39" strokeStyle="0" edges="! 94 973| 93 973| 110 956"/>
+                                                  <Edge fillStyle0="40" fillStyle1="39" strokeStyle="0" edges="! 110 956| 94 973"/>
+                                                  <Edge fillStyle0="40" fillStyle1="38" strokeStyle="0" edges="! 94 973| 45 1025"/>
+                                                  <Edge fillStyle0="37" fillStyle1="39" strokeStyle="0" edges="! 132 932| 168 895| 214 846"/>
+                                                  <Edge fillStyle0="33" fillStyle1="39" strokeStyle="0" edges="! 431 889| 431 973"/>
+                                                  <Edge fillStyle0="36" fillStyle1="40" strokeStyle="0" edges="! 431 993| 431 1078"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

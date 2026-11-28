@@ -1,0 +1,35 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 166" itemID="6b064680-0000011e" lastModified="1795532417" scaleGridLeft="23.65" scaleGridRight="81.45" scaleGridTop="12.55" scaleGridBottom="45.8">
+     <timeline>
+          <DOMTimeline name="Symbol 166">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#c081e4" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#ffffff" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="2.0" pixelHinting="true" scaleMode="normal" caps="none" joints="miter">
+                                                            <fill>
+                                                                 <SolidColor color="#6598ff"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="1" edges="! 360 1213[ 360 1313 460 1313| 472 1313| 1630 1313| 1650 1313[ 1750 1313 1750 1213| 1750 917| 1750 250| 1750 -37[ 1750 -137 1650 -137| 1630 -137| 472 -137| 460 -137[ 363 -137 360 -43| 360 250| 360 393| 9 595| 360 797| 360 917| 360 1213"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

@@ -1,0 +1,200 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1079" itemID="6b064680-0000032b" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 1079">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#d9fbd4">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1078" name="arrowLt_bt" symbolType="button">
+                                             <matrix>
+                                                  <Matrix tx="-38.0" ty="183.6"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <DropShadowFilter angle="44.999253346524966" blurX="0" blurY="0" color="#000000" distance="2" quality="1" strength="0.5"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2" color="#2de4b4">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1076" name="arrowRt_bt" symbolType="button">
+                                             <matrix>
+                                                  <Matrix tx="638.0" ty="183.6"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <DropShadowFilter angle="44.999253346524966" blurX="0" blurY="0" color="#000000" distance="2" quality="1" strength="0.5"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 3" color="#90c37d">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1070" name="card_mc_7" centerPoint3DX="582.0" centerPoint3DY="316.4">
+                                             <matrix>
+                                                  <Matrix tx="482.5" ty="205.2"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 4" color="#23a0d0">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1070" name="card_mc_6" centerPoint3DX="421.4" centerPoint3DY="316.4">
+                                             <matrix>
+                                                  <Matrix tx="321.9" ty="205.2"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 5" color="#aa7492">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1070" name="card_mc_5" centerPoint3DX="260.8" centerPoint3DY="316.4">
+                                             <matrix>
+                                                  <Matrix tx="161.3" ty="205.2"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 6" color="#cce1d5">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1070" name="card_mc_4" centerPoint3DX="100.2" centerPoint3DY="316.4">
+                                             <matrix>
+                                                  <Matrix tx="0.7" ty="205.2"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 7" color="#e7fd74">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1070" name="card_mc_3" centerPoint3DX="582.0" centerPoint3DY="111.2">
+                                             <matrix>
+                                                  <Matrix tx="482.5" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 8" color="#8e759a">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1070" name="card_mc_2" centerPoint3DX="421.4" centerPoint3DY="111.2">
+                                             <matrix>
+                                                  <Matrix tx="321.9" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 9" color="#3ff89b">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1070" name="card_mc_1" centerPoint3DX="260.8" centerPoint3DY="111.2">
+                                             <matrix>
+                                                  <Matrix tx="161.3" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 10" color="#f8e12f">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1070" name="card_mc_0" centerPoint3DX="100.2" centerPoint3DY="111.2">
+                                             <matrix>
+                                                  <Matrix tx="0.7" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 11" color="#cc94e3" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#0e0c0c"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 12538 3| 9758 3[ 9646 3 9646 140| 9646 3815[ 9650 3943 9758 3943| 12538 3943[ 12643 3941 12646 3815| 12646 140[ 12646 5 12538 3"/>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 9329 3| 6549 3[ 6437 3 6437 140| 6437 3815[ 6441 3943 6549 3943| 9329 3943[ 9434 3941 9437 3815| 9437 140[ 9437 5 9329 3"/>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 9329 4113| 6549 4113[ 6437 4113 6437 4250| 6437 7925[ 6441 8053 6549 8053| 9329 8053[ 9434 8051 9437 7925| 9437 4250[ 9437 4115 9329 4113"/>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 12538 4113| 9758 4113[ 9646 4113 9646 4250| 9646 7925[ 9650 8053 9758 8053| 12538 8053[ 12643 8051 12646 7925| 12646 4250[ 12646 4115 12538 4113"/>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 6119 3| 3339 3[ 3227 3 3227 140| 3227 3815[ 3231 3943 3339 3943| 6119 3943[ 6224 3941 6227 3815| 6227 140[ 6227 5 6119 3"/>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 2909 3| 129 3[ 17 3 17 140| 17 3815[ 21 3943 129 3943| 2909 3943[ 3014 3941 3017 3815| 3017 140[ 3017 5 2909 3"/>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 2909 4113| 129 4113[ 17 4113 17 4250| 17 7925[ 21 8053 129 8053| 2909 8053[ 3014 8051 3017 7925| 3017 4250[ 3017 4115 2909 4113"/>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 6119 4113| 3339 4113[ 3227 4113 3227 4250| 3227 7925[ 3231 8053 3339 8053| 6119 8053[ 6224 8051 6227 7925| 6227 4250[ 6227 4115 6119 4113"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

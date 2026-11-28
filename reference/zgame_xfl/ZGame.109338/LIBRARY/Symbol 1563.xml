@@ -1,0 +1,492 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1563" itemID="6b064680-0000044d" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 1563">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#b676b3" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="0"/>
+                                                  <GlowFilter blurX="0" blurY="0" color="#009933" quality="2" strength="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="1" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="0"/>
+                                                  <GlowFilter blurX="0.2337799072265625" blurY="0.2337799072265625" color="#009c33" quality="2" strength="1.01"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="2" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="1" contrast="0" saturation="1" hue="0"/>
+                                                  <GlowFilter blurX="0.92413330078125" blurY="0.92413330078125" color="#00a033" quality="2" strength="1.04"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="3" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="3" contrast="0" saturation="3" hue="0"/>
+                                                  <GlowFilter blurX="2.038604736328125" blurY="2.038604736328125" color="#00a333" quality="2" strength="1.1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="4" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="4" contrast="0" saturation="4" hue="-180"/>
+                                                  <GlowFilter blurX="3.5255126953125" blurY="3.5255126953125" color="#00a733" quality="2" strength="1.17"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="5" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="7" contrast="0" saturation="7" hue="-180"/>
+                                                  <GlowFilter blurX="5.31585693359375" blurY="5.31585693359375" color="#00aa33" quality="2" strength="1.26"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="6" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="9" contrast="0" saturation="9" hue="0"/>
+                                                  <GlowFilter blurX="7.324127197265625" blurY="7.324127197265625" color="#00ae33" quality="2" strength="1.36"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="7" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="12" contrast="0" saturation="12" hue="0"/>
+                                                  <GlowFilter blurX="9.457916259765625" blurY="9.457916259765625" color="#00b133" quality="2" strength="1.47"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="8" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="15" contrast="0" saturation="15" hue="-180"/>
+                                                  <GlowFilter blurX="11.617233276367188" blurY="11.617233276367188" color="#00b533" quality="2" strength="1.58"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="9" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="17" contrast="0" saturation="17" hue="-180"/>
+                                                  <GlowFilter blurX="13.701370239257812" blurY="13.701370239257812" color="#00b833" quality="2" strength="1.68"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="10" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="20" contrast="0" saturation="20" hue="180"/>
+                                                  <GlowFilter blurX="15.611709594726562" blurY="15.611709594726562" color="#00bc33" quality="2" strength="1.78"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="11" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="22" contrast="0" saturation="22" hue="180"/>
+                                                  <GlowFilter blurX="17.259307861328125" blurY="17.259307861328125" color="#00bf33" quality="2" strength="1.86"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="12" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="23" contrast="0" saturation="23" hue="-180"/>
+                                                  <GlowFilter blurX="18.568267822265625" blurY="18.568267822265625" color="#00c333" quality="2" strength="1.92"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="13" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="24" contrast="0" saturation="24" hue="-180"/>
+                                                  <GlowFilter blurX="19.475860595703125" blurY="19.475860595703125" color="#00c633" quality="2" strength="1.97"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="14" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="25" contrast="0" saturation="25" hue="180"/>
+                                                  <GlowFilter blurX="19.941375732421875" blurY="19.941375732421875" color="#00ca33" quality="2" strength="1.99"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="15" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="25" contrast="0" saturation="25" hue="180"/>
+                                                  <GlowFilter blurX="19.941375732421875" blurY="19.941375732421875" color="#00cd33" quality="2" strength="1.99"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="16" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="24" contrast="0" saturation="24" hue="-180"/>
+                                                  <GlowFilter blurX="19.475860595703125" blurY="19.475860595703125" color="#00d133" quality="2" strength="1.97"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="17" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="23" contrast="0" saturation="23" hue="-180"/>
+                                                  <GlowFilter blurX="18.568267822265625" blurY="18.568267822265625" color="#00d433" quality="2" strength="1.92"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="18" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="22" contrast="0" saturation="22" hue="180"/>
+                                                  <GlowFilter blurX="17.259307861328125" blurY="17.259307861328125" color="#00d833" quality="2" strength="1.86"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="19" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="20" contrast="0" saturation="20" hue="180"/>
+                                                  <GlowFilter blurX="15.611709594726562" blurY="15.611709594726562" color="#00db33" quality="2" strength="1.78"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="20" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="17" contrast="0" saturation="17" hue="-180"/>
+                                                  <GlowFilter blurX="13.701370239257812" blurY="13.701370239257812" color="#00df33" quality="2" strength="1.68"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="21" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="15" contrast="0" saturation="15" hue="-180"/>
+                                                  <GlowFilter blurX="11.617233276367188" blurY="11.617233276367188" color="#00e233" quality="2" strength="1.58"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="22" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="12" contrast="0" saturation="12" hue="0"/>
+                                                  <GlowFilter blurX="9.457916259765625" blurY="9.457916259765625" color="#00e633" quality="2" strength="1.47"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="23" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="9" contrast="0" saturation="9" hue="0"/>
+                                                  <GlowFilter blurX="7.324127197265625" blurY="7.324127197265625" color="#00e933" quality="2" strength="1.36"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="24" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="7" contrast="0" saturation="7" hue="-180"/>
+                                                  <GlowFilter blurX="5.31585693359375" blurY="5.31585693359375" color="#00ed33" quality="2" strength="1.26"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="25" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="4" contrast="0" saturation="4" hue="-180"/>
+                                                  <GlowFilter blurX="3.5255126953125" blurY="3.5255126953125" color="#00f033" quality="2" strength="1.17"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="26" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="3" contrast="0" saturation="3" hue="0"/>
+                                                  <GlowFilter blurX="2.038604736328125" blurY="2.038604736328125" color="#00f433" quality="2" strength="1.1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="27" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="1" contrast="0" saturation="1" hue="0"/>
+                                                  <GlowFilter blurX="0.92413330078125" blurY="0.92413330078125" color="#00f733" quality="2" strength="1.04"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="28" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="0"/>
+                                                  <GlowFilter blurX="0.2337799072265625" blurY="0.2337799072265625" color="#00fb33" quality="2" strength="1.01"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                              <DOMFrame index="29" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1562" centerPoint3DX="16.75" centerPoint3DY="16.75">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <AdjustColorFilter brightness="0" contrast="0" saturation="0" hue="0"/>
+                                                  <GlowFilter blurX="0" blurY="0" color="#00ff33" quality="2" strength="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

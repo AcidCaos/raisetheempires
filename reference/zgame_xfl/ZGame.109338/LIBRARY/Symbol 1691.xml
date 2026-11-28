@@ -1,0 +1,27 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1691" itemID="6b064680-00000489" lastModified="1795532417" scaleGridLeft="10" scaleGridRight="140" scaleGridTop="9.5" scaleGridBottom="28.5">
+     <timeline>
+          <DOMTimeline name="Symbol 1691">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#eb4d4a" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1690" centerPoint3DX="75.0" centerPoint3DY="19.0">
+                                             <matrix>
+                                                  <Matrix tx="0.0" ty="0.0"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <filters>
+                                                  <DropShadowFilter alpha="0.49803921580314636" angle="44.999253346524966" blurX="6" blurY="6" color="#000000" distance="2.8284149169921875" quality="1" strength="1"/>
+                                             </filters>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

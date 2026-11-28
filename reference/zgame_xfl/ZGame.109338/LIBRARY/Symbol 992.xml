@@ -1,0 +1,35 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 992" itemID="6b064680-000002fc" lastModified="1795532417" scaleGridLeft="7" scaleGridRight="37.7" scaleGridTop="6.75" scaleGridBottom="40.4">
+     <timeline>
+          <DOMTimeline name="Symbol 992">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#8c99b6" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="24.9" ty="23.5" a="0.0" d="0.0" b="-0.028076171875" c="0.02667236328125"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#7c4109" ratio="0.0"/>
+                                                            <GradientEntry color="#d0762b" ratio="0.3137255"/>
+                                                            <GradientEntry color="#d0762b" ratio="0.5019608"/>
+                                                            <GradientEntry color="#7c4109" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 0 824[ 0 931 96 931| 139 931| 755 931| 777 931[ 874 931 874 824| 874 809| 874 134| 874 107[ 874 0 777 0| 755 0| 139 0| 96 0[ 0 0 0 107| 0 134| 0 809| 0 824"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

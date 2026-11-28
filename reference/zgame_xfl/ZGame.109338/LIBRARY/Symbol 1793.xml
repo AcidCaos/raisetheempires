@@ -1,0 +1,48 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1793" itemID="6b064680-000004cd" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 1793">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#97a8ae" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="-10.65" ty="-22.65" a="-0.014984130859375" d="-0.0062408447265625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#cc0101" alpha="0.0" ratio="0.007843138"/>
+                                                            <GradientEntry color="#cc0101" alpha="1.0" ratio="0.4627451"/>
+                                                            <GradientEntry color="#fed125" alpha="1.0" ratio="0.92941177"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="1.5" pixelHinting="true" scaleMode="normal" caps="none">
+                                                            <fill>
+                                                                 <LinearGradient>
+                                                                      <matrix>
+                                                                           <Matrix tx="-6.5" ty="0.0" a="-0.009033203125" d="-0.01361083984375"/>
+                                                                      </matrix>
+                                                                      <GradientEntry color="#ffffff" alpha="0.0" ratio="0.19607843"/>
+                                                                      <GradientEntry color="#ffffff" alpha="1.0" ratio="1.0"/>
+                                                                 </LinearGradient>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="1" edges="! -398 -213| -666 0| -398 213| -398 102| 63 102| 63 -103| -398 -103| -398 -213"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

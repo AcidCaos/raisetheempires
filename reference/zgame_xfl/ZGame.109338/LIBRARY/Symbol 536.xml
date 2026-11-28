@@ -1,0 +1,487 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 536" itemID="6b064680-00000202" lastModified="1795532417" symbolType="graphic">
+     <timeline>
+          <DOMTimeline name="Symbol 536" currentFrame="0">
+               <layers>
+                    <DOMLayer name="Layer 1">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#ddeaf7" alpha="1.0"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="2">
+                                                       <SolidColor color="#6c768a" alpha="1.0"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="3">
+                                                       <SolidColor color="#252930" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="2" strokeStyle="0" edges="! 921 930[ 923 915 934 904[ 949 890 969 890[ 988 890 1003 904[ 1014 915 1017 930"/>
+                                                  <Edge fillStyle0="0" fillStyle1="3" strokeStyle="0" edges="! 1017 930| 1017 938[ 1017 958 1003 972[ 988 987 969 987[ 949 987 934 972[ 920 958 920 938| 921 930"/>
+                                                  <Edge fillStyle0="2" fillStyle1="3" strokeStyle="0" edges="! 921 930[ 923 944 934 955[ 949 970 969 970[ 988 970 1003 955[ 1014 944 1017 930"/>
+                                                  <Edge fillStyle0="2" fillStyle1="1" strokeStyle="0" edges="! 1009 933| 1009 939[ 968 920 931 939| 930 933[ 930 918 941 908[ 953 898 969 898[ 985 898 997 908[ 1009 918 1009 933"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#52606b" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 1017 939| 1017 948[ 1017 968 1003 982[ 988 996 968 996[ 948 996 934 982[ 920 968 920 948| 921 939[ 923 925 934 913[ 948 899 968 899[ 988 899 1003 913[ 1014 925 1017 939"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 3">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#ddeaf7" alpha="1.0"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="2">
+                                                       <SolidColor color="#6c768a" alpha="1.0"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="3">
+                                                       <SolidColor color="#252930" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="3" fillStyle1="2" strokeStyle="0" edges="! 222 231[ 219 245 208 256[ 193 271 174 271[ 154 271 139 256[ 128 245 126 231"/>
+                                                  <Edge fillStyle0="3" fillStyle1="0" strokeStyle="0" edges="! 126 231| 125 239[ 125 259 139 273[ 154 288 174 288[ 193 288 208 273[ 222 259 222 239| 222 231"/>
+                                                  <Edge fillStyle0="2" fillStyle1="0" strokeStyle="0" edges="! 222 231[ 219 216 208 205[ 193 191 174 191[ 154 191 139 205[ 128 216 126 231"/>
+                                                  <Edge fillStyle0="2" fillStyle1="1" strokeStyle="0" edges="! 214 234| 214 240[ 173 221 136 240| 135 234[ 135 219 146 209[ 158 199 174 199[ 190 199 202 209[ 214 219 214 234"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 4">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#52606b" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 222 240| 222 249[ 222 269 208 283[ 193 297 173 297[ 153 297 139 283[ 125 269 125 249| 126 240[ 128 226 139 214[ 153 200 173 200[ 193 200 208 214[ 219 226 222 240"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 5">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#ddeaf7" alpha="1.0"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="2">
+                                                       <SolidColor color="#6c768a" alpha="1.0"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="3">
+                                                       <SolidColor color="#252930" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="2" strokeStyle="0" edges="! 126 915[ 128 900 139 889[ 154 875 174 875[ 193 875 208 889[ 219 900 222 915"/>
+                                                  <Edge fillStyle0="0" fillStyle1="3" strokeStyle="0" edges="! 222 915| 222 923[ 222 943 208 957[ 193 972 174 972[ 154 972 139 957[ 125 943 125 923| 126 915"/>
+                                                  <Edge fillStyle0="2" fillStyle1="3" strokeStyle="0" edges="! 126 915[ 128 929 139 940[ 154 955 174 955[ 193 955 208 940[ 219 929 222 915"/>
+                                                  <Edge fillStyle0="2" fillStyle1="1" strokeStyle="0" edges="! 214 918| 214 924[ 173 905 136 924| 135 918[ 135 903 146 893[ 158 883 174 883[ 190 883 202 893[ 214 903 214 918"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 6">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#52606b" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 222 924| 222 933[ 222 953 208 967[ 193 981 173 981[ 153 981 139 967[ 125 953 125 933| 126 924[ 128 910 139 898[ 153 884 173 884[ 193 884 208 898[ 219 910 222 924"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 7">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#ddeaf7" alpha="1.0"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="2">
+                                                       <SolidColor color="#6c768a" alpha="1.0"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="3">
+                                                       <SolidColor color="#252930" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="3" fillStyle1="2" strokeStyle="0" edges="! 1002 191[ 999 205 988 216[ 973 231 954 231[ 934 231 919 216[ 908 205 906 191"/>
+                                                  <Edge fillStyle0="3" fillStyle1="0" strokeStyle="0" edges="! 906 191| 905 199[ 905 219 919 233[ 934 248 954 248[ 973 248 988 233[ 1002 219 1002 199| 1002 191"/>
+                                                  <Edge fillStyle0="2" fillStyle1="0" strokeStyle="0" edges="! 1002 191[ 999 176 988 165[ 973 151 954 151[ 934 151 919 165[ 908 176 906 191"/>
+                                                  <Edge fillStyle0="2" fillStyle1="1" strokeStyle="0" edges="! 994 194| 994 200[ 953 181 916 200| 915 194[ 915 179 926 169[ 938 159 954 159[ 970 159 982 169[ 994 179 994 194"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 8">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#52606b" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 1002 200| 1002 209[ 1002 229 988 243[ 973 257 953 257[ 933 257 919 243[ 905 229 905 209| 906 200[ 908 186 919 174[ 933 160 953 160[ 973 160 988 174[ 999 186 1002 200"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 9">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#ddeaf7" alpha="1.0"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="2">
+                                                       <SolidColor color="#6c768a" alpha="1.0"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="3">
+                                                       <SolidColor color="#252930" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="2" strokeStyle="0" edges="! 528 1096[ 530 1081 541 1070[ 556 1056 576 1056[ 595 1056 610 1070[ 621 1081 624 1096"/>
+                                                  <Edge fillStyle0="0" fillStyle1="3" strokeStyle="0" edges="! 624 1096| 624 1104[ 624 1124 610 1138[ 595 1153 576 1153[ 556 1153 541 1138[ 527 1124 527 1104| 528 1096"/>
+                                                  <Edge fillStyle0="2" fillStyle1="3" strokeStyle="0" edges="! 528 1096[ 530 1110 541 1121[ 556 1136 576 1136[ 595 1136 610 1121[ 621 1110 624 1096"/>
+                                                  <Edge fillStyle0="2" fillStyle1="1" strokeStyle="0" edges="! 616 1099| 616 1105[ 575 1086 538 1105| 537 1099[ 537 1084 548 1074[ 560 1064 576 1064[ 592 1064 604 1074[ 616 1084 616 1099"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 10">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#52606b" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 624 1105| 624 1114[ 624 1134 610 1148[ 595 1162 575 1162[ 555 1162 541 1148[ 527 1134 527 1114| 528 1105[ 530 1091 541 1079[ 555 1065 575 1065[ 595 1065 610 1079[ 621 1091 624 1105"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 11">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#ddeaf7" alpha="1.0"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="2">
+                                                       <SolidColor color="#6c768a" alpha="1.0"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="3">
+                                                       <SolidColor color="#252930" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="3" fillStyle1="2" strokeStyle="0" edges="! 624 40[ 621 54 610 65[ 595 80 576 80[ 556 80 541 65[ 530 54 528 40"/>
+                                                  <Edge fillStyle0="3" fillStyle1="0" strokeStyle="0" edges="! 528 40| 527 48[ 527 68 541 82[ 556 97 576 97[ 595 97 610 82[ 624 68 624 48| 624 40"/>
+                                                  <Edge fillStyle0="2" fillStyle1="0" strokeStyle="0" edges="! 624 40[ 621 25 610 14[ 595 0 576 0[ 556 0 541 14[ 530 25 528 40"/>
+                                                  <Edge fillStyle0="2" fillStyle1="1" strokeStyle="0" edges="! 616 43| 616 49[ 575 30 538 49| 537 43[ 537 28 548 18[ 560 8 576 8[ 592 8 604 18[ 616 28 616 43"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 12">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#52606b" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 624 49| 624 58[ 624 78 610 92[ 595 106 575 106[ 555 106 541 92[ 527 78 527 58| 528 49[ 530 35 541 23[ 555 9 575 9[ 595 9 610 23[ 621 35 624 49"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 13">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#ddeaf7" alpha="1.0"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="2">
+                                                       <SolidColor color="#6c768a" alpha="1.0"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="3">
+                                                       <SolidColor color="#252930" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="3" fillStyle1="2" strokeStyle="0" edges="! 99 563| 85 588[ 70 603 51 603[ 31 603 16 588[ 5 577 3 563"/>
+                                                  <Edge fillStyle0="3" fillStyle1="0" strokeStyle="0" edges="! 3 563| 2 571[ 2 591 16 605[ 31 620 51 620[ 70 620 85 605[ 99 591 99 571| 99 563"/>
+                                                  <Edge fillStyle0="2" fillStyle1="0" strokeStyle="0" edges="! 99 563[ 96 548 85 537[ 70 523 51 523[ 31 523 16 537[ 5 548 3 563"/>
+                                                  <Edge fillStyle0="2" fillStyle1="1" strokeStyle="0" edges="! 91 566| 91 572[ 50 553 13 572| 12 566[ 12 551 23 541[ 35 531 51 531[ 67 531 79 541[ 91 551 91 566"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 14">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#52606b" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 99 572| 99 581[ 99 601 85 615[ 70 629 50 629[ 30 629 16 615[ 2 601 2 581| 3 572[ 5 558 16 546[ 30 532 50 532[ 70 532 85 546[ 96 558 99 572"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 15">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#ddeaf7" alpha="1.0"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="2">
+                                                       <SolidColor color="#6c768a" alpha="1.0"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="3">
+                                                       <SolidColor color="#252930" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="2" strokeStyle="0" edges="! 1062 563[ 1064 548 1075 537[ 1090 523 1110 523[ 1129 523 1144 537[ 1155 548 1158 563"/>
+                                                  <Edge fillStyle0="0" fillStyle1="3" strokeStyle="0" edges="! 1158 563| 1158 571[ 1158 591 1144 605[ 1129 620 1110 620[ 1090 620 1075 605[ 1061 591 1061 571| 1062 563"/>
+                                                  <Edge fillStyle0="2" fillStyle1="3" strokeStyle="0" edges="! 1062 563[ 1064 577 1075 588[ 1090 603 1110 603[ 1129 603 1144 588[ 1155 577 1158 563"/>
+                                                  <Edge fillStyle0="2" fillStyle1="1" strokeStyle="0" edges="! 1150 566| 1150 572[ 1109 553 1072 572| 1071 566[ 1071 551 1082 541[ 1094 531 1110 531[ 1126 531 1138 541[ 1150 551 1150 566"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 16">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#52606b" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 1158 572| 1158 581[ 1158 601 1144 615[ 1129 629 1109 629[ 1089 629 1075 615[ 1061 601 1061 581| 1062 572[ 1064 558 1075 546[ 1089 532 1109 532[ 1129 532 1144 546[ 1155 558 1158 572"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 17">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="29.1" ty="29.4" a="-3.0517578125E-5" d="-3.0517578125E-5" b="-0.035400390625" c="0.035400390625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#42501f" alpha="1.0" ratio="0.0"/>
+                                                            <GradientEntry color="#5a6f2b" alpha="1.0" ratio="0.52156866"/>
+                                                            <GradientEntry color="#a9b883" alpha="1.0" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                                  <FillStyle index="2">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="30.0" ty="33.4" a="-3.0517578125E-5" d="-3.0517578125E-5" b="-0.029541015625" c="0.035400390625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#ecf4f9" alpha="1.0" ratio="0.0"/>
+                                                            <GradientEntry color="#a5cae2" alpha="1.0" ratio="0.4117647"/>
+                                                            <GradientEntry color="#a3a4b1" alpha="1.0" ratio="0.9607843"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="2" fillStyle1="0" strokeStyle="0" edges="! 921 248[ 1062 389 1062 587[ 1062 786 921 927[ 780 1068 581 1068[ 382 1068 242 927[ 102 786 102 587[ 102 389 242 248| 242 249[ 310 180 391 144| 390 144[ 478 108 581 108[ 685 108 772 144[ 854 179 921 247| 921 248"/>
+                                                  <Edge fillStyle0="2" fillStyle1="0" strokeStyle="0" edges="! 992 177[ 910 95 811 52| 810 52[ 705 8 581 8[ 458 8 352 52| 351 52[ 254 94 171 178[ 2 347 2 587[ 2 828 171 997[ 340 1168 581 1168[ 821 1168 991 998| 992 997[ 1162 827 1162 587[ 1162 348 992 177"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 18">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#ddeaf7" alpha="1.0"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 1055 573[ 1055 771 915 913[ 772 1053 575 1053[ 377 1053 235 913| 234 913[ 95 771 95 573[ 95 373 235 234| 234 234[ 304 165 386 130[ 472 94 575 94[ 678 94 766 130[ 847 165 915 233[ 1055 373 1055 573"/>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 986 162[ 903 79 805 38| 804 38[ 698 -6 575 -6[ 450 -6 347 38[ 248 79 164 163[ -5 331 -5 573[ -5 812 164 983| 164 984[ 336 1153 575 1153[ 813 1153 985 984| 986 983[ 1155 812 1155 573[ 1155 331 986 162"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 19">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills/>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="5.0" scaleMode="normal">
+                                                            <fill>
+                                                                 <SolidColor color="#28281c"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="0" strokeStyle="1" edges="! 1145 581[ 1145 816 980 981[ 815 1147 580 1147[ 345 1147 179 981[ 14 816 14 581[ 14 347 179 181[ 345 16 580 16[ 815 16 980 181[ 1145 347 1145 581"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 20">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills/>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="5.0" scaleMode="normal">
+                                                            <fill>
+                                                                 <SolidColor color="#28281c"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="0" strokeStyle="1" edges="! 1065 583[ 1065 786 922 929[ 779 1073 576 1073[ 373 1073 229 929[ 87 786 87 583[ 87 380 229 236[ 373 94 576 94[ 779 94 922 236[ 1065 380 1065 583"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

@@ -1,0 +1,67 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1947" itemID="6b064680-00000528" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 1947">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#3b97cb">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMDynamicText fontRenderingMode="device" name="numeral_tf" antiAliasSharpness="0" antiAliasThickness="0" width="50.75" height="20.0" renderAsHTML="true" isSelectable="false">
+                                             <matrix>
+                                                  <Matrix tx="2.0" ty="2.0"/>
+                                             </matrix>
+                                             <textRuns>
+                                                  <DOMTextRun>
+                                                       <characters>IV</characters>
+                                                       <textAttrs>
+                                                            <DOMTextAttrs alignment="center" rotation="true" indent="0.0" leftMargin="0.0" autoKern="true" lineSpacing="0.0" rightMargin="0.0" size="20" bitmapSize="400" face="CCSmash" fillColor="#ffffff"/>
+                                                       </textAttrs>
+                                                  </DOMTextRun>
+                                             </textRuns>
+                                             <filters>
+                                                  <GlowFilter blurX="2" blurY="2" color="#c27c3d" quality="2" strength="10"/>
+                                                  <GlowFilter blurX="2" blurY="2" color="#663300" quality="2" strength="5"/>
+                                                  <DropShadowFilter angle="44.999253346524966" blurX="0" blurY="0" color="#1d3247" distance="2" quality="2" strength="0.5"/>
+                                             </filters>
+                                        </DOMDynamicText>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2" color="#cadf77" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <LinearGradient>
+                                                            <matrix>
+                                                                 <Matrix tx="27.25" ty="9.55" a="0.0" d="0.0" b="-0.017181396484375" c="0.017181396484375"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#e8cbb0" alpha="1.0" ratio="0.09803922"/>
+                                                            <GradientEntry color="#ca8c4f" alpha="1.0" ratio="1.0"/>
+                                                       </LinearGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="1.0" scaleMode="normal">
+                                                            <fill>
+                                                                 <SolidColor color="#450003"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="1" edges="! 545 -91[ 661 -91 744 -8[ 827 75 827 191[ 827 307 744 390[ 661 473 545 473[ 429 473 346 390[ 264 307 264 191[ 264 75 346 -8[ 429 -91 545 -91"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

@@ -1,0 +1,43 @@
+; Engine configuration file.
+; Hand-maintained; generated content lives in art/, audio/ and data/ (see tools/build.py).
+
+config_version=5
+
+[application]
+
+config/name="Empires & Allies"
+config/version="0.6.2-alpha"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.png"
+config/quit_on_go_back=false
+
+[debug]
+
+settings/stdout/print_fps=false
+settings/stdout/print_fps.debug=true
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=0
+
+[importer_defaults]
+
+texture={
+"mipmaps/generate": true
+}
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.176, 0.361, 0.529, 1)

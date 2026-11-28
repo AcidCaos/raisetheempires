@@ -1,0 +1,58 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1756" itemID="6b064680-000004b4" lastModified="1795532417" symbolType="graphic">
+     <timeline>
+          <DOMTimeline name="Symbol 1756" currentFrame="0">
+               <layers>
+                    <DOMLayer name="Layer 1">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#545261"/>
+                                                  </FillStyle>
+                                                  <FillStyle index="2">
+                                                       <SolidColor color="#e7f1f5"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 18600 2700[ 18320 2400 17860 2280| 17820 2280| 17780 2260| 17300 2200| 17240 2200| 17160 2200| 4360 2200| 4280 2200[ 2400 2220 2360 4100| 2380 17360[ 2420 17920 2660 18260| 3000 18040"/>
+                                                  <Edge fillStyle0="1" fillStyle1="2" strokeStyle="0" edges="! 3000 18040| 3320 17800| 3340 17820"/>
+                                                  <Edge fillStyle0="1" fillStyle1="0" strokeStyle="0" edges="! 3340 17820| 3180 17280| 3160 4100[ 3200 3020 4280 3000| 4300 3000| 4360 3000| 17160 3000| 17240 3000| 17640 3060[ 17880 3120 18040 3260"/>
+                                                  <Edge fillStyle0="1" fillStyle1="2" strokeStyle="0" edges="! 18040 3260| 18600 2700"/>
+                                                  <Edge fillStyle0="0" fillStyle1="2" strokeStyle="0" edges="! 18600 2700[ 19040 3120 19140 3860| 19160 17120[ 19120 18940 17260 19000| 4360 19000| 4320 19000| 4300 19000| 4260 19000| 3600 18900| 3560 18900| 3540 18880[ 2980 18700 2680 18280| 3000 18040"/>
+                                                  <Edge fillStyle0="2" fillStyle1="0" strokeStyle="0" edges="! 18040 3260[ 18280 3520 18340 3960| 18340 3900| 18360 4200| 18360 17100[ 18320 18180 17240 18200| 4360 18200| 4320 18200| 3800 18120| 3340 17820"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <BitmapFill bitmapPath="Bitmap 1755.png">
+                                                            <matrix>
+                                                                 <Matrix tx="1072.0" ty="27.0" a="400.0" d="399.63623046875"/>
+                                                            </matrix>
+                                                       </BitmapFill>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 18740 3900[ 18660 3320 18320 2980[ 18100 2760 17740 2660[ 18260 2780 18520 3160[ 18700 3440 18740 3900"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

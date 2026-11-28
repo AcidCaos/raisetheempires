@@ -1,0 +1,27 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1211" itemID="6b064680-0000037c" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 1211">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#c98934" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#563774"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 954 28[ 981 55 981 94| 981 888[ 981 926 954 953[ 927 981 888 981| 94 981[ 54 981 28 953[ 0 926 0 888| 0 94[ 0 55 28 28[ 54 0 94 0| 888 0[ 927 0 954 28"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

@@ -1,0 +1,290 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 2088" itemID="6b064680-000004fc" lastModified="1795532417" symbolType="graphic">
+     <timeline>
+          <DOMTimeline name="Symbol 2088">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#0c86ef" layerType="mask" locked="true">
+                         <frames>
+                              <DOMFrame index="0" duration="55" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1830" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="-488.65" ty="-1.4"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2" color="#90b389" parentLayerIndex="0" locked="true">
+                         <frames>
+                              <DOMFrame index="0" duration="55" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1833" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="-440.65" ty="-48.95" a="-0.7265625" d="0.7265625" b="-0.009429931640625" c="-0.009429931640625"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color redMultiplier="0.0" greenMultiplier="0.0" blueMultiplier="0.0" greenOffset="102" blueOffset="255"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 3" color="#7e86a6" parentLayerIndex="0" locked="true">
+                         <frames>
+                              <DOMFrame index="0" duration="55" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1833" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="-405.5" ty="-48.9" a="-0.7265625" d="0.7265625" b="-0.0071258544921875" c="-0.0071258544921875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color redMultiplier="0.0" greenMultiplier="0.0" blueMultiplier="0.0" redOffset="41" greenOffset="180" blueOffset="254"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 4" color="#c0ca93" parentLayerIndex="0" locked="true">
+                         <frames>
+                              <DOMFrame index="0" duration="55" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1833" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="-370.35" ty="-48.95" a="-0.7265472412109375" d="0.7265472412109375" b="-0.006378173828125" c="-0.006378173828125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color redMultiplier="0.0" greenMultiplier="0.0" blueMultiplier="0.0" redOffset="38" greenOffset="175" blueOffset="254"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 5" color="#a473b6" parentLayerIndex="0" locked="true">
+                         <frames>
+                              <DOMFrame index="0" duration="55" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1833" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="-335.15" ty="-48.8" a="-0.7265472412109375" d="0.7265472412109375" b="-0.006378173828125" c="-0.006378173828125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color redMultiplier="0.0" greenMultiplier="0.0" blueMultiplier="0.0" redOffset="31" greenOffset="161" blueOffset="254"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 6" color="#d317b2" parentLayerIndex="0" locked="true">
+                         <frames>
+                              <DOMFrame index="0" duration="55" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1833" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="-299.9" ty="-48.85" a="-0.7265472412109375" d="0.7265472412109375" b="-0.0063934326171875" c="-0.0063934326171875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color redMultiplier="0.0" greenMultiplier="0.0" blueMultiplier="0.0" redOffset="18" greenOffset="136" blueOffset="255"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 7" color="#6ee0de" parentLayerIndex="0" locked="true">
+                         <frames>
+                              <DOMFrame index="0" duration="55" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1833" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="-264.6" ty="-48.9" a="-0.7265625" d="0.7265625" b="-0.0071258544921875" c="-0.0071258544921875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color redMultiplier="0.0" greenMultiplier="0.0" blueMultiplier="0.0" greenOffset="102" blueOffset="255"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 8" color="#cdead1" parentLayerIndex="0" locked="true">
+                         <frames>
+                              <DOMFrame index="0" duration="55" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1833" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="-582.0" ty="-49.1" a="-0.7265625" d="0.7265625" b="-0.0071258544921875" c="-0.0071258544921875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color redMultiplier="0.0" greenMultiplier="0.0" blueMultiplier="0.0" redOffset="41" greenOffset="180" blueOffset="254"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 9" color="#a0e16c" parentLayerIndex="0" locked="true">
+                         <frames>
+                              <DOMFrame index="0" duration="55" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1833" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="-546.85" ty="-49.15" a="-0.7265472412109375" d="0.7265472412109375" b="-0.006378173828125" c="-0.006378173828125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color redMultiplier="0.0" greenMultiplier="0.0" blueMultiplier="0.0" redOffset="38" greenOffset="175" blueOffset="254"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 10" color="#68e9c3" parentLayerIndex="0" locked="true">
+                         <frames>
+                              <DOMFrame index="0" duration="55" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1833" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="-511.65" ty="-49.0" a="-0.7265472412109375" d="0.7265472412109375" b="-0.006378173828125" c="-0.006378173828125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color redMultiplier="0.0" greenMultiplier="0.0" blueMultiplier="0.0" redOffset="31" greenOffset="161" blueOffset="254"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 11" color="#aaa935" parentLayerIndex="0" locked="true">
+                         <frames>
+                              <DOMFrame index="0" duration="55" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1833" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="-476.4" ty="-49.05" a="-0.7265472412109375" d="0.7265472412109375" b="-0.0063934326171875" c="-0.0063934326171875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color redMultiplier="0.0" greenMultiplier="0.0" blueMultiplier="0.0" redOffset="18" greenOffset="136" blueOffset="255"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 12" color="#6974d6" parentLayerIndex="0" locked="true">
+                         <frames>
+                              <DOMFrame index="0" duration="55" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1833" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="-723.1" ty="-49.1" a="-0.7265625" d="0.7265625" b="-0.0071258544921875" c="-0.0071258544921875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color redMultiplier="0.0" greenMultiplier="0.0" blueMultiplier="0.0" redOffset="41" greenOffset="180" blueOffset="254"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 13" color="#d9d6c9" parentLayerIndex="0" locked="true">
+                         <frames>
+                              <DOMFrame index="0" duration="55" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1833" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="-687.95" ty="-49.15" a="-0.7265472412109375" d="0.7265472412109375" b="-0.006378173828125" c="-0.006378173828125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color redMultiplier="0.0" greenMultiplier="0.0" blueMultiplier="0.0" redOffset="38" greenOffset="175" blueOffset="254"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 14" color="#7bfc32" parentLayerIndex="0" locked="true">
+                         <frames>
+                              <DOMFrame index="0" duration="55" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1833" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="-652.75" ty="-49.0" a="-0.7265472412109375" d="0.7265472412109375" b="-0.006378173828125" c="-0.006378173828125"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color redMultiplier="0.0" greenMultiplier="0.0" blueMultiplier="0.0" redOffset="31" greenOffset="161" blueOffset="254"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 15" color="#baf7b4" parentLayerIndex="0" locked="true">
+                         <frames>
+                              <DOMFrame index="0" duration="55" keyMode="9728">
+                                   <elements>
+                                        <DOMSymbolInstance libraryItemName="Symbol 1833" symbolType="graphic" loop="loop">
+                                             <matrix>
+                                                  <Matrix tx="-617.5" ty="-49.05" a="-0.7265472412109375" d="0.7265472412109375" b="-0.0063934326171875" c="-0.0063934326171875"/>
+                                             </matrix>
+                                             <transformationPoint>
+                                                  <Point/>
+                                             </transformationPoint>
+                                             <color>
+                                                  <Color redMultiplier="0.0" greenMultiplier="0.0" blueMultiplier="0.0" redOffset="18" greenOffset="136" blueOffset="255"/>
+                                             </color>
+                                        </DOMSymbolInstance>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

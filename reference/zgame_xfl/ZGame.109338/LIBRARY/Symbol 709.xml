@@ -1,0 +1,27 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 709" itemID="6b064680-00000260" lastModified="1795532417">
+     <timeline>
+          <DOMTimeline name="Symbol 709">
+               <layers>
+                    <DOMLayer name="Layer 1" color="#39afb1" current="true" isSelected="true">
+                         <frames>
+                              <DOMFrame index="0" keyMode="9728">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <SolidColor color="#000000" alpha="0.08235294"/>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 712 358[ 712 506 607 611[ 501 716 356 716[ 207 716 104 611[ 0 506 0 358[ 0 209 104 105[ 154 54 215 28[ 279 0 356 0[ 431 0 496 28[ 556 54 607 105[ 712 209 712 358"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>

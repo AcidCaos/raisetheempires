@@ -1,0 +1,392 @@
+<DOMSymbolItem xmlns="http://ns.adobe.com/xfl/2008/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Symbol 1520" itemID="6b064680-0000042f" lastModified="1795532417" symbolType="graphic">
+     <timeline>
+          <DOMTimeline name="Symbol 1520" currentFrame="0">
+               <layers>
+                    <DOMLayer name="Layer 1">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <RadialGradient focalPointRatio="0.07421875">
+                                                            <matrix>
+                                                                 <Matrix tx="330.75" ty="44.1" a="-0.00244140625" d="0.00244140625" b="-6.103515625E-4" c="-6.103515625E-4"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#f1f2f2" alpha="1.0" ratio="0.49803922"/>
+                                                            <GradientEntry color="#97999b" alpha="1.0" ratio="1.0"/>
+                                                       </RadialGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 6670 897[ 6670 914 6658 925[ 6647 937 6630 937[ 6614 937 6602 925[ 6590 914 6590 897[ 6590 881 6602 869[ 6614 857 6630 857[ 6647 857 6658 869[ 6670 881 6670 897"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 2">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills/>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="1.3" scaleMode="normal" caps="none" joints="miter" miterLimit="10.0">
+                                                            <fill>
+                                                                 <SolidColor color="#373535"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="0" strokeStyle="1" edges="! 6670 897[ 6670 914 6658 925[ 6647 937 6630 937[ 6614 937 6602 925[ 6590 914 6590 897[ 6590 881 6602 869[ 6614 857 6630 857[ 6647 857 6658 869[ 6670 881 6670 897"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 3">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <RadialGradient focalPointRatio="0">
+                                                            <matrix>
+                                                                 <Matrix tx="329.9" ty="43.15" a="0.003814697265625" d="-0.003814697265625" b="0.003814697265625" c="0.003814697265625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#d2d4d5" alpha="1.0" ratio="0.0"/>
+                                                            <GradientEntry color="#97999b" alpha="1.0" ratio="1.0"/>
+                                                       </RadialGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 6646 817[ 6672 817 6691 836[ 6710 855 6710 881| 6710 913[ 6710 940 6691 959[ 6672 977 6646 977| 6614 977[ 6588 977 6569 959[ 6550 940 6550 913| 6550 881[ 6550 855 6569 836[ 6588 817 6614 817| 6646 817"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 4">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills/>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="2.0" scaleMode="normal" caps="none" joints="miter" miterLimit="10.0">
+                                                            <fill>
+                                                                 <SolidColor color="#373535"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="0" strokeStyle="1" edges="! 6646 817[ 6672 817 6691 836[ 6710 855 6710 881| 6710 913[ 6710 940 6691 959[ 6672 977 6646 977| 6614 977[ 6588 977 6569 959[ 6550 940 6550 913| 6550 881[ 6550 855 6569 836[ 6588 817 6614 817| 6646 817"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 5">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <RadialGradient focalPointRatio="0.07421875">
+                                                            <matrix>
+                                                                 <Matrix tx="330.75" ty="3.25" a="-0.00244140625" d="0.00244140625" b="-6.103515625E-4" c="-6.103515625E-4"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#f1f2f2" alpha="1.0" ratio="0.49803922"/>
+                                                            <GradientEntry color="#97999b" alpha="1.0" ratio="1.0"/>
+                                                       </RadialGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 6670 80[ 6670 97 6658 109[ 6647 120 6630 120[ 6613 120 6602 109[ 6590 97 6590 80[ 6590 64 6602 52[ 6614 40 6630 40[ 6647 40 6658 52[ 6670 64 6670 80"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 6">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills/>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="1.3" scaleMode="normal" caps="none" joints="miter" miterLimit="10.0">
+                                                            <fill>
+                                                                 <SolidColor color="#373535"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="0" strokeStyle="1" edges="! 6670 80[ 6670 97 6658 109[ 6647 120 6630 120[ 6613 120 6602 109[ 6590 97 6590 80[ 6590 64 6602 52[ 6614 40 6630 40[ 6647 40 6658 52[ 6670 64 6670 80"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 7">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <RadialGradient focalPointRatio="0">
+                                                            <matrix>
+                                                                 <Matrix tx="329.9" ty="2.3" a="0.003814697265625" d="-0.003814697265625" b="0.003814697265625" c="0.003814697265625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#d2d4d5" alpha="1.0" ratio="0.0"/>
+                                                            <GradientEntry color="#97999b" alpha="1.0" ratio="1.0"/>
+                                                       </RadialGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 6710 96[ 6710 123 6691 142[ 6672 160 6646 160| 6614 160[ 6588 160 6569 142[ 6550 123 6550 96| 6550 65[ 6550 38 6569 19[ 6588 0 6614 0| 6646 0[ 6672 0 6691 19[ 6710 38 6710 65| 6710 96"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 8">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills/>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="2.0" scaleMode="normal" caps="none" joints="miter" miterLimit="10.0">
+                                                            <fill>
+                                                                 <SolidColor color="#373535"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="0" strokeStyle="1" edges="! 6710 96[ 6710 123 6691 142[ 6672 160 6646 160| 6614 160[ 6588 160 6569 142[ 6550 123 6550 96| 6550 65[ 6550 38 6569 19[ 6588 0 6614 0| 6646 0[ 6672 0 6691 19[ 6710 38 6710 65| 6710 96"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 9">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <RadialGradient focalPointRatio="0.07421875">
+                                                            <matrix>
+                                                                 <Matrix tx="490.75" ty="44.1" a="-0.00244140625" d="0.00244140625" b="-6.103515625E-4" c="-6.103515625E-4"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#f1f2f2" alpha="1.0" ratio="0.49803922"/>
+                                                            <GradientEntry color="#97999b" alpha="1.0" ratio="1.0"/>
+                                                       </RadialGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 9870 897[ 9870 914 9858 925[ 9847 937 9830 937[ 9814 937 9802 925[ 9790 914 9790 897[ 9790 881 9802 869[ 9814 857 9830 857[ 9847 857 9858 869[ 9870 881 9870 897"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 10">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills/>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="1.3" scaleMode="normal" caps="none" joints="miter" miterLimit="10.0">
+                                                            <fill>
+                                                                 <SolidColor color="#373535"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="0" strokeStyle="1" edges="! 9870 897[ 9870 914 9858 925[ 9847 937 9830 937[ 9814 937 9802 925[ 9790 914 9790 897[ 9790 881 9802 869[ 9814 857 9830 857[ 9847 857 9858 869[ 9870 881 9870 897"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 11">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <RadialGradient focalPointRatio="0">
+                                                            <matrix>
+                                                                 <Matrix tx="489.9" ty="43.15" a="0.003814697265625" d="-0.003814697265625" b="0.003814697265625" c="0.003814697265625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#d2d4d5" alpha="1.0" ratio="0.0"/>
+                                                            <GradientEntry color="#97999b" alpha="1.0" ratio="1.0"/>
+                                                       </RadialGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 9891 836[ 9910 855 9910 881| 9910 913[ 9910 940 9891 959[ 9872 977 9846 977| 9814 977[ 9788 977 9769 959[ 9750 940 9750 913| 9750 881[ 9750 855 9769 836[ 9788 817 9814 817| 9846 817[ 9872 817 9891 836"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 12">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills/>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="2.0" scaleMode="normal" caps="none" joints="miter" miterLimit="10.0">
+                                                            <fill>
+                                                                 <SolidColor color="#373535"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="0" strokeStyle="1" edges="! 9891 836[ 9910 855 9910 881| 9910 913[ 9910 940 9891 959[ 9872 977 9846 977| 9814 977[ 9788 977 9769 959[ 9750 940 9750 913| 9750 881[ 9750 855 9769 836[ 9788 817 9814 817| 9846 817[ 9872 817 9891 836"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 13">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <RadialGradient focalPointRatio="0.07421875">
+                                                            <matrix>
+                                                                 <Matrix tx="490.75" ty="3.25" a="-0.00244140625" d="0.00244140625" b="-6.103515625E-4" c="-6.103515625E-4"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#f1f2f2" alpha="1.0" ratio="0.49803922"/>
+                                                            <GradientEntry color="#97999b" alpha="1.0" ratio="1.0"/>
+                                                       </RadialGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 9870 80[ 9870 97 9858 109[ 9847 120 9830 120[ 9813 120 9802 109[ 9790 97 9790 80[ 9790 64 9802 52[ 9814 40 9830 40[ 9847 40 9858 52[ 9870 64 9870 80"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 14">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills/>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="1.3" scaleMode="normal" caps="none" joints="miter" miterLimit="10.0">
+                                                            <fill>
+                                                                 <SolidColor color="#373535"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="0" strokeStyle="1" edges="! 9870 80[ 9870 97 9858 109[ 9847 120 9830 120[ 9813 120 9802 109[ 9790 97 9790 80[ 9790 64 9802 52[ 9814 40 9830 40[ 9847 40 9858 52[ 9870 64 9870 80"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 15">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills>
+                                                  <FillStyle index="1">
+                                                       <RadialGradient focalPointRatio="0">
+                                                            <matrix>
+                                                                 <Matrix tx="489.9" ty="2.3" a="0.003814697265625" d="-0.003814697265625" b="0.003814697265625" c="0.003814697265625"/>
+                                                            </matrix>
+                                                            <GradientEntry color="#d2d4d5" alpha="1.0" ratio="0.0"/>
+                                                            <GradientEntry color="#97999b" alpha="1.0" ratio="1.0"/>
+                                                       </RadialGradient>
+                                                  </FillStyle>
+                                             </fills>
+                                             <strokes/>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="1" strokeStyle="0" edges="! 9910 96[ 9910 123 9891 142[ 9872 160 9846 160| 9814 160[ 9788 160 9769 142[ 9750 123 9750 96| 9750 65[ 9750 38 9769 19[ 9788 0 9814 0| 9846 0[ 9872 0 9891 19[ 9910 38 9910 65| 9910 96"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+                    <DOMLayer name="Layer 16">
+                         <frames>
+                              <DOMFrame index="0" motionTweenScale="false" keyMode="8192">
+                                   <elements>
+                                        <DOMShape isFloating="true">
+                                             <fills/>
+                                             <strokes>
+                                                  <StrokeStyle index="1">
+                                                       <SolidStroke weight="2.0" scaleMode="normal" caps="none" joints="miter" miterLimit="10.0">
+                                                            <fill>
+                                                                 <SolidColor color="#373535"/>
+                                                            </fill>
+                                                       </SolidStroke>
+                                                  </StrokeStyle>
+                                             </strokes>
+                                             <edges>
+                                                  <Edge fillStyle0="0" fillStyle1="0" strokeStyle="1" edges="! 9910 96[ 9910 123 9891 142[ 9872 160 9846 160| 9814 160[ 9788 160 9769 142[ 9750 123 9750 96| 9750 65[ 9750 38 9769 19[ 9788 0 9814 0| 9846 0[ 9872 0 9891 19[ 9910 38 9910 65| 9910 96"/>
+                                             </edges>
+                                        </DOMShape>
+                                   </elements>
+                              </DOMFrame>
+                         </frames>
+                    </DOMLayer>
+               </layers>
+          </DOMTimeline>
+     </timeline>
+</DOMSymbolItem>
