@@ -67,8 +67,8 @@ except ImportError as error:
 
 # import logging.config
 
-version = "0.08a.2026_11_03"
-release_date = 'Tuesday, 3 November 2026'
+version = "0.08a.2026_12_01"
+release_date = 'Tuesday, 1 December 2026'
 
 COMPRESS_MIMETYPES = ['text/html', 'text/css', 'text/xml', 'application/json', 'application/javascript',
                       'application/x-amf']
@@ -146,6 +146,7 @@ def home():
                            worldname=session['user_object']["userInfo"]["worldName"] if 'user_object' in session else "Emperor",
                            picture=get_avatar_pic(),
                            dropdown_items=get_sessions_dropdown_info(saves),
+                           flash_gateway= "http://" + settings.http_host + ":" + str(settings.port) + "/",
                            motd=get_motd()
                            )
 
@@ -164,6 +165,7 @@ def ruffle():
                            worldname=session['user_object']["userInfo"]["worldName"] if 'user_object' in session else "Emperor",
                            picture=get_avatar_pic(),
                            dropdown_items=get_sessions_dropdown_info(saves),
+                           flash_gateway= "http://" + settings.http_host + ":" + str(settings.port) + "/",
                            motd=get_motd()
                            )
 
@@ -202,6 +204,7 @@ def no_debug():
                            worldname=session['user_object']["userInfo"]["worldName"] if 'user_object' in session else "Emperor",
                            picture=get_avatar_pic(),
                            dropdown_items=get_sessions_dropdown_info(saves),
+                           flash_gateway="http://" + settings.http_host + ":" + str(settings.port) + "/",
                            motd=get_motd()
                            )
 
@@ -503,6 +506,7 @@ def format_backup_message(backup):
            + str(backup.get("message", ""))
 
 
+@app.route("/record_stats.php", methods=['GET', 'POST'])
 @app.route("/127.0.0.1record_stats.php", methods=['GET', 'POST'])
 def record_stats():
     return ('', 204)
@@ -511,8 +515,8 @@ def record_stats():
 @app.route("/files/empire-s.assets.zgncdn.com/assets/109338/ZGame.109338.swf")
 def flashFile():
     # return send_from_directory_mod("assets", "ZGame.109338.swf")
-    return send_from_directory_mod("assets", "ZGame.109338_tracer2.swf")  # regular one
-    # return send_from_directory_mod("assets", "ZGame.109338_tracer2a.swf")  # with extra debug logging
+    #return send_from_directory_mod("assets", "ZGame.109338_tracer2.swf")  # regular one
+    return send_from_directory_mod("assets", "ZGame.109338_tracer2b.swf")  # with extra debug logging
 
 
 @app.route("/gameSettings.xml")
@@ -524,12 +528,14 @@ def game_settings_file():
     return send_from_directory_mod("assets/29oct2012", "gameSettings_with_fixes.xml")
 
 
+@app.route("/en_US.xml")
 @app.route("/127.0.0.1en_US.xml")
 def en_us_file():
     # return send_from_directory_mod("assets/32995", "en_US.xml")
     return send_from_directory_mod("assets/29oct2012", "en_US.xml")
 
 
+@app.route("/questSettings.xml")
 @app.route("/127.0.0.1questSettings.xml")
 def quest_settings_file():
     return send_from_directory_mod("assets/29oct2012", "questSettings_with_fixes.xml")
@@ -756,6 +762,24 @@ def send_sol_assets(path):
 def send_sol_assets_alternate(path):
     return send_from_directory_mod('assets/sol_assets_octdict/assets', path)
 
+#  DUMMY images for ruffle
+@app.route('/false')
+def send_sol_assets1_alternate():
+    return send_from_directory_mod('assets/sol_assets_octdict/assets', "images/ui/Episodes/Episode00.png")
+
+@app.route('/true')
+def send_sol_assets2_alternate():
+    return send_from_directory_mod('assets/sol_assets_octdict/assets', "images/ui/Episodes/Episode01.png")
+
+@app.route('/-25,-100')
+def send_sol_assets3_alternate():
+    return send_from_directory_mod('assets/sol_assets_octdict/assets', "images/ui/Episodes/Episode02.png")
+
+
+@app.route('/-35,-100')
+def send_sol_assets4_alternate():
+    return send_from_directory_mod('assets/sol_assets_octdict/assets', "images/ui/Episodes/Episode03.png")
+
 
 def send_from_directory_mod(directory, filename, **options):
     absolute_directory = os.path.join(install_path(), directory)
@@ -766,16 +790,177 @@ def send_from_directory_mod(directory, filename, **options):
     return mod_engine.mod.get(mod_path)() if mod_path in mod_engine.mod else send_from_directory(absolute_directory, filename, **options)
 
 
-@app.route('/files/empire-s.assets.zgncdn.com/assets/109338/127.0.0.1flashservices/gateway.php', methods=['POST'])
-def post_gateway():
+@app.route('/flashservices/gateway.php', methods=['POST'])
+def ruffle_gateway():
     print("Gateway:")
     print(repr(request))
     # print("Data:")
     # print(request.data)
     resp_msg = remoting.decode(request.data)
+
     # print(resp_msg.headers)
     print(resp_msg.bodies)
     # print(resp_msg.bodies[0])
+
+    resp_msg.bodies = deruffle(resp_msg.bodies)
+    print("deruffled:", resp_msg.bodies)
+
+    emsg = post_gateway(resp_msg)
+
+    print("emsg", emsg)
+    # emsg = ruffling(emsg)
+
+
+
+    req = remoting.Response(emsg)
+    ev = remoting.Envelope(pyamf.AMF3)
+    ev[resp_msg.bodies[0][0]] = req
+    #  print(ev.headers)
+    print("ev body", ev.bodies)
+
+    ret_body = remoting.encode(ev, strict=True, logger=True).getvalue()  # .read()
+    #print("ret body", ret_body)
+    return Response(ret_body, mimetype='application/x-amf')
+
+
+
+
+def deruffle(obj):
+    if isinstance(obj, list):
+        return [deruffle(x) for x in obj]
+
+    if isinstance(obj, tuple):
+        return tuple(deruffle(x) for x in obj)
+
+    if isinstance(obj, pyamf.ASObject): #sort of a dict with object access (dot)
+        return pyamf.ASObject({k: deruffle(v) for k, v in obj.items()})
+
+    if isinstance(obj, dict):
+        if 0 in obj.keys():
+            # ruffle has this deserializing bug that interfaces lists as integer dicts ['Player1'] => {0: 'Player1'}
+            return [deruffle(v) for v in obj.values()] #  check if in order?
+        else:
+            return {k: deruffle(v) for k, v in obj.items()}
+
+    if isinstance(obj, pyamf.remoting.Request):
+        return pyamf.remoting.Request(deruffle(obj.target), body= deruffle(obj.body), envelope= deruffle(obj.envelope))
+
+    return obj
+
+
+# def ruffling(obj):
+#     if isinstance(obj, list):
+#         return {i: ruffling(x) for x, i in zip(obj, range(len(obj)))}
+#
+#     if isinstance(obj, tuple):
+#         return tuple(ruffling(x) for x in obj)
+#
+#     if isinstance(obj, pyamf.ASObject): #sort of a dict with object access (dot)
+#         return pyamf.ASObject({k: ruffling(v) for k, v in obj.items()})
+#
+#     if isinstance(obj, dict):
+#         return {k: ruffling(v) for k, v in obj.items()}
+#     return obj
+
+@app.route('/flashservices/gateway.php', methods=['POST'])
+def ruffle_gateway():
+    print("Gateway:")
+    print(repr(request))
+    # print("Data:")
+    # print(request.data)
+    resp_msg = remoting.decode(request.data)
+
+    # print(resp_msg.headers)
+    print(resp_msg.bodies)
+    # print(resp_msg.bodies[0])
+
+    resp_msg.bodies = deruffle(resp_msg.bodies)
+    print("deruffled:", resp_msg.bodies)
+
+    emsg = post_gateway(resp_msg)
+
+    print("emsg", emsg)
+    # emsg = ruffling(emsg)
+
+
+
+    req = remoting.Response(emsg)
+    ev = remoting.Envelope(pyamf.AMF3)
+    ev[resp_msg.bodies[0][0]] = req
+    #  print(ev.headers)
+    print("ev body", ev.bodies)
+
+    ret_body = remoting.encode(ev, strict=True, logger=True).getvalue()  # .read()
+    #print("ret body", ret_body)
+    return Response(ret_body, mimetype='application/x-amf')
+
+
+
+
+def deruffle(obj):
+    if isinstance(obj, list):
+        return [deruffle(x) for x in obj]
+
+    if isinstance(obj, tuple):
+        return tuple(deruffle(x) for x in obj)
+
+    if isinstance(obj, pyamf.ASObject): #sort of a dict with object access (dot)
+        return pyamf.ASObject({k: deruffle(v) for k, v in obj.items()})
+
+    if isinstance(obj, dict):
+        if 0 in obj.keys():
+            # ruffle has this deserializing bug that interfaces lists as integer dicts ['Player1'] => {0: 'Player1'}
+            return [deruffle(v) for v in obj.values()] #  check if in order?
+        else:
+            return {k: deruffle(v) for k, v in obj.items()}
+
+    if isinstance(obj, pyamf.remoting.Request):
+        return pyamf.remoting.Request(deruffle(obj.target), body= deruffle(obj.body), envelope= deruffle(obj.envelope))
+
+    return obj
+
+
+# def ruffling(obj):
+#     if isinstance(obj, list):
+#         return {i: ruffling(x) for x, i in zip(obj, range(len(obj)))}
+#
+#     if isinstance(obj, tuple):
+#         return tuple(ruffling(x) for x in obj)
+#
+#     if isinstance(obj, pyamf.ASObject): #sort of a dict with object access (dot)
+#         return pyamf.ASObject({k: ruffling(v) for k, v in obj.items()})
+#
+#     if isinstance(obj, dict):
+#         return {k: ruffling(v) for k, v in obj.items()}
+#     return obj
+
+@app.route('/files/empire-s.assets.zgncdn.com/assets/109338/127.0.0.1flashservices/gateway.php', methods=['POST'])
+def flash_gateway():
+    print("Gateway:")
+    print(repr(request))
+    # print("Data:")
+    # print(request.data)
+    resp_msg = remoting.decode(request.data)
+
+    # print(resp_msg.headers)
+    print(resp_msg.bodies)
+    # print(resp_msg.bodies[0])
+
+
+    emsg = post_gateway(resp_msg)
+
+    req = remoting.Response(emsg)
+    ev = remoting.Envelope(pyamf.AMF0)
+    ev[resp_msg.bodies[0][0]] = req
+    #  print(ev.headers)
+    #print(ev.bodies)
+
+    ret_body = remoting.encode(ev, strict=True, logger=True).getvalue()  # .read()
+    #print(ret_body)
+    return Response(ret_body, mimetype='application/x-amf')
+
+def post_gateway(resp_msg):
+
 
     resps = []
     for reqq in resp_msg.bodies[0][1].body[1]:
@@ -1202,15 +1387,7 @@ def post_gateway():
         "data": resps
     }
 
-    req = remoting.Response(emsg)
-    ev = remoting.Envelope(pyamf.AMF0)
-    ev[resp_msg.bodies[0][0]] = req
-    #  print(ev.headers)
-    # print(ev.bodies)
-
-    ret_body = remoting.encode(ev, strict=True, logger=True).getvalue()  # .read()
-    # print(ret_body)
-    return Response(ret_body, mimetype='application/x-amf')
+    return emsg
 
     # return ('', 204)
 

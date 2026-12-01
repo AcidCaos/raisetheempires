@@ -1,8 +1,15 @@
 upcoming
-    CI/CD pipeline fix 3 fix Natlies 03/11/2026 15:26
-    CI/CD pipeline fix 2 fix Natlies 03/11/2026 13:15
-    CI/CD pipeline fix Natlies 03/11/2026 11:40
-    CI/CD pipeline update Natlies 03/11/2026 04:36
+    Additional ruffle work Nat 01/12/2026 20:28
+    Merge pull request #45 from lahmacunveayran/fix-server-crashes Natlies* 03/11/2026 19:05
+    Merge pull request #44 from lahmacunveayran/fix-readme-typo Natlies* 03/11/2026 18:14
+    CI/CD pipeline fix 3 Nat 03/11/2026 15:26
+    CI/CD pipeline fix 2 Nat 03/11/2026 13:15
+    CI/CD pipeline fix Nat 03/11/2026 11:40
+    CI/CD pipeline update Nat 03/11/2026 04:36
+    Skip the server side session for static asset requests gozlemesevdalisi 25/09/2026 17:36
+    Fix mods never being served gozlemesevdalisi 24/09/2026 23:30
+    Fix server crashes when buying with coins and on missing objects gozlemesevdalisi 24/09/2026 23:12
+    Fix typo in README: Emipres -> Empires gozlemesevdalisi 24/09/2026 20:00
     Fixed stunned units (powerup EMP, Double Shot), some TResolveBattle popups Willy030125* 23/08/2026 07:56
     Fix request entity too large & socket io upgrade Nat 13/08/2026 18:38
     Bug fix: Temp revert merge: [Implement persistent unit loss]. Updated savespack compatiblity Willy030125* 29/03/2026 12:26

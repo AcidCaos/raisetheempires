@@ -216,17 +216,22 @@
 													player.load({ // https://ruffle.rs/js-docs/master/interfaces/Config.URLLoadOptions.html
 														url: "/files/empire-s.assets.zgncdn.com/assets/109338/ZGame.109338.swf",
 														backgroundColor: "#333399",
-														allowScriptAccess: false,
+														allowScriptAccess: true,
 														allowFullscreen: true,
+														maxExecutionDuration: 500,
 														quality: "high",
+														logLevel: "Info",
 														//autoplay: true,
-														parameters: '\
-															serverTime={{time}}\
-															&is_staging=true\
-															&debugMode=true\
-															&generateSchema=1\
-															&sn_app_url=\
-															&stats=1'
+														parameters: {
+															serverTime:{{time}},
+															is_staging: true,
+															debugMode: true,
+															generateSchema: 1,
+															sn_app_url: null,
+															stats: 1,
+															asset_url: '{{flash_gateway}}',
+															app_url: '{{flash_gateway}}'
+															}
 													}).then(() => {
 														console.info("Ruffle successfully loaded the file");
 													}).catch((e) => {
