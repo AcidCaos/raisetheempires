@@ -406,7 +406,7 @@ def test_perform_world_response_missing_object():
 #         print(repr(rv))
 
 
-def test_post_gateway(monkeypatch):
+def test_flash_gateway(monkeypatch):
     reported_service = None
     reported_response = None
     reported_req = None
@@ -433,7 +433,7 @@ def test_post_gateway(monkeypatch):
         raw_data = remoting.encode(envelope)
 
         request.data = raw_data
-        response_result = empires_server.post_gateway()
+        response_result = empires_server.flash_gateway()
 
         assert reported_service == 'WorldService.addFleet'
         assert reported_response == {'errorType': 0, 'userId': 1, 'metadata': {'newPVE': 0}, 'data': []}
