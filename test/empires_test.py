@@ -470,7 +470,7 @@ def test_normalize_ruffle_amf():
     assert empires_server.normalize_ruffle_amf({0: 'a'}) == {0: 'a'}
 
 
-def test_post_gateway_ruffle(monkeypatch):
+def test_ruffle_gateway_ruffle(monkeypatch):
     reported_service = None
     reported_req = None
 
@@ -494,7 +494,7 @@ def test_post_gateway_ruffle(monkeypatch):
         envelope.bodies = [('/9', req)]
 
         request.data = remoting.encode(envelope)
-        response_result = empires_server.post_gateway()
+        response_result = empires_server.ruffle_gateway()
 
         assert reported_service == 'WorldService.addFleet'
         assert reported_req['params'][0]['units'] == ['UB96,300,0,0,0', 'UB96,300,0,1,0']
