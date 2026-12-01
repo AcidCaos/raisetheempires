@@ -520,6 +520,7 @@ def flashFile():
 
 
 @app.route("/gameSettings.xml")
+@app.route("/127.0.0.1gameSettings.xml")  # Ruffle: app_url flashvar is set to an absolute URL
 def game_settings_file():
     # return send_from_directory_mod("assets/32995", "gameSettings.xml")
     # return send_from_directory_mod("assets/32995", "gameSettings.xml")
@@ -810,8 +811,6 @@ def ruffle_gateway():
     print("emsg", emsg)
     # emsg = ruffling(emsg)
 
-
-
     req = remoting.Response(emsg)
     ev = remoting.Envelope(pyamf.AMF3)
     ev[resp_msg.bodies[0][0]] = req
@@ -821,8 +820,6 @@ def ruffle_gateway():
     ret_body = remoting.encode(ev, strict=True, logger=True).getvalue()  # .read()
     #print("ret body", ret_body)
     return Response(ret_body, mimetype='application/x-amf')
-
-
 
 
 def deruffle(obj):
@@ -847,78 +844,18 @@ def deruffle(obj):
 
     return obj
 
-
-# def ruffling(obj):
-#     if isinstance(obj, list):
-#         return {i: ruffling(x) for x, i in zip(obj, range(len(obj)))}
-#
-#     if isinstance(obj, tuple):
-#         return tuple(ruffling(x) for x in obj)
-#
-#     if isinstance(obj, pyamf.ASObject): #sort of a dict with object access (dot)
-#         return pyamf.ASObject({k: ruffling(v) for k, v in obj.items()})
-#
-#     if isinstance(obj, dict):
-#         return {k: ruffling(v) for k, v in obj.items()}
-#     return obj
-
-@app.route('/flashservices/gateway.php', methods=['POST'])
-def ruffle_gateway():
-    print("Gateway:")
-    print(repr(request))
-    # print("Data:")
-    # print(request.data)
-    resp_msg = remoting.decode(request.data)
-
-    # print(resp_msg.headers)
-    print(resp_msg.bodies)
-    # print(resp_msg.bodies[0])
-
-    resp_msg.bodies = deruffle(resp_msg.bodies)
-    print("deruffled:", resp_msg.bodies)
-
-    emsg = post_gateway(resp_msg)
-
-    print("emsg", emsg)
-    # emsg = ruffling(emsg)
-
-
-
-    req = remoting.Response(emsg)
-    ev = remoting.Envelope(pyamf.AMF3)
-    ev[resp_msg.bodies[0][0]] = req
-    #  print(ev.headers)
-    print("ev body", ev.bodies)
-
-    ret_body = remoting.encode(ev, strict=True, logger=True).getvalue()  # .read()
-    #print("ret body", ret_body)
-    return Response(ret_body, mimetype='application/x-amf')
-
-
-
-
-def deruffle(obj):
-    if isinstance(obj, list):
-        return [deruffle(x) for x in obj]
-
-    if isinstance(obj, tuple):
-        return tuple(deruffle(x) for x in obj)
-
-    if isinstance(obj, pyamf.ASObject): #sort of a dict with object access (dot)
-        return pyamf.ASObject({k: deruffle(v) for k, v in obj.items()})
-
-    if isinstance(obj, dict):
-        if 0 in obj.keys():
-            # ruffle has this deserializing bug that interfaces lists as integer dicts ['Player1'] => {0: 'Player1'}
-            return [deruffle(v) for v in obj.values()] #  check if in order?
-        else:
-            return {k: deruffle(v) for k, v in obj.items()}
-
-    if isinstance(obj, pyamf.remoting.Request):
-        return pyamf.remoting.Request(deruffle(obj.target), body= deruffle(obj.body), envelope= deruffle(obj.envelope))
-
-    return obj
-
+def normalize_ruffle_amf(value):
+    # Ruffle sends AS3 Arrays as AMF0 ECMA arrays (int-keyed dicts), Flash Player sent them as lists
+    if isinstance(value, pyamf.MixedArray) and all(isinstance(k, int) for k in value) \
+            and sorted(value) == list(range(len(value))):
+        return [normalize_ruffle_amf(value[i]) for i in range(len(value))]
+    if isinstance(value, dict):
+        for key in value:
+            value[key] = normalize_ruffle_amf(value[key])
+        return value
+    if isinstance(value, list):
+        return [normalize_ruffle_amf(v) for v in value]
+    return value
 
 # def ruffling(obj):
 #     if isinstance(obj, list):
@@ -935,6 +872,7 @@ def deruffle(obj):
 #     return obj
 
 @app.route('/files/empire-s.assets.zgncdn.com/assets/109338/127.0.0.1flashservices/gateway.php', methods=['POST'])
+@app.route('/127.0.0.1flashservices/gateway.php', methods=['POST'])  # Ruffle: app_url flashvar is set to an absolute URL
 def flash_gateway():
     print("Gateway:")
     print(repr(request))
@@ -945,8 +883,6 @@ def flash_gateway():
     # print(resp_msg.headers)
     print(resp_msg.bodies)
     # print(resp_msg.bodies[0])
-
-
     emsg = post_gateway(resp_msg)
 
     req = remoting.Response(emsg)
@@ -959,9 +895,8 @@ def flash_gateway():
     #print(ret_body)
     return Response(ret_body, mimetype='application/x-amf')
 
+
 def post_gateway(resp_msg):
-
-
     resps = []
     for reqq in resp_msg.bodies[0][1].body[1]:
         if reqq.functionName == 'UserService.initUser':
