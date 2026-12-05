@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="search_entries">
+        <item>Google</item>
+        <item>Bing</item>
+        <item>DuckDuckGo</item>
+        <item>Yahoo</item>
+        <item>Ecosia</item>
+    </string-array>
+    <string-array name="search_values" translatable="false">
+        <item>google</item>
+        <item>bing</item>
+        <item>duckduckgo</item>
+        <item>yahoo</item>
+        <item>ecosia</item>
+    </string-array>
+    <string-array name="theme_entries">
+        <item>System default</item>
+        <item>Light</item>
+        <item>Dark</item>
+    </string-array>
+    <string-array name="theme_values" translatable="false">
+        <item>system</item>
+        <item>light</item>
+        <item>dark</item>
+    </string-array>
+    <string-array name="layout_entries">
+        <item>Automatic (by screen size)</item>
+        <item>Phone</item>
+        <item>Tablet (tab strip)</item>
+    </string-array>
+    <string-array name="layout_values" translatable="false">
+        <item>auto</item>
+        <item>phone</item>
+        <item>tablet</item>
+    </string-array>
+    <string-array name="zoom_entries">
+        <item>85%</item>
+        <item>100%</item>
+        <item>115%</item>
+        <item>130%</item>
+        <item>150%</item>
+    </string-array>
+    <string-array name="zoom_values" translatable="false">
+        <item>85</item>
+        <item>100</item>
+        <item>115</item>
+        <item>130</item>
+        <item>150</item>
+    </string-array>
+    <string-array name="touchinput_entries">
+        <item>Desktop mouse (tap = click, drag = drag)</item>
+        <item>Mouse clicks only (no dragging)</item>
+        <item>Flash mobile touch</item>
+    </string-array>
+    <string-array name="touchinput_values" translatable="false">
+        <item>desktop</item>
+        <item>mouse</item>
+        <item>touch</item>
+    </string-array>
+    <string-array name="fsportrait_entries">
+        <item>4:3 box (black bars)</item>
+        <item>1:1 square box</item>
+        <item>16:9 box</item>
+        <item>Fill the screen</item>
+    </string-array>
+    <string-array name="fsportrait_values" translatable="false">
+        <item>4:3</item>
+        <item>1:1</item>
+        <item>16:9</item>
+        <item>fill</item>
+    </string-array>
+    <string-array name="fslandscape_entries">
+        <item>16:9 (bars on wider 20:9 / 21:9 screens)</item>
+        <item>4:3 (bars at the sides)</item>
+        <item>Fill the screen</item>
+    </string-array>
+    <string-array name="fslandscape_values" translatable="false">
+        <item>16:9</item>
+        <item>4:3</item>
+        <item>fill</item>
+    </string-array>
+</resources>

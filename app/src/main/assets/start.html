@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlashBrowser</title>
+<style>
+ body{font-family:sans-serif;margin:16px;background:#111;color:#eee}
+ a,button{display:block;margin:10px 0;padding:14px;border-radius:8px;background:#2a2a2a;color:#fff;
+   text-decoration:none;border:0;width:100%;text-align:left;font-size:16px}
+ code{background:#222;padding:2px 4px}
+ p{color:#aaa;font-size:14px}
+</style></head>
+<body>
+<h2>FlashBrowser</h2>
+<p>Hosts Adobe Flash Player 16.1 (AS2 + AS3) through the Android NPAPI plugin interface.</p>
+<a href="http://127.0.0.1:5005/home.html">RaiseTheEmpires (127.0.0.1:5005)</a>
+<p>Needs the server running on the PC and <code>adb reverse tcp:5005 tcp:5005</code> on the phone.</p>
+<a href="flashbrowser://open-swf">Open a local .swf file…</a>
+<p>Type any page or .swf URL in the address bar above.</p>
+</body></html>

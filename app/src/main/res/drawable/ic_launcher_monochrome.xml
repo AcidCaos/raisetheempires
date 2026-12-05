@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Flash-style swoosh f (own drawing) -->
+    <group android:translateX="22.4" android:translateY="36" android:scaleX="0.36" android:scaleY="0.36">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M86,6C60,4 47,17 42,38L36,62C33,70 24,72 8,71L8,93C38,96 54,84 60,60L64,43C66,33 72,28 86,29Z"/>
+        <path android:fillColor="#FFFFFFFF" android:pathData="M53,40H80V58H50Z"/>
+    </group>
+    <!-- Play -->
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FFFFFFFF" android:strokeWidth="3"
+        android:strokeLineJoin="round" android:pathData="M63.5,44L81.5,54L63.5,64Z"/>
+</vector>

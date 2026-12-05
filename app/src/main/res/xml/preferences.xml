@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <PreferenceCategory app:title="General" app:iconSpaceReserved="false">
+    <ListPreference
+        app:key="search_engine" app:title="Search engine" app:defaultValue="google"
+        app:entries="@array/search_entries" app:entryValues="@array/search_values"
+        app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+    <EditTextPreference
+        app:key="home_url" app:title="Home page" app:defaultValue=""
+        app:dialogMessage="Leave empty to use the new tab page."
+        app:iconSpaceReserved="false" />
+    <SwitchPreferenceCompat
+        app:key="show_home_button" app:title="Show home button" app:defaultValue="true"
+        app:iconSpaceReserved="false" app:widgetLayout="@layout/pref_switch" />
+    <SwitchPreferenceCompat
+        app:key="restore_tabs" app:title="Reopen tabs on start" app:defaultValue="true"
+        app:iconSpaceReserved="false" app:widgetLayout="@layout/pref_switch" />
+    </PreferenceCategory>
+    <PreferenceCategory app:title="Appearance" app:iconSpaceReserved="false">
+    <ListPreference
+        app:key="theme" app:title="Theme" app:defaultValue="system"
+        app:entries="@array/theme_entries" app:entryValues="@array/theme_values"
+        app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+    <SwitchPreferenceCompat
+        app:key="dynamic_color" app:title="Wallpaper colors" app:defaultValue="true"
+        app:iconSpaceReserved="false" app:widgetLayout="@layout/pref_switch"
+        app:summary="Use Android 12+ wallpaper colors" />
+    <ListPreference
+        app:key="layout_mode" app:title="Layout" app:defaultValue="auto"
+        app:entries="@array/layout_entries" app:entryValues="@array/layout_values"
+        app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+    <SwitchPreferenceCompat
+        app:key="landscape_immersive" app:title="Hide status bar in landscape" app:defaultValue="true"
+        app:iconSpaceReserved="false" app:widgetLayout="@layout/pref_switch"
+        app:summary="More room on wide 20:9 and 21:9 phones" />
+    <ListPreference
+        app:key="text_zoom" app:title="Text size" app:defaultValue="100"
+        app:entries="@array/zoom_entries" app:entryValues="@array/zoom_values"
+        app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+    <PreferenceCategory app:title="Sites" app:iconSpaceReserved="false">
+    <SwitchPreferenceCompat
+        app:key="desktop_default" app:title="Desktop site by default" app:defaultValue="true"
+        app:iconSpaceReserved="false" app:widgetLayout="@layout/pref_switch"
+        app:summary="Flash sites usually expect a desktop browser" />
+    <SwitchPreferenceCompat
+        app:key="javascript" app:title="JavaScript" app:defaultValue="true"
+        app:iconSpaceReserved="false" app:widgetLayout="@layout/pref_switch" />
+    <SwitchPreferenceCompat
+        app:key="popups" app:title="Allow pop-ups" app:defaultValue="true"
+        app:iconSpaceReserved="false" app:widgetLayout="@layout/pref_switch" />
+    </PreferenceCategory>
+    <PreferenceCategory app:title="Flash Player" app:iconSpaceReserved="false">
+    <SwitchPreferenceCompat
+        app:key="flash_enabled" app:title="Run Flash content" app:defaultValue="true"
+        app:iconSpaceReserved="false" app:widgetLayout="@layout/pref_switch" />
+    <ListPreference
+        app:key="touch_input" app:title="Touch input" app:defaultValue="desktop"
+        app:entries="@array/touchinput_entries" app:entryValues="@array/touchinput_values"
+        app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+    <ListPreference
+        app:key="fs_portrait" app:title="Full screen in portrait" app:defaultValue="4:3"
+        app:entries="@array/fsportrait_entries" app:entryValues="@array/fsportrait_values"
+        app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+    <ListPreference
+        app:key="fs_landscape" app:title="Full screen in landscape" app:defaultValue="16:9"
+        app:entries="@array/fslandscape_entries" app:entryValues="@array/fslandscape_values"
+        app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false" />
+    <SwitchPreferenceCompat
+        app:key="keep_screen_on" app:title="Keep screen on while Flash is on the page" app:defaultValue="true"
+        app:iconSpaceReserved="false" app:widgetLayout="@layout/pref_switch" />
+    </PreferenceCategory>
+    <PreferenceCategory app:title="Privacy" app:iconSpaceReserved="false">
+    <SwitchPreferenceCompat
+        app:key="save_history" app:title="Save browsing history" app:defaultValue="true"
+        app:iconSpaceReserved="false" app:widgetLayout="@layout/pref_switch" />
+    <Preference app:key="clear_data" app:title="Clear browsing data" app:summary="History, cookies and site data, cached files"
+        app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+    <PreferenceCategory app:title="About" app:iconSpaceReserved="false">
+    <Preference app:key="about" app:title="FlashBrowser" app:summary="Adobe Flash Player 16.1.115 (bundled)"
+        app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+</PreferenceScreen>
