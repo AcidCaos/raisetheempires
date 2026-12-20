@@ -13,7 +13,11 @@
 	<link rel="stylesheet" href="css/tooltiplink.css"/>
 	<link rel="stylesheet" href="css/zbar.css"/>
 	<!-- JS -->
-	<script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+	<!-- Local Ruffle, built from the unmerged 9-slice (scale9Grid) PR ruffle-rs/ruffle#23681: released Ruffle has no
+	     9-slice scaling, which stretched the corners of most window frames (Inventory, Build, battle popups).
+	     See tools/ruffle-swf/README.md ("Ruffle build"). Served locally: unpkg served 0.8.0 through a redirect and
+	     ~15 MB of wasm from the CDN on every cache miss. -->
+	<script src="js/ruffle/ruffle.js"></script>
 	<script src="js/flash.js"></script>
 	<script src="js/session.js"></script>
 	<script src="js/empires.js"></script>
@@ -206,28 +210,174 @@
 												<div id='ruffle'></div>
 												<script>
 													window.RufflePlayer = window.RufflePlayer || {};
-													window.RufflePlayer.config = {autoplay: "on", LogLevel: "debug"};
-													const ruffle = window.RufflePlayer.newest();
+													// RTE FIX: rewrites an AMF0 remoting message into a form Ruffle 0.8 / the server handle like Flash Player did:
+													//  - ECMA arrays with keys exactly "0".."n-1" become strict arrays (requests: server expects lists)
+													//  - with expandRefs, AMF0 references (0x07) are replaced by a copy of the referenced value (responses:
+													//    Ruffle can't deserialize AMF0 references yet). Returns null if unparseable (caller keeps original bytes).
+													function rteFixAmf0(u8, expandRefs, stats) {
+													  var dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), p = 0, out = [], table = [];
+													  stats = stats || {}; stats.arrays = 0; stats.refs = 0;
+													  function need(n) { if (p + n > u8.length) throw 'eof'; }
+													  function copy(n) { need(n); for (var i = 0; i < n; i++) out.push(u8[p + i]); p += n; }
+													  function r16() { need(2); var v = dv.getUint16(p); p += 2; return v; }
+													  function r32() { need(4); var v = dv.getUint32(p); p += 4; return v; }
+													  function w16(n) { out.push((n >> 8) & 255, n & 255); }
+													  function w32(n) { out.push((n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255); }
+													  function endMarker() { if (u8[p] === 0 && u8[p + 1] === 0 && u8[p + 2] === 9) { p += 3; return true; } return false; }
+													  function props() { for (;;) { if (endMarker()) { out.push(0, 0, 9); return; } var kl = r16(); w16(kl); copy(kl); val(); } }
+													  function val() {
+													    need(1); var m = u8[p++], n, idx, i;
+													    switch (m) {
+													      case 0x00: out.push(m); copy(8); return;
+													      case 0x01: out.push(m); copy(1); return;
+													      case 0x02: n = r16(); out.push(m); w16(n); copy(n); return;
+													      case 0x0C: n = r32(); out.push(m); w32(n); copy(n); return;
+													      case 0x05: case 0x06: case 0x0D: out.push(m); return;
+													      case 0x0B: out.push(m); copy(10); return;
+													      case 0x07: {
+													        idx = r16();
+													        if (!expandRefs) { out.push(m); w16(idx); return; }
+													        var r = table[idx]; if (!r || r[1] < 0) throw 'unresolvable or circular reference ' + idx;
+													        for (i = r[0]; i < r[1]; i++) out.push(out[i]); stats.refs++; return;
+													      }
+													      case 0x03: case 0x10: case 0x0A: {
+													        idx = table.length; table.push([out.length, -1]); out.push(m);
+													        if (m === 0x10) { n = r16(); w16(n); copy(n); }
+													        if (m === 0x0A) { n = r32(); w32(n); for (i = 0; i < n; i++) val(); } else props();
+													        table[idx][1] = out.length; return;
+													      }
+													      case 0x08: {
+													        idx = table.length; var start = out.length; table.push([start, -1]);
+													        var count = r32(), pairs = [], dense = true; out.push(m); w32(count);
+													        while (!endMarker()) {
+													          var kl = r16(), k = String.fromCharCode.apply(null, u8.subarray(p, p + kl)); w16(kl); copy(kl);
+													          var vs = out.length, firstEntry = table.length; val(); pairs.push([vs, out.length, firstEntry, table.length]);
+													          if (k !== String(pairs.length - 1)) dense = false;
+													        }
+													        out.push(0, 0, 9);
+													        if (dense && pairs.length === count) { // rewrite as strict array in place, fixing offsets of nested table entries
+													          // PERF: compacts only this array's bytes (it used to copy the whole output per array: quadratic)
+													          out[start] = 0x0A; // same 5-byte header (marker + u32 count); drop the keys and the end marker
+													          var w = start + 5;
+													          pairs.forEach(function (q) {
+													            var delta = w - q[0];
+													            for (var j = q[0]; j < q[1]; j++) out[w++] = out[j];
+													            for (var e = q[2]; e < q[3]; e++) { table[e][0] += delta; table[e][1] += delta; }
+													          });
+													          out.length = w;
+													          stats.arrays++;
+													        }
+													        table[idx][1] = out.length; return;
+													      }
+													      default: throw 'unsupported AMF0 marker 0x' + m.toString(16); // e.g. 0x11 (AMF3): leave message untouched
+													    }
+													  }
+													  function str() { var n = r16(); w16(n); copy(n); }
+													  function lenVal() { r32(); var lp = out.length; w32(0); table = []; var s = out.length; val(); var len = out.length - s;
+													    out[lp] = (len >>> 24) & 255; out[lp + 1] = (len >>> 16) & 255; out[lp + 2] = (len >>> 8) & 255; out[lp + 3] = len & 255; }
+													  try {
+													    copy(2); var hc = r16(); w16(hc);
+													    for (var h = 0; h < hc; h++) { str(); copy(1); lenVal(); }
+													    var bc = r16(); w16(bc);
+													    for (var b = 0; b < bc; b++) { str(); str(); lenVal(); }
+													    return new Uint8Array(out);
+													  } catch (e) { console.warn('RTE AMF fix skipped:', e); return null; }
+													}
+													// RTE FIX: route the game's AMF remoting (gateway.php) through rteFixAmf0:
+													// requests get Flash-style strict arrays, responses get AMF0 references expanded.
+													(function () {
+													  var origFetch = window.fetch.bind(window);
+													  function isAmf(h) { try { return /application\/x-amf/i.test(new Headers(h || {}).get('Content-Type') || ''); } catch (e) { return false; } }
+													  async function fixResponse(resp) {
+													    if (!resp.ok || !isAmf(resp.headers)) return resp;
+													    var fixed = rteFixAmf0(new Uint8Array(await resp.clone().arrayBuffer()), true);
+													    if (!fixed) return resp;
+													    var headers = new Headers(resp.headers); headers.delete('Content-Length'); headers.delete('Content-Encoding');
+													    var r = new Response(fixed, { status: resp.status, statusText: resp.statusText, headers: headers });
+													    try { Object.defineProperty(r, 'url', { value: resp.url }); Object.defineProperty(r, 'redirected', { value: resp.redirected }); } catch (e) {}
+													    return r;
+													  }
+													  window.fetch = async function (input, init) {
+													    var amf = false;
+													    try {
+													      if (input instanceof Request && input.method === 'POST' && isAmf(input.headers) && !(init && init.body)) {
+													        amf = true;
+													        var fixed = rteFixAmf0(new Uint8Array(await input.clone().arrayBuffer()), false);
+													        if (fixed) input = new Request(input, { body: fixed });
+													      } else if (init && init.body && isAmf(init.headers)) {
+													        amf = true;
+													        var src = init.body instanceof ArrayBuffer ? new Uint8Array(init.body) : ArrayBuffer.isView(init.body) ? new Uint8Array(init.body.buffer, init.body.byteOffset, init.body.byteLength) : null;
+													        var fixed2 = src && rteFixAmf0(src, false);
+													        if (fixed2) init = Object.assign({}, init, { body: fixed2 });
+													      }
+													    } catch (e) { console.warn('RTE AMF request fix error, sending original:', e); }
+													    var resp = await origFetch(input, init);
+													    if (amf) { try { return await fixResponse(resp); } catch (e) { console.warn('RTE AMF response fix error, using original:', e); } }
+													    return resp;
+													  };
+													})();
+													// PERF: Ruffle repeats some messages many times per frame (e.g. "Tessellation failure");
+													// print each distinct message only once (bounded).
+													(function () {
+													  var seen = new Set();
+													  ["log", "info", "warn", "error", "debug"].forEach(function (k) {
+													    var orig = console[k].bind(console);
+													    console[k] = function (msg) {
+													      if (typeof msg === "string") { if (seen.has(msg)) return; if (seen.size < 5000) seen.add(msg); }
+													      return orig.apply(null, arguments);
+													    };
+													  });
+													})();
+													// Optional URL overrides: ruffle.html?quality=low|medium|high&renderer=webgl|wgpu-webgl|webgpu|canvas&fonts=embedded|canvas
+													var Q = new URLSearchParams(location.search);
+													// FIX: key is "logLevel" (was "LogLevel", ignored); "debug"/"info" flood the console and slow Ruffle
+													window.RufflePlayer.config = {
+														autoplay: "on",
+														logLevel: "warn",
+														splashScreen: false,
+														// PERF: phones get "medium" (less anti-aliasing), like empire-allies-mobile's default
+														quality: Q.get("quality") || (matchMedia("(pointer: coarse)").matches ? "medium" : "high"),
+													};
+													if (Q.get("renderer")) window.RufflePlayer.config.preferredRenderer = Q.get("renderer");
+													if (Q.get("fonts")) window.RufflePlayer.config.deviceFontRenderer = Q.get("fonts");
+													// FIX: Ruffle's NetConnection needs absolute http(s) URLs (Flash resolved the relative ones itself)
+													const H = window.location.origin;
+													// FIX: use the bundled Ruffle (js/ruffle, built with 9-slice scaling), not newest(): newest() picks
+													// the Ruffle browser extension when its version number is higher, and that one has no 9-slice.
+													const ruffle = window.RufflePlayer.local() || window.RufflePlayer.newest();
+													console.warn("Ruffle in use: " + ruffle.version + " (sources: " + Object.keys(window.RufflePlayer.sources || {}).join(", ") + ")");
 													var player = Object.assign(document.getElementById("ruffle").appendChild(ruffle.createPlayer()), {
 														width: 1000,
 														height: 750,
 														style: 'width: 1000px; height: 750px; background-color: #333399;',
 													});
 													player.load({ // https://ruffle.rs/js-docs/master/interfaces/Config.URLLoadOptions.html
-														url: "/files/empire-s.assets.zgncdn.com/assets/109338/ZGame.109338.swf",
+														// PERF: Ruffle-only build of the game SWF (tools/ruffle-swf): indexed item lookups instead of
+														// E4X scans of the 5 MB settings XML (Build / Inventory / unit selection froze the page),
+														// native timeline animation, hidden menus off the display list, battle leak fixes.
+														url: "/files/empire-s.assets.zgncdn.com/assets/109338/ZGame.109338_ruffle.swf",
 														backgroundColor: "#333399",
-														allowScriptAccess: true, // ExternalInterface, else Error #2067
+														allowScriptAccess: true, // FIX: game needs ExternalInterface (was false -> Error #2067)
 														allowFullscreen: true,
-														quality: "high",
+														// Was 300 s for the E4X-heavy initUser of the unpatched SWF. Ruffle can't yield inside a script,
+														// so this only decides when a too-slow script is killed (which breaks that menu / the load).
+														// The patched SWF needs ~5-17 s at worst on a laptop; 60 s leaves room for slower PCs.
+														maxExecutionDuration: 60,
 														//autoplay: true,
-														parameters: '\
-															serverTime={{time}}\
-															&is_staging=true\
-															&debugMode=true\
-															&generateSchema=1\
-															&sn_app_url=\
-															&stats=1\
-															&app_url=' + encodeURIComponent(location.origin + '/127.0.0.1') // absolute, Ruffle only connects NetConnection to http(s) URLs
+														// FIX: built without "\" line continuations, which put tabs into every name/value
+														parameters: [
+															'serverTime={{time}}',
+															'is_staging=true',
+															'debugMode=true',
+															'generateSchema=1',
+															'sn_app_url=',
+															'stats=1',
+															'app_url=' + H + '/files/empire-s.assets.zgncdn.com/assets/109338/127.0.0.1',
+															'gamesettings_url=' + H + '/gameSettings.xml',
+															'game_config_url=' + H + '/gameSettings.xml',
+															'localization_url=' + H + '/127.0.0.1en_US.xml',
+															'quest_url=' + H + '/127.0.0.1questSettings.xml',
+														].join('&')
 													}).then(() => {
 														console.info("Ruffle successfully loaded the file");
 													}).catch((e) => {

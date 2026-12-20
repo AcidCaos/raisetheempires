@@ -515,6 +515,12 @@ def flashFile():
     # return send_from_directory_mod("assets", "ZGame.109338_tracer2a.swf")  # with extra debug logging
 
 
+# ruffle.html only: tracer2 with performance patches for Ruffle (see tools/ruffle-swf/README.md)
+@app.route("/files/empire-s.assets.zgncdn.com/assets/109338/ZGame.109338_ruffle.swf")
+def flashFileRuffle():
+    return send_from_directory_mod("assets", "ZGame.109338_ruffle.swf")
+
+
 @app.route("/gameSettings.xml")
 @app.route("/127.0.0.1gameSettings.xml")  # Ruffle: app_url flashvar is set to an absolute URL
 def game_settings_file():
