@@ -207,14 +207,14 @@ jobs:
         run: |
           mkdir chromium_x86
           curl -L -o chromium_x86.zip https://commondatastorage.googleapis.com/chromium-browser-snapshots/Win/740177/chrome-win.zip
-          unzip chromium_x86.zip -d chromium_x86
+          7z x chromium_x86.zip -ochromium_x86 -y
         shell: bash
 
       - name: Download Chromium 82 x64
         run: |
           mkdir chromium_x64
           curl -L -o chromium_x64.zip https://commondatastorage.googleapis.com/chromium-browser-snapshots/Win_x64/740173/chrome-win.zip
-          unzip chromium_x64.zip -d chromium_x64
+          7z x chromium_x64.zip -ochromium_x64 -y
         shell: bash
 
       - name: Compile .ISS to .EXE Installer
