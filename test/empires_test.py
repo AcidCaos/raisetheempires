@@ -470,6 +470,14 @@ def test_normalize_ruffle_amf():
     assert empires_server.normalize_ruffle_amf({0: 'a'}) == {0: 'a'}
 
 
+def test_is_asset_request():
+    assert empires_server.is_asset_request("/127.0.0.1en_US.xml")
+    assert empires_server.is_asset_request("/nullassets/game/units/Units_Air.swf")
+    assert not empires_server.is_asset_request("/127.0.0.1flashservices/gateway.php")  # Ruffle's gateway needs the save
+    assert not empires_server.is_asset_request("/files/empire-s.assets.zgncdn.com/assets/109338/127.0.0.1flashservices/gateway.php")
+    assert not empires_server.is_asset_request("/home.html")
+
+
 def test_post_gateway_ruffle(monkeypatch):
     reported_service = None
     reported_req = None

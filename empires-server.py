@@ -89,6 +89,11 @@ ASSET_PATH_PREFIXES = ("/img/", "/js/", "/css/", "/nullassets/", "/assets/", "/1
                        "/changelog.txt", "/favicon.ico", "/files/empire-s.assets.zgncdn.com/assets/109338/ZGame")
 
 
+def is_asset_request(path):
+    # /127.0.0.1flashservices/gateway.php (Ruffle's absolute app_url) starts with "/127.0.0.1" but needs the save game
+    return path.startswith(ASSET_PATH_PREFIXES) and not path.endswith("flashservices/gateway.php")
+
+
 class AssetSkippingSessionInterface(SessionInterface):
     def __init__(self, inner):
         self.inner = inner
@@ -97,12 +102,12 @@ class AssetSkippingSessionInterface(SessionInterface):
         return getattr(self.inner, name)
 
     def open_session(self, app, request):
-        if request.path.startswith(ASSET_PATH_PREFIXES):
+        if is_asset_request(request.path):
             return SecureCookieSession()
         return self.inner.open_session(app, request)
 
     def save_session(self, app, session, response):
-        if request.path.startswith(ASSET_PATH_PREFIXES):
+        if is_asset_request(request.path):
             return
         self.inner.save_session(app, session, response)
 

@@ -900,7 +900,7 @@ def assign_consumable_response(params):
 
         selected_random_consumable_roll = roll_random_between(0, len(valid_consumables) - 1)
 
-        selected_random_consumable = round(selected_random_consumable_roll) # required roll fixed allyconsumable in tutorialstep
+        selected_random_consumable = js_round(selected_random_consumable_roll) # required roll fixed allyconsumable in tutorialstep
         selected_consumable = valid_consumables[selected_random_consumable]
         handle_quest_progress(meta, progress_useAOA_consumable(selected_consumable))
     elif params.get("name") == "AI":
@@ -933,14 +933,29 @@ def assign_consumable_response(params):
 
     # TODO: AI secondary abily Z-units
     if selected_consumable is not None:
+        ally_target = None
+        if params["code"] == "A0A":
+            # The client picks the random target of an ally/merc power-up before the power-up does any damage, also
+            # for powers that hit every unit (BattleAllyConsumable.createEffect). Rolling it later, or not at all
+            # when the power-up killed every unit, leaves the server's random seeds one roll behind the client's,
+            # and the next battle goes out of sync ("TResolveBattle: unit strength out of sync").
+            targets_enemy = selected_consumable["consumable"].get("-target") == 'enemy'
+            heals = not targets_enemy and float(selected_consumable["consumable"].get("-di", "0")) < 0
+            if targets_enemy:
+                ally_target = get_random_live_unit_index(baddie_strengths, baddies, False, False, params)
+            else:
+                ally_target = get_random_live_unit_index(friendly_strengths, friendlies, True, heals, params)
+
         if selected_consumable["consumable"].get("-type") != "all":
             if (selected_consumable["consumable"].get("-target") == 'enemy') ^ enemy_turn:
                 live_baddies_index = get_alive_unit_index(baddie_strengths)
                 if targeted:
                     targeted_baddie = int(params["id"])
+                elif ally_target is not None:
+                    targeted_baddie = ally_target
                 #TODO enemy support heals, accuracy,...
                 else:
-                    targeted_baddie = live_baddies_index[round(roll_random_between(0, round(len(live_baddies_index) - 1)))] if len(live_baddies_index) > 1 else live_baddies_index[0]
+                    targeted_baddie = live_baddies_index[js_round(roll_random_between(0, len(live_baddies_index) - 1))] if len(live_baddies_index) > 1 else live_baddies_index[0]
                 apply_consumable_direct_impact(meta, selected_consumable, targeted_baddie, baddies, baddie_strengths, params, False, active_consumables)
                     # session["battle"] = None`
                 # handle_win(baddie_strengths, meta, {})  #TODO next map?
@@ -955,9 +970,11 @@ def assign_consumable_response(params):
                     targeted_friendly = next(
                         i for s, i in zip(friendly_strengths, range(len(friendly_strengths))) if
                         s > 0 and not is_affected_by_consumable(("ally", i), selected_consumable, active_consumables))
+                elif ally_target is not None:
+                    targeted_friendly = ally_target
                 else:
                     targeted_friendly = live_friendly_index[
-                        round(roll_random_between(0, round(len(live_friendly_index) - 1)))] if len(
+                        js_round(roll_random_between(0, len(live_friendly_index) - 1))] if len(
                         live_friendly_index) > 1 else live_friendly_index[0]
                 apply_consumable_direct_impact(meta, selected_consumable, targeted_friendly, friendlies, friendly_strengths,
                                                params, True, active_consumables)
@@ -974,15 +991,11 @@ def assign_consumable_response(params):
             if (selected_consumable["consumable"].get("-target") == 'enemy') ^ enemy_turn:
                 for i in range(len(baddies)):
                     apply_consumable_direct_impact(meta, selected_consumable, i, baddies, baddie_strengths, params, False, active_consumables)
-                if not targeted and not enemy_turn and len(get_alive_unit_index(baddie_strengths)) > 1:
-                    roll_random_float() #required roll
                 target = ('enemy', None)
             else:
                 print("target allies")
                 for i in range(len(friendlies)):
                     apply_consumable_direct_impact(meta, selected_consumable, i, friendlies, friendly_strengths, params, True, active_consumables)
-                if not targeted and not enemy_turn and len(get_alive_unit_index(friendly_strengths)) > 1:
-                    roll_random_float()
                 target = ('ally', None)
 
             # for i in range(len(baddie_strengths)):
@@ -1024,6 +1037,27 @@ def assign_consumable_response(params):
 
 def get_alive_unit_index(strengths):
     return [i for s, i in zip(strengths, range(len(strengths))) if s > 0]
+
+
+def js_round(number):
+    """The client's Math.round: halves go up. Python's round() sends halves to the even number (round(0.5) == 0), so
+    a roll like 0.125 * 4 picked a different unit than the client did ("TResolveBattle: unit IDs out of sync")."""
+    return math.floor(number + 0.5)
+
+
+def get_random_live_unit_index(strengths, units, ally, prefer_damaged, params):
+    """Same pick and same rolls as the client's Fleet.getRandomLiveUnitIndexFromFleet: heals go to a damaged unit
+    if there is one, and there's only a roll when there is more than one candidate."""
+    candidates = get_alive_unit_index(strengths)
+    if prefer_damaged:
+        damaged = [i for i in candidates if strengths[i] < get_unit_max_strength(units[i], ally, params)]
+        if damaged:
+            candidates = damaged
+    if not candidates:
+        return 0
+    if len(candidates) == 1:
+        return candidates[0]
+    return candidates[js_round(roll_random_between(0, len(candidates) - 1))]
 
 
 def apply_consumable_direct_impact(meta, selected_consumable, targeted_unit, units, units_strengths, params, ally, active_consumables):
@@ -1171,7 +1205,7 @@ def ai_best_attack(player_units, player_units_strengths, baddies, baddies_streng
     max_grade = max([grade for baddie_index, grade, player_index in best_units])
     best_pairings = [(baddie_index, grade, player_index) for baddie_index, grade, player_index in best_units if grade == max_grade and grade >= 0]
     if best_pairings:
-        best_pairing = best_pairings[round(roll_random_between(0, len(best_pairings) - 1)) if len(best_pairings) > 1 else 0]  #optional roll
+        best_pairing = best_pairings[js_round(roll_random_between(0, len(best_pairings) - 1)) if len(best_pairings) > 1 else 0]  #optional roll
         best_pairing = (best_pairings[0][0],) + best_pairing[1:]  # bugged pairings
         print("best AI pairing method 1 (baddie, grade, friendly)", repr(best_pairing))
     else:
@@ -1209,7 +1243,7 @@ def ai_best_unit(first_units, first_units_strengths, second_unit, random, active
     best_units = [i for first_unit, strength, i in first_units_tuple if strength > 0 and not is_stunned((target_group, i), active_consumables) and get_hit_chance(first_unit, second_unit) == best_grade]
     # print("AI best unit" ,repr((first_units, first_units_strengths, second_unit, random)),best_grade, repr(best_units))
     if best_units:
-        random_roll = round(random * (len(best_units) - 1))
+        random_roll = js_round(random * (len(best_units) - 1))
         print(best_units[random_roll])
         return best_units[random_roll], best_grade
     else:

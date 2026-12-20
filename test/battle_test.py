@@ -342,6 +342,77 @@ def test_assign_consumable_response_shrapnel_unit_dead(monkeypatch):
                                    True,  setup_session_funcs= [lambda s: s.setdefault('battle', default=([300, 300], [120, 30, 150], [], battle_engine.BattleContext()))])
 
 
+def test_assign_consumable_response_ally_power_rolls_target_before_damage(monkeypatch):
+    # The client rolls the random target of an ally power-up before the power-up does damage, also when it hits every
+    # unit and kills some. Skipping that roll leaves the random seeds out of sync with the client.
+    rolls = []
+
+    def roll_random_between_mock(a, b):
+        rolls.append((a, b))
+        return 0
+
+    def roll_random_float_mock():
+        rolls.append("float")
+        return 0
+
+    monkeypatch.setattr(battle_engine, "roll_random_between", roll_random_between_mock)
+    monkeypatch.setattr(battle_engine, "roll_random_float", roll_random_float_mock)
+    monkeypatch.setattr(battle_engine, "lookup_items_by_type_and_subtype",
+                        lambda t, s: [battle_engine.lookup_item_by_code("N36")])  # PoisonGas, 15 damage to every enemy
+    monkeypatch.setattr(battle_engine, "report_battle_log", lambda *args: None)
+    with app.test_request_context():
+        setup_session()
+        session['user_object']["userInfo"]["player"] = {"inventory": {"items": {}}, "tutorialProgress": "tut_step_powerUpPowerUsed",
+                                                        "energy": 35, "energyMax": 35, "lastEnergyCheck": 0, "level": 90}
+        session["quests"] = []
+        session["battle"] = ([300, 300], [5, 170, 5], [], battle_engine.BattleContext())
+
+        battle_engine.assign_consumable_response({'id': 0, 'ch': 3416, 'level': 95, 'name': '-1',
+                                                  'fleet': 'fleet15_2341959767162880', 'map': 'C037', 'code': 'A0A'})
+
+        baddie_strengths = session["battle"][1]
+        assert baddie_strengths[0] == 0 and baddie_strengths[2] == 0 and baddie_strengths[1] > 0
+        assert rolls == [(0, 0), (0, 2)]  # pick the power-up, then the target out of the 3 units alive before the gas
+
+
+def test_get_random_live_unit_index_prefers_damaged_for_heals(monkeypatch):
+    rolls = []
+
+    def roll_random_between_mock(a, b):
+        rolls.append((a, b))
+        return b
+
+    monkeypatch.setattr(battle_engine, "roll_random_between", roll_random_between_mock)
+    monkeypatch.setattr(battle_engine, "get_unit_max_strength", lambda unit, ally, params=None: 300)
+    units = [{}, {}, {}, {}]
+    # one damaged unit: no roll, like the client
+    assert battle_engine.get_random_live_unit_index([300, 0, 250, 300], units, True, True, None) == 2
+    assert rolls == []
+    # nobody damaged: random over every live unit
+    assert battle_engine.get_random_live_unit_index([300, 0, 300, 300], units, True, True, None) == 3
+    assert rolls == [(0, 2)]
+    # single live unit: no roll
+    assert battle_engine.get_random_live_unit_index([0, 0, 300, 0], units, False, False, None) == 2
+    assert rolls == [(0, 2)]
+
+
+def test_js_round_rounds_halves_up_like_the_client():
+    assert [battle_engine.js_round(n) for n in (0.5, 1.5, 2.5, 0.499, 1.816)] == [1, 2, 3, 0, 2]
+
+
+def test_ai_best_attack_rounds_like_the_client(monkeypatch):
+    # Survival wave 20: one enemy left, five equal player units, first roll 0.125 -> 0.125 * 4 = 0.5. The client's
+    # Math.round picks player unit 1, Python's round() picked unit 0 ("unit IDs out of sync: player(0,1) enemy(2,2)")
+    floats = iter([0.125, 0.476, 0.593])
+    monkeypatch.setattr(battle_engine, "roll_random_float", lambda: next(floats))
+    monkeypatch.setattr(battle_engine, "roll_random_between", lambda a, b: 0.454 * (b - a) + a)
+    monkeypatch.setattr(battle_engine, "get_hit_chance", lambda attacker, defender: 1)
+    monkeypatch.setattr(battle_engine, "is_stunned", lambda target, active_consumables: False)
+    players = [{}] * 5
+    baddies = [{}] * 4
+    assert battle_engine.ai_best_attack(players, [1251, 693, 900, 900, 900], baddies, [0, 0, 85, 0], []) == (2, 1, 1)
+
+
 def run_assign_consumable_response(monkeypatch, params, expected_player_unit_id, expected_friendly_strengths, expected_enemy_unit_id,
                           expected_baddie_strengths, expected_active_consumables, expected_player_turn, setup_session_funcs=[]):
     friendly_strengths = None
