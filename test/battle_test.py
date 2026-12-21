@@ -4,7 +4,7 @@ import json
 
 import battle_engine
 import pytest
-from flask import Flask, session
+from flask import Flask, session, g
 from pathlib import Path
 
 
@@ -522,50 +522,286 @@ def test_decode_unit_strings():
 
 
 
-def test_get_survival_player_fleet():
+def setup_paused_campaign_battle():
+    """A campaign battle on C037 (island 2): two UB96 (one from the inventory, one standing on the island) vs three
+    baddies, the second UB96 and the first baddie dead."""
+    setup_session()
+    zid = battle_engine.get_zid()
+    player_fleet, enemy_fleet = "fleet14_%s" % zid, "fleet15_%s" % zid
+    session["fleets"] = {player_fleet: ['UB96,300,0,0,0', 'UB96,300,0,1,0', 'UB96,300,0,2,0'],
+                         enemy_fleet: {'-U58': '1', '-SU02': '1', '-U63': '1'},
+                         "ally_" + player_fleet: ['123']}
+    session['user_object']["userInfo"]["player"] = {"inventory": {"items": {"UB96": 1}}, "level": 50}
+    session['user_object']["userInfo"]["world"]["objects"] = [
+        {"id": 7, "itemName": battle_engine.lookup_item_by_code("UB96")["-name"], "position": "1,1,0"},
+        {"id": 8, "itemName": battle_engine.lookup_item_by_code("UB96")["-name"], "position": "2,1,0"}]
+    context = battle_engine.BattleContext(map_name="C037", island=2, kind="campaign", player_fleet=player_fleet,
+                                          enemy_fleet=enemy_fleet)
+    session["battle"] = ([250, 0, 120.5], [0, 170, 150], [], context)
+    return player_fleet, enemy_fleet
 
+
+def test_paused_campaign_battle_survives_page_load():
     with app.test_request_context():
+        player_fleet, enemy_fleet = setup_paused_campaign_battle()
+        user = session['user_object']
 
-        setup_session_invade()
+        battle_engine.pause_current_battle()  # pause button: genericString "ExitBattle"
 
-        session["last_battle"] = ([10, 11, 12, 13, 14], [], [({'-name': 'consumable75', '-type': 'consumable', '-subtype': 'consumable',
-                             '-storable': 'true', '-buyable': 'true', '-code': 'N75', '-version': '2',
-                             'requiredLevel': '10', 'cost': {'-cash': '30'}, 'tooltip': {'-type': 'consumable'},
-                             'consumable': {'-duration': '0', '-energy': '0', '-type': 'all',
-                                            '-diweapon': 'DefenseShield', '-postWait': '1s',
-                                            '-givesAbility': 'shield'}, 'image': [
-                                  {'-name': 'icon',
-                                   '-url': 'assets/game/consumables/ConsumablesUI.swf/Shield_01_96.png'},
-                                  {'-name': 'cursor',
-                                   '-url': 'assets/game/consumables/ConsumablesUI.swf/Shield_01_49.png'}],
-                             'loc': {'-sentenceName': 'true'},
-                             'requiredExperiment': {'-name': 'empires_consumable_2', '-variants': '3'}}, ('ally', 2), 999999)])
+        assert session["battle"] is None
+        assert session["paused_battles"][player_fleet]["battle"][:2] == [[250, 0, 120.5], [0, 170, 150]]
+        assert user["userInfo"]["world"]["campaign"]["active"]["C037"] == {"status": 2097152 | 5, "fleets": [player_fleet, enemy_fleet]}
+        assert user["userInfo"]["player"]["inventory"]["items"]["UB96"] == 0  # the live units are held
+        assert [o.get("data") for o in user["userInfo"]["world"]["objects"]] == [{"unit": 1}, None]
 
-        res = battle_engine.get_survival_player_fleet()
+        battle_engine.prepare_paused_battles_for_page_load(user)  # page load
 
-        assert res == {
-            "type": "army",
-            "uid": 2341959767162880,
-            "name": "fleet14_2341959767162880",
-            "status": 2048,  # survival player
-            "target": "",
-            "consumables": [],
-            "inventory": [],
-            "playerLevel": 1,
-            "specialBits": None,
-            "lost": None,
-            "lastUnitLost": None,
-            "lastIndexLost": None,
-            "allies": None,
-            "battleTarget": None,
-            "battleTimestamp": None,
-            "ransomRandom": None,
-            "ransomResource": None,
-            "ransomAmount": None,
-            "units": ['V06,10,0,,', 'V06,11,0,,', 'UN33,12,1,,', 'UN33,13,0,,', 'UL61,14,0,,'],
-            "store": [0],  # [0, 0, 0],
-            "fleets": [],
-            "upgrades": {'V06': "XD05,XT05,XA05,XC05,XR05,XS05"},
-            "hp": None,
-            "invader": False
-        }
+        zid = battle_engine.get_zid()
+        new_player, new_enemy = "fleet9000_%s" % zid, "fleet9001_%s" % zid
+        assert list(session["paused_battles"]) == [new_player]
+        assert user["userInfo"]["world"]["campaign"]["active"]["C037"]["fleets"] == [new_player, new_enemy]
+        player, enemy = user["userInfo"]["world"]["fleets"]
+        assert (player["name"], player["units"], player["store"]) == (new_player, ['UB96,250,0,0,', 'UB96,120.5,0,2,'], [1, 0])
+        assert player["allies"] == [{"uid": "123", "s": 0}]
+        assert (enemy["name"], enemy["status"], enemy["units"]) == (new_enemy, 2, ['SU02,170,0,1,', 'U63,150,0,2,'])
+        assert user["userInfo"]["player"]["alliesUsed"] == [{"uid": "123", "time": 0}]
+
+        session["battle"], session["fleets"] = None, {}  # user_response
+        battle_engine.activate_battle_for({"id": [0, 1], "fleet": new_player, "target": new_enemy})  # Continue
+
+        assert session["battle"][:2] == ([250, 0, 120.5], [0, 170, 150])
+        assert session["fleets"][new_enemy] == {'-U58': '1', '-SU02': '1', '-U63': '1'}
+        assert session["paused_battles"] == {}
+
+        battle_engine.finish_battle(session["battle"][3])  # won
+
+        assert user["userInfo"]["world"]["campaign"]["active"]["C037"] == {"status": 2097152, "fleets": []}
+        assert user["userInfo"]["player"]["inventory"]["items"]["UB96"] == 1
+        assert [o.get("data") for o in user["userInfo"]["world"]["objects"]] == [None, None]
+
+
+def test_paused_battle_keeps_its_state_when_another_battle_starts():
+    with app.test_request_context():
+        player_fleet, enemy_fleet = setup_paused_campaign_battle()
+
+        battle_engine.load_survival_mode({"set": "set3", "eliteMode": False})  # a new survival game meanwhile
+
+        assert session["paused_battles"][player_fleet]["battle"][:2] == [[250, 0, 120.5], [0, 170, 150]]
+        assert session["battle"] is None
+
+
+def test_page_loads_keep_paused_fleet_numbers_apart():
+    with app.test_request_context():
+        setup_session()
+        zid = battle_engine.get_zid()
+        survival_fleet, campaign_fleet = "fleet9000_%s" % zid, "fleet28_%s" % zid
+        session["paused_battles"] = {
+            survival_fleet: {"battle": [None, None, None, battle_engine.BattleContext(kind="survival", player_fleet=survival_fleet, enemy_fleet="FleetName")]},
+            campaign_fleet: {"battle": [None, None, None, battle_engine.BattleContext(map_name="C037", island=2, kind="campaign", player_fleet=campaign_fleet, enemy_fleet="fleet29_%s" % zid)]}}
+        session["fleet_holds"] = {survival_fleet: "survival units", campaign_fleet: "campaign units"}
+        session["survival"] = {"player_fleet": survival_fleet}
+
+        battle_engine.rename_paused_fleets()
+
+        new_campaign_fleet = "fleet9002_%s" % zid
+        assert sorted(session["paused_battles"]) == [survival_fleet, new_campaign_fleet]
+        assert session["paused_battles"][new_campaign_fleet]["battle"][3].enemy_fleet == "fleet9003_%s" % zid
+        assert session["fleet_holds"] == {survival_fleet: "survival units", new_campaign_fleet: "campaign units"}
+        assert session["survival"]["player_fleet"] == survival_fleet
+
+
+def test_survival_continues_after_page_load():
+    with app.test_request_context():
+        setup_session()
+        session['user_object']["userInfo"]["player"] = {"inventory": {"items": {}}, "level": 50}
+        session['user_object']["userInfo"]["world"]["objects"] = []
+        player_fleet = "fleet16_%s" % battle_engine.get_zid()
+
+        assert battle_engine.load_survival_mode({"set": "set3", "eliteMode": False})["data"]["state"] == 2
+        battle_engine.load_survival_mode({"playerFleetName": player_fleet, "set": None, "eliteMode": False, "playerFleet": {
+            "name": player_fleet, "type": "army", "status": 2152, "units": ["V06,180,0,0,0", "UN33,780,0,1,0"]}})
+        session["battle"] = ([0, 700], [20], [], session["battle"][3])  # some turns of wave 1
+        battle_engine.pause_current_battle()
+        battle_engine.prepare_paused_battles_for_page_load(session['user_object'])
+        session["battle"], session["fleets"] = None, {}
+
+        res = battle_engine.load_survival_mode({"set": "set3", "eliteMode": False})["data"]  # Survival Mode screen
+
+        new_player_fleet = "fleet9000_%s" % battle_engine.get_zid()
+        assert (res["state"], res["storage"]["curWave"]) == (3, 1)
+        assert (res["playerFleet"]["name"], res["playerFleet"]["units"], res["playerFleet"]["status"]) == \
+               (new_player_fleet, ['UN33,700,0,1,'], 2152)
+        assert res["enemyWaveFleet"]["units"] == ['U01,20,0,0,']
+        assert session["battle"][:2] == ([0, 700], [20])
+
+        session["last_battle"], session["battle"] = session["battle"], None  # wave won
+        session["survival"]["wave_won"] = True
+        res = battle_engine.load_survival_mode({"set": None, "eliteMode": False})["data"]
+
+        assert (res["state"], res["storage"]["curWave"], res["playerFleet"]["units"]) == (3, 2, ['UN33,700,0,1,'])
+        assert session["battle"][:2] == ([0, 700], None)
+
+
+def setup_campaign_battle_with_three_ub96():
+    """The client deployed three UB96: the first from the inventory, the other two from the island."""
+    player_fleet, enemy_fleet = setup_paused_campaign_battle()
+    session["battle"] = ([300, 300, 300], [100, 170, 150], [], session["battle"][3])
+    battle_engine.remember_fleet_info(player_fleet, {"status": 104, "type": "air", "uid": str(battle_engine.get_zid())})
+    battle_engine.record_fleet_sources(player_fleet, session["fleets"][player_fleet])
+    g.friendly_fleet = player_fleet
+    return player_fleet, enemy_fleet
+
+
+def test_killed_units_leave_the_save():
+    with app.test_request_context():
+        player_fleet, enemy_fleet = setup_campaign_battle_with_three_ub96()
+        user = session['user_object']
+
+        battle_engine.remove_killed_player_units([300, 300, 300], [300, 0, 120])  # unit 1 (on the island) killed
+
+        assert user["userInfo"]["player"]["inventory"]["items"]["UB96"] == 1
+        assert [o["id"] for o in user["userInfo"]["world"]["objects"]] == [8]
+
+        battle_engine.remove_killed_player_units([300, 0, 120], [0, 0, 0])  # the rest: battle lost
+        battle_engine.finish_battle(session["battle"][3])
+
+        assert user["userInfo"]["player"]["inventory"]["items"]["UB96"] == 0
+        assert user["userInfo"]["world"]["objects"] == []
+
+
+def test_units_killed_after_a_resume_dont_come_back_when_the_battle_ends():
+    with app.test_request_context():
+        player_fleet, enemy_fleet = setup_campaign_battle_with_three_ub96()
+        user = session['user_object']
+        battle_engine.remove_killed_player_units([300, 300, 300], [300, 0, 120])  # unit 1 killed before the pause
+
+        battle_engine.pause_current_battle()
+        battle_engine.prepare_paused_battles_for_page_load(user)
+        session["battle"], session["fleets"] = None, {}
+        new_player = "fleet9000_%s" % battle_engine.get_zid()
+        battle_engine.activate_battle_for({"id": [0, 1], "fleet": new_player, "target": "fleet9001_%s" % battle_engine.get_zid()})
+
+        assert user["userInfo"]["player"]["inventory"]["items"]["UB96"] == 0  # unit 0 held
+        assert [(o["id"], o.get("data")) for o in user["userInfo"]["world"]["objects"]] == [(8, {"unit": 1})]  # unit 2 held
+
+        g.friendly_fleet = new_player
+        battle_engine.remove_killed_player_units([300, 0, 120], [300, 0, 0])  # unit 2 killed after the resume
+        battle_engine.finish_battle(session["battle"][3])  # won
+
+        assert user["userInfo"]["player"]["inventory"]["items"]["UB96"] == 1  # unit 0 is back
+        assert user["userInfo"]["world"]["objects"] == []
+
+
+def test_quest_fleet_units_are_not_the_players():
+    with app.test_request_context():
+        player_fleet, enemy_fleet = setup_campaign_battle_with_three_ub96()
+        session["fleet_info"][player_fleet]["status"] = 1  # Fleet.QUEST
+        user = session['user_object']
+
+        battle_engine.remove_killed_player_units([300, 300, 300], [0, 0, 0])
+
+        assert user["userInfo"]["player"]["inventory"]["items"]["UB96"] == 1
+        assert len(user["userInfo"]["world"]["objects"]) == 2
+
+
+def test_survival_continue_brings_back_the_units_of_the_lost_wave():
+    with app.test_request_context():
+        setup_session()
+        session['user_object']["userInfo"]["player"] = {"inventory": {"items": {"V06": 1}}, "level": 50}
+        un33 = {"id": 5, "itemName": battle_engine.lookup_item_by_code("UN33")["-name"], "position": "1,1,0"}
+        session['user_object']["userInfo"]["world"]["objects"] = [dict(un33)]
+        player_fleet = "fleet16_%s" % battle_engine.get_zid()
+        battle_engine.load_survival_mode({"set": "set3", "eliteMode": False})
+        battle_engine.load_survival_mode({"playerFleetName": player_fleet, "set": None, "eliteMode": False, "playerFleet": {
+            "name": player_fleet, "type": "army", "status": 2152, "uid": str(battle_engine.get_zid()),
+            "units": ["V06,180,0,0,0", "UN33,780,0,1,0"]}})
+        g.friendly_fleet = player_fleet
+        session["battle"] = ([0, 700], [20], [], session["battle"][3])
+        battle_engine.remove_killed_player_units([180, 780], [0, 700])  # wave 1: the V06 died
+        session["last_battle"], session["battle"] = session["battle"], None
+        session["survival"]["wave_won"] = True
+        battle_engine.load_survival_mode({"set": None, "eliteMode": False})  # wave 2
+        battle_engine.remove_killed_player_units([0, 700], [0, 0])  # the UN33 died: wave 2 lost
+        battle_engine.handle_loss([0, 0])
+
+        assert session['user_object']["userInfo"]["player"]["inventory"]["items"]["V06"] == 0
+        assert session['user_object']["userInfo"]["world"]["objects"] == []
+
+        res = battle_engine.load_survival_mode({"set": None, "eliteMode": False, "continueGame": True})["data"]
+
+        assert res["playerFleet"]["units"] == ['UN33,700,0,1,']
+        assert session['user_object']["userInfo"]["world"]["objects"] == [un33]  # wave 2's loss undone
+        assert session['user_object']["userInfo"]["player"]["inventory"]["items"]["V06"] == 0  # died in wave 1
+
+        battle_engine.remove_killed_player_units([0, 700], [0, 0])  # the continued wave is lost too
+
+        assert session['user_object']["userInfo"]["world"]["objects"] == []
+
+
+def test_survival_continue_after_a_page_load_brings_back_the_whole_wave():
+    with app.test_request_context():
+        setup_session()
+        session['user_object']["userInfo"]["player"] = {"inventory": {"items": {"V06": 1}}, "level": 50}
+        un33 = {"id": 5, "itemName": battle_engine.lookup_item_by_code("UN33")["-name"], "position": "1,1,0"}
+        session['user_object']["userInfo"]["world"]["objects"] = [dict(un33)]
+        player_fleet = "fleet16_%s" % battle_engine.get_zid()
+        battle_engine.load_survival_mode({"set": "set3", "eliteMode": False})
+        battle_engine.load_survival_mode({"playerFleetName": player_fleet, "set": None, "eliteMode": False, "playerFleet": {
+            "name": player_fleet, "type": "army", "status": 2152, "uid": str(battle_engine.get_zid()),
+            "units": ["V06,180,0,0,0", "UN33,780,0,1,0"]}})
+        g.friendly_fleet = player_fleet
+        session["battle"] = ([180, 780], [20], [], session["battle"][3])
+        battle_engine.remove_killed_player_units([180, 780], [0, 700])  # the V06 died
+        battle_engine.prepare_paused_battles_for_page_load(session['user_object'])  # page load mid-wave
+        session["battle"], session["fleets"] = None, {}
+        battle_engine.load_survival_mode({"set": "set3", "eliteMode": False})  # continue the paused wave
+        g.friendly_fleet = session["survival"]["player_fleet"]
+        battle_engine.remove_killed_player_units([0, 700], [0, 0])  # the UN33 died: wave lost
+        battle_engine.handle_loss([0, 0])
+
+        res = battle_engine.load_survival_mode({"set": None, "eliteMode": False, "continueGame": True})["data"]
+
+        assert res["playerFleet"]["units"] == ['V06,,0,0,', 'UN33,,0,1,']  # as wave 1 started: full strength
+        assert session['user_object']["userInfo"]["player"]["inventory"]["items"]["V06"] == 1
+        assert session['user_object']["userInfo"]["world"]["objects"] == [un33]
+
+
+def test_used_ally_stays_used_after_a_page_load(monkeypatch):
+    monkeypatch.setattr(battle_engine, "report_battle_log", lambda *args: None)
+    with app.test_request_context():
+        player_fleet, enemy_fleet = setup_paused_campaign_battle()
+        session['user_object']["userInfo"]["player"].update(tutorialProgress="tut_step_powerUpPowerUsed", energy=35,
+                                                              energyMax=35, lastEnergyCheck=0)
+        session['user_object']["userInfo"]["world"].update(randSeedW=1234567, randSeedZ=7654321)
+        session["quests"] = []
+        session["fleets"]["ally_" + player_fleet] = ["M14"]  # a mercenary
+        # the client names the fleet the power-up targets: the enemy fleet
+        battle_engine.assign_consumable_response({"id": 1, "ch": 3474, "level": 50, "name": "M14", "fleet": enemy_fleet,
+                                                  "map": "C037", "code": "A0A"})
+        battle_engine.pause_current_battle()
+        battle_engine.prepare_paused_battles_for_page_load(session['user_object'])
+
+        player, enemy = session['user_object']["userInfo"]["world"]["fleets"]
+        assert player["allies"] == [{"uid": "M14", "s": 1}]
+
+
+def test_page_load_on_the_pre_battle_screen_keeps_no_battle():
+    with app.test_request_context():
+        setup_session()
+        zid = battle_engine.get_zid()
+        session['user_object']["userInfo"]["player"] = {"inventory": {"items": {}}, "level": 50}
+        session['user_object']["userInfo"]["world"]["objects"] = []
+        enemy_fleet = "fleet25_%s" % zid
+        session["fleets"] = {enemy_fleet: {'-U58': '1'}}
+        session["battle"] = (None, None, None, battle_engine.BattleContext(map_name="C037", island=2, kind="campaign",
+                                                                          enemy_fleet=enemy_fleet))  # beginNextCampaign
+        # an older version stashed such a battle without units; the client then hung while loading
+        session["paused_battles"] = {"fleet9000_%s" % zid: {"battle": [None, None, None, battle_engine.BattleContext(
+            map_name="C037", island=2, kind="campaign", player_fleet="fleet9000_%s" % zid, enemy_fleet="fleet9001_%s" % zid)],
+            "player_units": [], "enemy_fleet": {'-U58': '1'}, "allies": None, "info": {}}}
+
+        battle_engine.prepare_paused_battles_for_page_load(session['user_object'])
+
+        assert session["paused_battles"] == {}
+        assert session['user_object']["userInfo"]["world"]["fleets"] == []
+        assert session['user_object']["userInfo"]["world"]["campaign"]["active"]["C037"]["fleets"] == []

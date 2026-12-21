@@ -1,9 +1,9 @@
 import math
 
 import msgspec
-from flask import session
+from flask import session, g
 
-from game_settings import lookup_item_by_code, game_settings, get_zid, lookup_items_by_type_and_subtype
+from game_settings import lookup_item_by_code, game_settings, get_zid, lookup_items_by_type_and_subtype, lookup_wave
 from logger import report_battle_log
 from quest_engine import lookup_quest, get_tasks, simple_list, get_seed_w, get_seed_z, roll_random_between, \
     handle_quest_progress, progress_action, roll_random_float, all_lambda, progress_parameter_equals, do_rewards, \
@@ -19,7 +19,12 @@ class StaleBattleReference(Exception):
 
 
 def battle_complete_response(params):
+    activate_battle_for(params)
     friendlies, friendly_strengths, baddies, baddie_strengths, active_consumables = init_battle(params)
+    strengths_before = list(friendly_strengths)
+    context = current_battle_context()
+    if context is not None and context.kind and not context.player_fleet and params.get('fleet'):
+        context.player_fleet = params['fleet']
     meta = {"newPVE": 0}
 
     if 'id' in params:
@@ -135,6 +140,7 @@ def battle_complete_response(params):
      "energy": None}
 
     process_consumable_end_turn(active_consumables, baddie_strengths, friendly_strengths, player_turn)
+    remove_killed_player_units(strengths_before, friendly_strengths)
     handle_win(baddie_strengths, meta, params, friendlies, friendly_strengths)
     handle_loss(friendly_strengths)
 
@@ -200,6 +206,11 @@ def apply_dot_damage(consumable, selected_unit, strengths, target_description):
 def handle_loss(friendly_strengths):
     if sum(friendly_strengths) == 0:
         print("Player defeated")
+        context = current_battle_context()
+        # a lost survival wave can still be continued (continueGame): keep what the continue needs
+        finish_battle(context, continuable=context is not None and context.kind == "survival")
+        if context is not None and context.kind == "survival" and session.get("survival"):
+            session["survival"]["lost"] = True  # the client can still pay to continue the wave (continueGame)
         session["battle"] = None
 
 
@@ -274,6 +285,16 @@ def handle_win(baddie_strengths, meta, params, friendlies, friendly_strengths):
             else:
                 print("challenge with consumable won")
                 invasion_complete(enemy_fleet['uid'], params, friendlies, friendly_strengths)
+        context = current_battle_context()
+        survival = session.get("survival")
+        if context is not None and context.kind == "survival" and survival:
+            survival["wave_won"] = True  # the client asks for the next wave (loadSurvivalMode without a set)
+            if survival["wave"] >= survival_last_wave():
+                print("Survival mode completed")
+                finish_battle(context)
+                session["survival"] = None
+        else:
+            finish_battle(context)
         session["battle"] = None
 
 
@@ -361,19 +382,25 @@ def handle_shield_upgrades(friendlies, player_unit_id):
 
 
 def init_battle(params):
+    g.friendly_fleet = None  # the session fleet the friendlies come from (None: a quest's own units)
     try:
         if 'target' not in params:
             fleet_or_name = params['fleet'] if params['fleet'] else params['name']
             if params.get("name") == "AI":
                 if params['map'] is not None:
-                    future_enemy_fleet = get_new_enemy_fleet_name()
-                    friendlies_fleet_name = get_previous_fleet_name(get_previous_fleet_name(get_previous_fleet_name(future_enemy_fleet)))
-                    baddies_fleet_name = get_previous_fleet_name(get_previous_fleet_name(future_enemy_fleet))
+                    context = current_battle_context()
+                    if context is not None and context.player_fleet in session['fleets'] and context.enemy_fleet in session['fleets']:
+                        friendlies_fleet_name, baddies_fleet_name = context.player_fleet, context.enemy_fleet
+                    else:
+                        future_enemy_fleet = get_new_enemy_fleet_name()
+                        friendlies_fleet_name = get_previous_fleet_name(get_previous_fleet_name(get_previous_fleet_name(future_enemy_fleet)))
+                        baddies_fleet_name = get_previous_fleet_name(get_previous_fleet_name(future_enemy_fleet))
                     if friendlies_fleet_name not in session['fleets'] or baddies_fleet_name not in session['fleets']:
                         raise StaleBattleReference(
                             f"AI consumable cast: computed fleet names {friendlies_fleet_name!r}/"
                             f"{baddies_fleet_name!r} not in session (fleet-numbering mismatch, "
                             f"e.g. battle fleet {params.get('fleet')!r} uses a different sequence)")
+                    g.friendly_fleet = friendlies_fleet_name
                     friendlies = [lookup_item_by_code(friendly.split(',')[0]) for friendly in
                                   session['fleets'][friendlies_fleet_name]]
                     baddies = [lookup_item_by_code(baddy[1:]) for sub_fleet in
@@ -386,17 +413,20 @@ def init_battle(params):
                     print("Survival AI fleet" if enemy_fleet["status"] == 4096 else "Invader AI fleet")
                     baddies = [lookup_item_by_code(baddy.split(',')[0])
                                for baddy in enemy_fleet["units"]]
+                    g.friendly_fleet = battle_player_fleet_name()
                     friendlies = [lookup_item_by_code(friendly.split(',')[0]) for friendly in
-                                  session['fleets'][get_last_fleet_name()]]
+                                  session['fleets'][g.friendly_fleet]]
             elif params['name'] == "FleetName":
                 print("Invader target consumable")
                 [(fleet_name, enemy_fleet)] = [(k, v) for k, v in session['fleets'].items() if isinstance(v, dict) and v.get('name') == "FleetName"]
                 baddies = [lookup_item_by_code(baddy.split(',')[0])
                            for baddy in enemy_fleet["units"]]
+                g.friendly_fleet = battle_player_fleet_name()
                 friendlies = [lookup_item_by_code(friendly.split(',')[0]) for friendly in
-                              session['fleets'][get_last_fleet_name()]]
+                              session['fleets'][g.friendly_fleet]]
             elif fleet_or_name in session['fleets'] and isinstance(simple_list(session['fleets'][fleet_or_name])[0], str):
                 print("Ally direct target")
+                g.friendly_fleet = fleet_or_name
                 friendlies = [lookup_item_by_code(friendly.split(',')[0]) for friendly in
                               session['fleets'][fleet_or_name]]
                 if get_next_fleet_name(fleet_or_name) not in session['fleets']:
@@ -412,8 +442,9 @@ def init_battle(params):
                 baddies = [lookup_item_by_code(baddy[1:]) for sub_fleet in simple_list(session['fleets'][fleet_or_name])
                            for baddy, count in sub_fleet.items()
                            for i in range(int(count))]
+                g.friendly_fleet = get_previous_fleet_name(fleet_or_name)
                 friendlies = [lookup_item_by_code(friendly.split(',')[0]) for friendly in
-                              session['fleets'][get_previous_fleet_name(fleet_or_name)]]
+                              session['fleets'][g.friendly_fleet]]
             else:
                 open_quests = [e["name"] for e in session["quests"] if e["complete"] == False]
                 task = None
@@ -424,8 +455,9 @@ def init_battle(params):
                     matching_tasks = [t for t in tasks if t["_action"] == "fight" and t.get("_fleetname") == params['fleet']]
                     if matching_tasks:
                         task = matching_tasks[0]
+                        g.friendly_fleet = get_friendly_by_ally_fleet(params['name'])
                         friendlies = [lookup_item_by_code(friendly.split(',')[0]) for friendly in
-                                      session['fleets'][get_friendly_by_ally_fleet(params['name'])]]
+                                      session['fleets'][g.friendly_fleet]]
                         break
 
                 if task is None:
@@ -444,6 +476,7 @@ def init_battle(params):
             baddies = [lookup_item_by_code(baddy[1:]) for sub_fleet in simple_list(session['fleets'][params['target']])
                        for baddy, count in sub_fleet.items()
                        for i in range(int(count))]
+            g.friendly_fleet = params['fleet']
             friendlies = [lookup_item_by_code(friendly.split(',')[0]) for friendly in
                           session['fleets'][params['fleet']]]
         elif params['target'] == "FleetName":
@@ -451,6 +484,7 @@ def init_battle(params):
             baddies = [lookup_item_by_code(baddy.split(',')[0]) for sub_fleet in
                        simple_list(session['fleets']['FleetName'])
                        for baddy in sub_fleet["units"]]
+            g.friendly_fleet = params['fleet']
             friendlies = [lookup_item_by_code(friendly.split(',')[0]) for friendly in
                           session['fleets'][params['fleet']]]
         else:
@@ -463,6 +497,7 @@ def init_battle(params):
                 task = [t for t in tasks if t["_action"] == "fight" and t.get("_fleetname") == params['target']]
                 if task:
                     task = task[0]
+                    g.friendly_fleet = params['fleet']
                     friendlies = [lookup_item_by_code(friendly.split(',')[0]) for friendly in
                                   session['fleets'][params['fleet']]]
                     break
@@ -512,6 +547,13 @@ def get_previous_fleet_name(name):
 def get_next_fleet_name(name):
     print("Using next fleet as baddies for ally targeted consumables")
     return name[:5] + str(int(name[5:name.index('_')]) + 1) + name[name.index('_'):]
+
+
+def battle_player_fleet_name():
+    context = current_battle_context()
+    if context is not None and context.player_fleet in session["fleets"]:
+        return context.player_fleet
+    return get_last_fleet_name()
 
 
 def get_last_fleet_name():
@@ -659,14 +701,13 @@ def next_campaign_response(params):
     session["fleets"][fleet_name] = enemy_fleet
     print(f"Enemy fleet { fleet_name }:", enemy_fleet)
 
-    battle_context = BattleContext(map_name=params["map"], island=island, replaying=replaying)
+    battle_context = BattleContext(map_name=params["map"], island=island, replaying=replaying, kind="campaign",
+                                   enemy_fleet=fleet_name)
 
     #lookup_items_by_type_and_subtype("Buildable", "air")
 
-    if not has_battle():
-        session["battle"] = (None, None, None, battle_context)
-    else:
-        session["battle"][3] = battle_context
+    pause_current_battle()  # an unfinished battle keeps its own state instead of lending it to this one
+    session["battle"] = (None, None, None, battle_context)
 
     return next_campaign_response
 
@@ -827,47 +868,14 @@ def get_new_enemy_fleet_name():
     return fleet_name
 
 
-def get_survival_player_fleet():
-    player_units = session["fleets"][get_last_fleet_name()]
-    subtype = lookup_item_by_code(player_units[0].split(',')[0])["-subtype"]
-    research = session['user_object']["userInfo"]["world"]["research"]
-
-
-    fleet = {
-    "type": subtype,
-    "uid": get_zid(),
-    "name": get_last_fleet_name(),
-    "status": 2048,  # survival player
-    "target": "",
-    "consumables": [],
-    "inventory": [],
-    "playerLevel": 1,
-    "specialBits": None,
-    "lost": None,
-    "lastUnitLost": None,
-    "lastIndexLost": None,
-    "allies": None,
-    "battleTarget": None,
-    "battleTimestamp": None,
-    "ransomRandom": None,
-    "ransomResource": None,
-    "ransomAmount": None,
-    "units": ["%s,%d,%d,," % (p.split(',')[0], session["last_battle"][0][i], is_shielded(("ally", i), session["last_battle"][2])) for i, p in enumerate(player_units) if session["last_battle"][0][i] != 0],
-    "store": [0],  # [0, 0, 0],
-    "fleets": [],
-    "upgrades": {p.split(',')[0]: ",".join(research.get(p.split(',')[0])) for i, p in enumerate(player_units) if session["last_battle"][0][i] != 0 and research.get(p.split(',')[0])},
-    "hp": None,
-    "invader": False
-    }
-    return fleet
-
-
 # new TAssignConsumable("AI",null,0,0,null) 2nd ability
 #getRandomConsumableForMercenary=merc getRandomConsumableForPlayer=ally steele?
 # getRandomConsumableForLevel(param1:int, param2:String, param3:String, param4:String) : ConsumableItem
 #new TAssignConsumable(param2,MERC_CONSUMABLE_ITEM_CODE,_loc5_,param1,param3),true)  A0A
 def assign_consumable_response(params):
+    activate_battle_for(params)
     friendlies, friendly_strengths, baddies, baddie_strengths, active_consumables = init_battle(params)
+    strengths_before = list(friendly_strengths)
     meta = {"newPVE": 0}
     targeted = False
     enemy_turn = False
@@ -875,6 +883,11 @@ def assign_consumable_response(params):
 
     consumables = lookup_items_by_type_and_subtype("consumable", "consumable")
     if params["code"] == "A0A":   # Ally / merc
+        player_fleet = g.get("friendly_fleet")  # params['fleet'] is the fleet the power-up targets
+        if player_fleet and params.get('name'):  # a page load must not give the ally's power-up back
+            used_allies = session.setdefault("fleet_info", {}).setdefault(player_fleet, {}).setdefault("used_allies", [])
+            if params['name'] not in used_allies:
+                used_allies.append(params['name'])
         damaged = any([strength < get_unit_max_strength(unit, True) for unit, strength in zip(friendlies, friendly_strengths)])
         if params.get('name') == "-1":
             level = session["user_object"]["userInfo"]["player"]["level"] + 5  #steele = player level + 5
@@ -1019,6 +1032,7 @@ def assign_consumable_response(params):
         elif not enemy_turn:
             process_consumable_end_turn(active_consumables, baddie_strengths, friendly_strengths, True)
 
+        remove_killed_player_units(strengths_before, friendly_strengths)
         handle_win(baddie_strengths, meta, params, friendlies, friendly_strengths)
         handle_loss(friendly_strengths)
 
@@ -1454,8 +1468,601 @@ class BattleContext(msgspec.Struct, tag=True):
     map_name: str | None = None
     island: int | None = None
     replaying: bool = False
+    kind: str | None = None  # "campaign" or "survival": battles that can be paused and resumed
+    player_fleet: str | None = None
+    enemy_fleet: str | None = None
 
     def __str__(self):
-        return f"BattleContext(map_name={self.map_name}, island={self.island}, replaying={self.replaying})"
+        return f"BattleContext(map_name={self.map_name}, island={self.island}, replaying={self.replaying}, " \
+               f"kind={self.kind}, player_fleet={self.player_fleet}, enemy_fleet={self.enemy_fleet})"
 
     __repr__ = __str__
+
+
+# Pausing and resuming campaign and survival battles.
+# The client pauses with only a genericString "ExitBattle" and resumes from its own fleets without telling the server, and a
+# page load wipes session["battle"] and session["fleets"] (user_response). So an unfinished campaign/survival battle is
+# stashed in session["paused_battles"] (keyed by its player fleet), its units stay held (greyed out on the island, taken out
+# of the inventory) in session["fleet_holds"] until the battle ends, a page load hands its fleets back to the client, and
+# the stash is swapped back in when a battle request names one of its fleets.
+
+MAP_IN_PROGRESS = 1 << 0  # StrategicMap flags, low byte of campaign.active[map].status
+MAP_IN_REPLAY = 1 << 1
+MAP_PAUSED = 1 << 2
+MAP_ISLAND_BITS = 0xFFF00000
+FLEET_STATUS_CAMPAIGN = 1 << 1  # Fleet.as status bits
+FLEET_STATUS_DEPLOYED = 1 << 3
+FLEET_STATUS_IN_COMBAT = 1 << 5
+FLEET_STATUS_IS_ATTACKING = 1 << 6
+FLEET_STATUS_SURVIVAL_PLAYER = 1 << 11
+FLEET_UNIT_IN_WORLD = 0  # Fleet.as unit sources ("store")
+FLEET_UNIT_IN_INVENTORY = 1
+WORLD_UNIT_IN_FLEET = 1  # world object data.unit (WorldUnitManager.UNIT_IN_FLEET): greyed out on the island
+PAUSED_FLEET_NUMBER = 9000  # a page load restarts the client's fleet numbering at 0, paused fleets move out of its way
+SURVIVAL_SET = "set3"
+
+
+def current_battle_context():
+    return session["battle"][3] if has_battle_context() else None
+
+
+def fleet_number(name):
+    try:
+        return int(name[5:name.index('_')]) if name and name.startswith("fleet") else None
+    except ValueError:
+        return None
+
+
+def is_mega_controller(code):
+    item = lookup_item_by_code(code)
+    return item is not None and "controller" in item.get("unit", {}).get("-type", "").split(',')
+
+
+def campaign_enemy_codes(enemy_fleet):
+    return [baddy[1:] for sub_fleet in simple_list(enemy_fleet) for baddy, count in sub_fleet.items()
+            for i in range(int(count))] if enemy_fleet else []
+
+
+def alive_unit_indexes(codes, strengths):
+    """Units the client still has in its fleet: dead units leave the fleet (mega unit controllers stay). Units keep their
+    id, so the server's lists keep their order and dead units stay in them at strength 0."""
+    if strengths is None:
+        return list(range(len(codes)))
+    return [i for i, code in enumerate(codes) if i < len(strengths) and (strengths[i] > 0 or is_mega_controller(code))]
+
+
+def format_strength(strength):
+    return str(int(strength)) if float(strength).is_integer() else str(strength)
+
+
+def client_unit_strings(codes, strengths, side, active_consumables, indexes):
+    # code,strength,shields,id,efficiency (Unit.as); the id keeps the server's unit index valid after a page load
+    return ["%s,%s,%d,%d," % (codes[i], format_strength(strengths[i]) if strengths is not None else "",
+                              is_shielded((side, i), active_consumables or []), i) for i in indexes]
+
+
+def client_fleet_consumables(side, active_consumables, indexes):
+    consumables = [{"code": consumable["-code"], "duration": tries,
+                    "originalDuration": int(consumable["consumable"].get("-duration", "0")), "id": target[1]}
+                   for consumable, target, tries in active_consumables or []
+                   if target and target[0] == side and target[1] in indexes and "-code" in consumable
+                   and consumable.get("consumable", {}).get("-givesAbility") != "shield"]  # shields: in the unit string
+    return consumables or None
+
+
+def research_upgrades(codes, indexes):
+    research = session['user_object']["userInfo"]["world"]["research"]
+    return {codes[i]: ",".join(research.get(codes[i])) for i in indexes if research.get(codes[i])} or None
+
+
+def unit_sources(player_fleet, codes, indexes):
+    """Where the client took each unit from: what hold_fleet_units recorded, else the client's own order (inventory
+    first, then the island; Fleet.modifyUnitInventory)."""
+    holds = session.get("fleet_holds", {}).get(player_fleet)
+    if holds:
+        return [holds["store"].get(str(i), FLEET_UNIT_IN_WORLD) for i in indexes]
+    inventory = dict(session['user_object']["userInfo"]["player"]["inventory"]["items"])
+    sources = []
+    for i in indexes:
+        if inventory.get(codes[i], 0) > 0:
+            inventory[codes[i]] -= 1
+            sources.append(FLEET_UNIT_IN_INVENTORY)
+        else:
+            sources.append(FLEET_UNIT_IN_WORLD)
+    return sources
+
+
+def hold_fleet_units(player_fleet, codes, strengths):
+    """Takes the fleet's live units out of the inventory or marks them busy on the island, like the client did when it
+    deployed the fleet, so a page load shows them greyed out instead of free. release_fleet_units undoes it."""
+    release_fleet_units(player_fleet)
+    inventory = session['user_object']["userInfo"]["player"]["inventory"]["items"]
+    objects = session['user_object']["userInfo"]["world"]["objects"]
+    holds = {"inventory": [], "objects": [], "store": {}}
+    sources = session.get("fleet_info", {}).get(player_fleet, {}).get("sources")
+    for i in alive_unit_indexes(codes, strengths):
+        from_world = sources is not None and i < len(sources) and sources[i] == FLEET_UNIT_IN_WORLD
+        if not from_world and inventory.get(codes[i], 0) > 0:
+            inventory[codes[i]] -= 1
+            holds["inventory"].append(codes[i])
+            holds["store"][str(i)] = FLEET_UNIT_IN_INVENTORY
+            continue
+        holds["store"][str(i)] = FLEET_UNIT_IN_WORLD
+        item = lookup_item_by_code(codes[i])
+        world_unit = next((o for o in objects if item and o.get("itemName") == item["-name"] and
+                           not (o.get("data") or {}).get("unit")), None)
+        if world_unit is not None:
+            world_unit["data"] = dict(world_unit.get("data") or {}, unit=WORLD_UNIT_IN_FLEET)
+            holds["objects"].append(world_unit["id"])
+    session.setdefault("fleet_holds", {})[player_fleet] = holds
+
+
+def release_fleet_units(player_fleet):
+    holds = session.get("fleet_holds", {}).pop(player_fleet, None)
+    if not holds:
+        return
+    inventory = session['user_object']["userInfo"]["player"]["inventory"]["items"]
+    for code in holds["inventory"]:
+        inventory[code] = inventory.get(code, 0) + 1
+    held = set(holds["objects"])
+    for world_object in session['user_object']["userInfo"]["world"]["objects"]:
+        if world_object.get("id") in held and isinstance(world_object.get("data"), dict):
+            world_object["data"].pop("unit", None)
+            if not world_object["data"]:
+                del world_object["data"]  # island objects have no "data" unless they hold something
+
+
+# Units killed in battle. The client deletes them when they die (Battle.killUnit: the unit leaves its fleet and isn't
+# given back to the inventory when the battle ends; WorldUnitManager.onUnitKilled destroys the unit on the island) but
+# tells the server nothing, so the server removes them from the save as they die. Otherwise a page load brings them back.
+
+FLEET_STATUS_QUEST = 1 << 0
+FLEET_STATUS_FREE = 1 << 7
+FLEET_STATUS_NOT_PLAYER_UNITS = FLEET_STATUS_QUEST | FLEET_STATUS_CAMPAIGN | FLEET_STATUS_FREE  # Fleet.modifyInventory
+
+
+def is_mega_unit(code):
+    item = lookup_item_by_code(code)
+    return item is not None and "mega" in item.get("unit", {}).get("-type", "").split(',')
+
+
+def fleet_uses_player_units(fleet_name):
+    """Whether the fleet's units are the player's own (taken from the inventory or the island), not a quest's units."""
+    info = session.get("fleet_info", {}).get(fleet_name) if fleet_name else None
+    if not info or info.get("status") is None:
+        return False
+    if info.get("uid") is not None and str(info["uid"]) != str(get_zid()):
+        return False
+    return not int(info["status"]) & FLEET_STATUS_NOT_PLAYER_UNITS
+
+
+def record_fleet_sources(fleet_name, units):
+    """Where the client took each unit from when it deployed the fleet (Fleet.modifyUnitInventory: the inventory first,
+    then the island), worked out while the save still has all of them."""
+    codes = [u.split(',')[0] for u in units]
+    session.setdefault("fleet_info", {}).setdefault(fleet_name, {})["sources"] = unit_sources(None, codes, range(len(codes)))
+
+
+def fleet_unit_source(fleet_name, codes, index):
+    info = session.setdefault("fleet_info", {}).setdefault(fleet_name, {})
+    if not info.get("sources") or len(info["sources"]) != len(codes):
+        record_fleet_sources(fleet_name, codes)
+    return info["sources"][index]
+
+
+def take_world_unit(code, object_ids=None):
+    """Removes one of the unit's objects from the island: one of object_ids (held for the battle) if given, else the
+    first one no other battle holds, as the client picks it (WorldUnitManager.holdUnit/destroyUnit)."""
+    item = lookup_item_by_code(code)
+    objects = session['user_object']["userInfo"]["world"]["objects"]
+    for i, world_object in enumerate(objects):
+        if item is not None and world_object.get("itemName") == item["-name"] and \
+                (world_object.get("id") in object_ids if object_ids is not None
+                 else not (world_object.get("data") or {}).get("unit")):
+            return objects.pop(i)
+    return None
+
+
+def remove_killed_player_units(strengths_before, strengths_after):
+    """After a battle turn: the player's units that died this turn leave the save (init_battle set g.friendly_fleet)."""
+    fleet_name = g.get("friendly_fleet")
+    killed = [i for i, (before, after) in enumerate(zip(strengths_before, strengths_after)) if before > 0 >= after]
+    if not killed or not fleet_uses_player_units(fleet_name) or fleet_name not in session["fleets"]:
+        return
+    codes = [u.split(',')[0] for u in session["fleets"][fleet_name]]
+    inventory = session['user_object']["userInfo"]["player"]["inventory"]["items"]
+    holds = session.get("fleet_holds", {}).get(fleet_name)
+    for i in killed:
+        code = codes[i]
+        if is_mega_unit(code):
+            continue  # mega units are kept as their template unit; not handled
+        lost = {"index": i, "code": code, "inventory": False, "object": None}
+        if holds and str(i) in holds["store"]:  # held since the battle was paused: the hold is used up
+            if holds["store"].pop(str(i)) == FLEET_UNIT_IN_INVENTORY:
+                if code in holds["inventory"]:
+                    holds["inventory"].remove(code)
+                    lost["inventory"] = True
+            else:
+                lost["object"] = take_world_unit(code, set(holds["objects"]))
+                if lost["object"] is not None:
+                    holds["objects"].remove(lost["object"]["id"])
+        elif fleet_unit_source(fleet_name, codes, i) == FLEET_UNIT_IN_INVENTORY and inventory.get(code, 0) > 0:
+            inventory[code] -= 1
+            lost["inventory"] = True
+        else:
+            lost["object"] = take_world_unit(code)
+        print("Player unit", i, code, "killed: removed from the",
+              "inventory" if lost["inventory"] else "island" if lost["object"] is not None else "save (not found)")
+        session.setdefault("lost_units", {}).setdefault(fleet_name, []).append(lost)
+
+
+def restore_lost_units(fleet_name):
+    """Survival's paid continue brings the units that died in the lost wave back."""
+    inventory = session['user_object']["userInfo"]["player"]["inventory"]["items"]
+    objects = session['user_object']["userInfo"]["world"]["objects"]
+    for lost in session.get("lost_units", {}).pop(fleet_name, []):
+        if lost["inventory"]:
+            inventory[lost["code"]] = inventory.get(lost["code"], 0) + 1
+        elif lost["object"] is not None and not any(o.get("id") == lost["object"]["id"] for o in objects):
+            world_unit = dict(lost["object"])
+            data = {k: v for k, v in (world_unit.pop("data", None) or {}).items() if k != "unit"}
+            if data:
+                world_unit["data"] = data
+            objects.append(world_unit)
+        print("Survival continue: unit", lost["index"], lost["code"], "restored")
+
+
+def set_campaign_map_flags(context, paused):
+    if not context.map_name:
+        return
+    campaign = session['user_object']['userInfo']['world']['campaign']
+    if context.map_name not in campaign['active']:
+        campaign['active'][context.map_name] = {"status": 0, "fleets": []}
+    active = campaign['active'][context.map_name]
+    if paused:
+        flags = MAP_IN_PROGRESS | MAP_PAUSED
+        if context.replaying and context.island is not None:
+            flags |= MAP_IN_REPLAY | (context.island << 8)
+        active["status"] = (active["status"] & MAP_ISLAND_BITS) | flags
+        active["fleets"] = [context.player_fleet, context.enemy_fleet]
+    else:
+        active["status"] = active["status"] & MAP_ISLAND_BITS
+        active["fleets"] = []
+
+
+def pause_current_battle():
+    """Stashes the live campaign/survival battle (pause button, another battle starting, or a page load)."""
+    context = current_battle_context()
+    if context is None or context.kind not in ("campaign", "survival"):
+        return None
+    if not context.player_fleet or not session["fleets"].get(context.player_fleet):
+        return None  # no units picked yet (e.g. a page load on the pre-battle screen): nothing to keep
+    friendly_strengths, baddie_strengths, active_consumables = session["battle"][:3]
+    player_units = list(session["fleets"].get(context.player_fleet) or [])
+    record = {
+        "battle": [friendly_strengths, baddie_strengths, list(active_consumables or []) if active_consumables is not None else None, context],
+        "player_units": player_units,
+        "enemy_fleet": session["fleets"].get(context.enemy_fleet),
+        "allies": session["fleets"].get("ally_" + context.player_fleet),
+        "info": session.get("fleet_info", {}).get(context.player_fleet, {}),
+    }
+    session.setdefault("paused_battles", {})[context.player_fleet] = record
+    session["battle"] = None
+    hold_fleet_units(context.player_fleet, [u.split(',')[0] for u in player_units], friendly_strengths)
+    if context.kind == "campaign":
+        set_campaign_map_flags(context, paused=True)
+    print("Paused", context.kind, "battle", context.player_fleet, "vs", context.enemy_fleet, friendly_strengths, baddie_strengths)
+    return record
+
+
+def resume_paused_battle(player_fleet):
+    record = session.get("paused_battles", {}).pop(player_fleet, None)
+    if record is None:
+        return None
+    pause_current_battle()
+    friendly_strengths, baddie_strengths, active_consumables, context = record["battle"]
+    session["battle"] = (friendly_strengths, baddie_strengths, active_consumables, context)
+    session["fleets"][context.player_fleet] = record["player_units"]
+    if record["enemy_fleet"] is not None:
+        session["fleets"][context.enemy_fleet] = record["enemy_fleet"]
+    if record["allies"] is not None:
+        session["fleets"]["ally_" + context.player_fleet] = record["allies"]
+    if record["info"]:
+        session.setdefault("fleet_info", {})[context.player_fleet] = record["info"]
+    print("Resumed", context.kind, "battle", context.player_fleet, "vs", context.enemy_fleet, friendly_strengths, baddie_strengths)
+    return record
+
+
+def activate_battle_for(params):
+    """Before a battle request: if it names a fleet of a paused battle, that battle continues (the client resumes without
+    asking the server)."""
+    names = [params.get(k) for k in ("fleet", "target", "name") if isinstance(params.get(k), str)]
+    context = current_battle_context()
+    if context is not None and any(n in (context.player_fleet, context.enemy_fleet) for n in names if n != "FleetName"):
+        return
+    # "FleetName" (a power-up on the enemy) only points at survival while the registered FleetName fleet is its wave
+    survival_enemy = context is None and (session["fleets"].get("FleetName") or {}).get("status") == 4096
+    for player_fleet, record in list(session.get("paused_battles", {}).items()):
+        paused_context = record["battle"][3]
+        if any(n in (paused_context.player_fleet, paused_context.enemy_fleet) for n in names if n != "FleetName") or \
+                (survival_enemy and paused_context.kind == "survival" and "FleetName" in names):
+            resume_paused_battle(player_fleet)
+            return
+
+
+def finish_battle(context, continuable=False):
+    """The battle is over (won, lost, retreated, cancelled): its units are free again. A continuable battle (a lost
+    survival wave) keeps its fleet info and killed units for continueGame (restore_lost_units)."""
+    if context is None:
+        return
+    if context.player_fleet:
+        release_fleet_units(context.player_fleet)
+        session.get("paused_battles", {}).pop(context.player_fleet, None)
+        if not continuable:
+            session.get("fleet_info", {}).pop(context.player_fleet, None)
+            session.get("lost_units", {}).pop(context.player_fleet, None)
+    if context.kind == "campaign":
+        set_campaign_map_flags(context, paused=False)
+
+
+def remember_fleet_info(name, fleet):
+    info = session.setdefault("fleet_info", {}).setdefault(name, {})
+    for key in ("type", "status", "uid"):
+        if fleet.get(key) is not None:
+            info[key] = fleet[key]
+
+
+def client_player_fleet(name, units, strengths, active_consumables, status, battle_target=None, allies=None,
+                        used_allies=(), fleet_type=None):
+    codes = [u.split(',')[0] for u in units]
+    indexes = alive_unit_indexes(codes, strengths)
+    return {
+        "type": fleet_type or (lookup_item_by_code(codes[0])["-subtype"] if codes else "army"),
+        "uid": str(get_zid()),
+        "name": name,
+        "status": status,
+        "target": "",
+        "consumables": client_fleet_consumables("ally", active_consumables, indexes),
+        "inventory": [],
+        "playerLevel": session['user_object']["userInfo"]["player"]["level"],
+        "specialBits": None,
+        "lost": None,
+        "lastUnitLost": None,
+        "lastIndexLost": None,
+        "allies": [{"uid": uid, "s": 1 if uid in used_allies else 0} for uid in allies] if allies else None,
+        "battleTarget": battle_target,
+        "battleTimestamp": None,
+        "ransomRandom": None,
+        "ransomResource": None,
+        "ransomAmount": None,
+        "units": client_unit_strings(codes, strengths, "ally", active_consumables, indexes),
+        "store": unit_sources(name, codes, indexes),
+        "fleets": [],
+        "upgrades": research_upgrades(codes, indexes),
+        "hp": None,
+        "invader": False
+    }
+
+
+def client_campaign_fleets(record):
+    """The paused battle's two fleets as the client keeps them in world.fleets (Fleet.as constructor), shaped like the
+    fleets the client makes itself for a campaign battle (StrategicIslandDataComponent.startIslandCampaign)."""
+    friendly_strengths, baddie_strengths, active_consumables, context = record["battle"]
+    info = record.get("info") or {}
+    player = client_player_fleet(context.player_fleet, record["player_units"], friendly_strengths, active_consumables,
+                                 info.get("status", FLEET_STATUS_DEPLOYED | FLEET_STATUS_IN_COMBAT | FLEET_STATUS_IS_ATTACKING),
+                                 allies=record.get("allies"), used_allies=info.get("used_allies", []),
+                                 fleet_type=info.get("type"))
+    player.update(inventory=None)  # keeps "upgrades": the client's damage needs the research upgrades
+    codes = campaign_enemy_codes(record["enemy_fleet"])
+    indexes = alive_unit_indexes(codes, baddie_strengths)
+    enemy = client_player_fleet(context.enemy_fleet, [], None, None, FLEET_STATUS_CAMPAIGN)
+    enemy.update(type=lookup_item_by_code(codes[0])["-subtype"] if codes else player["type"], inventory=None, upgrades=None,
+                 consumables=client_fleet_consumables("enemy", active_consumables, indexes),
+                 units=client_unit_strings(codes, baddie_strengths, "enemy", active_consumables, indexes),
+                 store=[FLEET_UNIT_IN_WORLD] * len(indexes))
+    return [player, enemy]
+
+
+def rename_paused_fleets():
+    """A page load restarts the client's fleet numbering, so paused fleets get numbers it won't reach (kept over later
+    page loads; a campaign battle's enemy fleet is the next number, like on the client)."""
+    paused = session.get("paused_battles", {})
+    holds = session.setdefault("fleet_holds", {})
+    old_holds = {name: holds.pop(name) for name in list(paused) if name in holds}
+    lost_units = session.setdefault("lost_units", {})
+    old_lost = {name: lost_units.pop(name) for name in list(paused) if name in lost_units}
+    used = set()
+    for name in paused:
+        number = fleet_number(name)
+        if number is not None and number >= PAUSED_FLEET_NUMBER:
+            used.update((number, number + 1))
+    next_number = PAUSED_FLEET_NUMBER
+    survival = session.get("survival")
+    renamed = {}
+    for player_fleet, record in sorted(paused.items()):
+        context = record["battle"][3]
+        number = fleet_number(player_fleet)
+        if number is None or number < PAUSED_FLEET_NUMBER:
+            while next_number in used or next_number + 1 in used:
+                next_number += 2
+            number = next_number
+            used.update((number, number + 1))
+        new_player = "fleet%d_%s" % (number, get_zid())
+        context.player_fleet = new_player
+        if context.kind == "campaign":
+            context.enemy_fleet = "fleet%d_%s" % (number + 1, get_zid())
+            set_campaign_map_flags(context, paused=True)
+        if player_fleet in old_holds:
+            holds[new_player] = old_holds[player_fleet]
+        if player_fleet in old_lost:
+            lost_units[new_player] = old_lost[player_fleet]
+        if survival and survival.get("player_fleet") == player_fleet:
+            survival["player_fleet"] = new_player
+        renamed[new_player] = record
+    session["paused_battles"] = renamed
+
+
+def prepare_paused_battles_for_page_load(user):
+    """user_response: keeps unfinished battles over the page load and gives the client back their fleets."""
+    survival = session.get("survival")
+    if survival and survival.get("wave_won") and survival.get("player_fleet") in session.get("fleets", {}) and not has_battle():
+        start_survival_wave(survival, *next_survival_wave(survival))  # page load between two waves: continue with the next
+    pause_current_battle()
+    for record in list(session.get("paused_battles", {}).values()):
+        if not record.get("player_units"):  # stashed without units by an older version: the client can't load it
+            finish_battle(record["battle"][3])
+    rename_paused_fleets()
+    paused = session.get("paused_battles", {})
+    paused_maps = {record["battle"][3].map_name for record in paused.values() if record["battle"][3].kind == "campaign"}
+    for map_name, active in user['userInfo']['world']['campaign']['active'].items():
+        if map_name not in paused_maps and active["status"] & ~MAP_ISLAND_BITS:
+            set_campaign_map_flags(BattleContext(map_name=map_name), paused=False)  # flags of a battle that is gone
+    for player_fleet in list(session.get("fleet_holds", {})):
+        if player_fleet not in paused:
+            release_fleet_units(player_fleet)  # units of a battle that is gone
+    session["fleet_info"] = {name: record.get("info") or {} for name, record in paused.items()}
+    # units killed before the page load stay dead (a lost survival wave that is continued brings back its own)
+    session["lost_units"] = {name: lost for name, lost in session.get("lost_units", {}).items() if name in paused}
+    # The client marks an ally "in battle" (time 0) when it's picked for a battle (PlayerAllies.addAlly). A resumed battle
+    # skips that, and without alliesUsed its ally list stays null: winning the battle then throws in startAllyTimer and
+    # the client hangs before the victory popup.
+    allies = [uid for record in paused.values() for uid in (record.get("allies") or [])]
+    user['userInfo']['player']['alliesUsed'] = [{"uid": uid, "time": 0} for uid in dict.fromkeys(allies)] or None
+    user['userInfo']['world']['fleets'] = [fleet for record in paused.values() if record["battle"][3].kind == "campaign"
+                                           for fleet in client_campaign_fleets(record)]
+
+
+def survival_enemy_fleet(wave_index, units=None):
+    wave = lookup_wave(SURVIVAL_SET, wave_index)
+    return {
+        "type": wave["-unitType"],
+        "uid": 1,
+        "name": "FleetName",
+        "status": 4096,  # survival enemy
+        "target": "",
+        "consumables": [],
+        "inventory": [],
+        "playerLevel": wave_index,
+        "specialBits": None,
+        "lost": None,
+        "lastUnitLost": None,
+        "lastIndexLost": None,
+        "allies": None,
+        "battleTarget": None,
+        "battleTimestamp": None,
+        "ransomRandom": None,
+        "ransomResource": None,
+        "ransomAmount": None,
+        "units": units if units is not None else encode_unit_strings(decode_unit_count_list(wave['fleet'])),
+        "store": [0],
+        "fleets": [],
+        "upgrades": None,
+        "hp": None,
+        "invader": True
+    }
+
+
+def survival_last_wave():
+    [wave_set] = [e for e in game_settings['settings']['survivalModeSets']['set'] if e.get('-name') == SURVIVAL_SET]
+    return max(int(w['-index']) for w in wave_set['wave'])
+
+
+def survival_context(player_fleet):
+    return BattleContext(kind="survival", player_fleet=player_fleet, enemy_fleet="FleetName")
+
+
+def survival_response(state, survival, enemy_fleet=None, player_fleet=None):
+    storage = {"curSet": survival["set"], "curWave": survival["wave"], "curLoop": 0,
+               "curPlayerFleet": player_fleet if state == 3 else None,
+               "curEnemyFleet": enemy_fleet if state == 3 else None, "lastPlayedTime": 0,
+               "rewardRefreshCount": 0, "rewards": {}, "rewardChanged": False}
+    data = {"state": state, "storage": storage}
+    if enemy_fleet is not None:
+        data["enemyWaveFleet"] = enemy_fleet
+    if player_fleet is not None:
+        data["playerFleet"] = player_fleet
+    return {"errorType": 0, "userId": 1, "metadata": {"newPVE": 0}, "data": data}
+
+
+def survival_player_fleet(survival, strengths, active_consumables):
+    name = survival["player_fleet"]
+    info = session.get("fleet_info", {}).get(name, {})
+    return client_player_fleet(name, session["fleets"][name], strengths, active_consumables,
+                               info.get("status", FLEET_STATUS_SURVIVAL_PLAYER), fleet_type=info.get("type"))
+
+
+def next_survival_wave(survival):
+    """After a won wave: the player's units as the last wave left them (and ally effects like shields)."""
+    last_battle = session.get("last_battle")
+    friendly_strengths = list(last_battle[0]) if last_battle and last_battle[0] is not None else None
+    ally_consumables = [c for c in (last_battle[2] or []) if c[1] and c[1][0] == "ally"] if last_battle else []
+    survival["wave"] += 1
+    print("Survival: next wave", survival["wave"])
+    return friendly_strengths, ally_consumables
+
+
+def start_survival_wave(survival, friendly_strengths, active_consumables):
+    """Next wave (or the lost wave again): the player fleet as it is now, a fresh enemy wave (LOAD_SURVIVAL_IN_PROGRESS)."""
+    survival.update(wave_won=False, lost=False, wave_start=friendly_strengths)
+    session.get("lost_units", {}).pop(survival["player_fleet"], None)  # units killed in earlier waves stay dead
+    enemy_fleet = survival_enemy_fleet(survival["wave"])
+    register_fleetname_fleet(enemy_fleet)
+    pause_current_battle()
+    session["battle"] = (friendly_strengths, None, active_consumables if friendly_strengths is not None else None,
+                         survival_context(survival["player_fleet"]))
+    player_fleet = survival_player_fleet(survival, friendly_strengths, active_consumables)
+    return survival_response(3, survival, enemy_fleet, player_fleet)
+
+
+def load_survival_mode(param):
+    survival = session.get("survival")
+    in_progress = bool(survival and survival.get("player_fleet") and survival["player_fleet"] in session["fleets"] or
+                       survival and survival.get("player_fleet") in session.get("paused_battles", {}))
+
+    if "playerFleet" in param:  # units picked for the first wave
+        if survival is None:
+            survival = session["survival"] = {"set": SURVIVAL_SET, "wave": 1}
+        name = param["playerFleetName"]
+        pause_current_battle()
+        session["fleets"][name] = param["playerFleet"]["units"]
+        remember_fleet_info(name, param["playerFleet"])
+        record_fleet_sources(name, param["playerFleet"]["units"])
+        session.get("lost_units", {}).pop(name, None)
+        survival.update(player_fleet=name, lost=False, wave_won=False, wave_start=None)
+        session["battle"] = (None, None, None, survival_context(name))
+        return survival_response(1, survival)
+
+    if param.get("continueGame") and survival and survival.get("player_fleet") in session["fleets"]:
+        print("Survival: lost wave", survival["wave"], "continued")  # units as they were when the wave started
+        restore_lost_units(survival["player_fleet"])
+        return start_survival_wave(survival, survival.get("wave_start"), [])
+
+    if param.get("set") is None and survival and survival.get("wave_won") and survival.get("player_fleet") in session["fleets"]:
+        return start_survival_wave(survival, *next_survival_wave(survival))
+
+    # the Survival Mode screen: continue the paused game, or start a new one
+    pause_current_battle()
+    if in_progress and not survival.get("lost"):
+        record = resume_paused_battle(survival["player_fleet"])
+        if record is not None:
+            friendly_strengths, baddie_strengths, active_consumables, context = session["battle"]
+            enemy_fleet = record["enemy_fleet"] or survival_enemy_fleet(survival["wave"])
+            register_fleetname_fleet(enemy_fleet)
+            codes = [u.split(',')[0] for u in enemy_fleet["units"]]
+            indexes = alive_unit_indexes(codes, baddie_strengths)
+            client_enemy_fleet = dict(enemy_fleet,
+                                      units=client_unit_strings(codes, baddie_strengths, "enemy", active_consumables, indexes),
+                                      consumables=client_fleet_consumables("enemy", active_consumables, indexes))
+            print("Survival: paused wave", survival["wave"], "continued")
+            return survival_response(3, survival, client_enemy_fleet,
+                                     survival_player_fleet(survival, friendly_strengths, active_consumables))
+
+    if survival and survival.get("player_fleet"):
+        finish_battle(survival_context(survival["player_fleet"]))
+        session.get("lost_units", {}).pop(survival["player_fleet"], None)
+    survival = session["survival"] = {"set": SURVIVAL_SET, "wave": 1, "player_fleet": None}
+    enemy_fleet = survival_enemy_fleet(1)
+    register_fleetname_fleet(enemy_fleet)
+    session["last_battle"] = None
+    return survival_response(2, survival, enemy_fleet)

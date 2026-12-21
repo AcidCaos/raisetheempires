@@ -7,6 +7,7 @@ from flask import Flask, session, request
 from pyamf import remoting
 
 empires_server = __import__('empires-server')
+import battle_engine
 import quest_engine
 from pathlib import Path
 
@@ -16,8 +17,13 @@ app.secret_key = 'test'
 TEST_DIR = Path(__file__).parent
 
 
+def minimal_user_object():
+    return {"userInfo": {"player": {"inventory": {"items": {}}}, "world": {"objects": []}}}
+
+
 def test_add_fleet():
     with app.test_request_context():
+        session["user_object"] = minimal_user_object()
         session["fleets"] = {}
         empires_server.add_fleet_response(
             {'status': 104, 'allies': ['123'], 'name': 'fleet14_3398563345700246', 'type': 'air',
@@ -420,6 +426,7 @@ def test_post_gateway(monkeypatch):
 
 
     with app.test_request_context():
+        session["user_object"] = minimal_user_object()
         session["fleets"] = {}
 
         envelope = remoting.Envelope(3);
@@ -489,6 +496,7 @@ def test_post_gateway_ruffle(monkeypatch):
     monkeypatch.setattr(empires_server, "report_other_log", report_other_log_mock)
 
     with app.test_request_context():
+        session["user_object"] = minimal_user_object()
         session["fleets"] = {}
 
         # Ruffle sends AMF0 with ECMA arrays where Flash Player sent AMF3 arrays
@@ -511,3 +519,20 @@ def test_post_gateway_ruffle(monkeypatch):
 
 # pytest.main(['-rPA'])
 #pytest.main(['-rPA', '-vv'])
+
+
+def test_add_fleet_moves_campaign_enemy_fleet_to_the_client_name():
+    with app.test_request_context():
+        session.sid = "0"
+        zid = battle_engine.get_zid()
+        session["user_object"] = minimal_user_object()
+        session["fleets"] = {"fleet25_%s" % zid: {'-U58': '1'}}
+        session["battle"] = (None, None, None, battle_engine.BattleContext(map_name="C037", island=2, kind="campaign",
+                                                                          enemy_fleet="fleet25_%s" % zid))
+        # one more fleet on the client (a survival game) than the server guessed: the client names them 25 and 26
+        empires_server.add_fleet_response({"name": "fleet25_%s" % zid, "units": ["UB96,300,0,0,0"], "type": "air",
+                                           "status": 104})
+
+        assert (session["battle"][3].player_fleet, session["battle"][3].enemy_fleet) == ("fleet25_%s" % zid, "fleet26_%s" % zid)
+        assert session["fleets"]["fleet26_%s" % zid] == {'-U58': '1'}
+        assert session["fleets"]["fleet25_%s" % zid] == ["UB96,300,0,0,0"]

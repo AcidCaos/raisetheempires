@@ -46,7 +46,9 @@ import mod_engine
 from battle_engine import battle_complete_response, spawn_fleet, next_campaign_response, assign_consumable_response, \
     get_active_island_by_map, set_active_island_by_map, format_player_fleet, \
     cancel_unstarted_invasions, register_fleetname_fleet, get_last_fleet_name, is_shielded, decode_unit_count_list, \
-    encode_unit_strings, get_survival_player_fleet, encode_unit_string, BattleContext, StaleBattleReference
+    encode_unit_strings, encode_unit_string, BattleContext, StaleBattleReference, pause_current_battle, \
+    resume_paused_battle, finish_battle, current_battle_context, remember_fleet_info, release_fleet_units, record_fleet_sources, \
+    prepare_paused_battles_for_page_load, load_survival_mode, fleet_number
 from game_settings import get_zid, initial_island, random_image, randomReward, get_sessions_id, unlock_expansion, \
     lookup_wave, lookup_crew_template
 import threading #, webbrowaser
@@ -67,8 +69,8 @@ except ImportError as error:
 
 # import logging.config
 
-version = "0.08a.2026_11_03"
-release_date = 'Tuesday, 3 November 2026'
+version = "0.08a.2026_12_20"
+release_date = 'Sunday, 20 December 2026'
 
 COMPRESS_MIMETYPES = ['text/html', 'text/css', 'text/xml', 'application/json', 'application/javascript',
                       'application/x-amf']
@@ -1002,7 +1004,7 @@ def post_gateway():
         elif reqq.functionName == 'PVPService.setEspionageHQData':
             resps.append(dummy_response())
         elif reqq.functionName == 'WorldService.exitBattle':
-            resps.append(exit_battle_response())
+            resps.append(exit_battle_response(reqq.params[0] if reqq.params else {}))
         elif reqq.functionName == 'WorldService.expireAQuest':
             resps.append(dummy_response())
         elif reqq.functionName == 'PVPService.getFightList':
@@ -1573,6 +1575,7 @@ def user_response():
 
     replenish_energy()
 
+    prepare_paused_battles_for_page_load(user)  # paused battles (and their fleets) survive the page load
     session["battle"] = None
     session["fleets"] = {}
     session['population'] = lookup_yield()
@@ -2297,6 +2300,9 @@ def pillage_response(params):
 
 def generic_string_response(param):
     meta = {"newPVE": 0}
+    if param == "ExitBattle":
+        # the client sends this after every battle, but only a paused battle (pause button) still has its state here
+        pause_current_battle()
     handle_quest_progress(meta, all_lambda(progress_action("genericString"),
                                            progress_parameter_equals("_string", str(param))))
 
@@ -2468,9 +2474,31 @@ def add_fleet_response(param):
     add_fleet_response = {"errorType": 0, "userId": 1, "metadata": meta,
                           "data": []}
 
-    session["fleets"][param['name']] = param['units']
+    name = param['name']
+    expected_enemy_fleet = next_fleet_name(name)  # the client names the island's fleet right after the player's
+    for player_fleet, record in list(session.get("paused_battles", {}).items()):
+        context = record["battle"][3]
+        if player_fleet == name or (context.kind == "campaign" and context.enemy_fleet == expected_enemy_fleet):
+            resume_paused_battle(player_fleet)  # continuing a battle that was paused before its units were picked
+            break
+    context = current_battle_context()
+    if context is not None and context.kind == "campaign" and context.enemy_fleet and context.player_fleet != name \
+            and session["battle"][0] is None:  # the units of a campaign battle that hasn't started yet
+        if context.player_fleet:
+            release_fleet_units(context.player_fleet)
+        if context.enemy_fleet != expected_enemy_fleet and context.enemy_fleet in session["fleets"]:
+            print("Campaign enemy fleet", context.enemy_fleet, "is", expected_enemy_fleet, "on the client")
+            session["fleets"][expected_enemy_fleet] = session["fleets"][context.enemy_fleet]
+            session["fleets"][context.enemy_fleet] = None
+            context.enemy_fleet = expected_enemy_fleet
+        context.player_fleet = name
+    session["fleets"][name] = param['units']
     if "allies" in param:
-        session["fleets"]["ally_" + param['name']] = param['allies']
+        session["fleets"]["ally_" + name] = param['allies']
+    remember_fleet_info(name, param)
+    if not (session.get("fleet_holds", {}).get(name) or {}).get("store"):  # a resumed battle's units are held already
+        record_fleet_sources(name, param['units'])
+        session.get("lost_units", {}).pop(name, None)
     print("Player fleet:", param['units'])
     return add_fleet_response
 
@@ -2673,10 +2701,24 @@ def crew_request_response(params):
     return crew_request_response
 
 
-def exit_battle_response():
+def next_fleet_name(name):
+    number = fleet_number(name)
+    return None if number is None else "fleet%d%s" % (number + 1, name[name.index('_'):])
+
+
+def exit_battle_response(param=None):
+    param = param or {}
     exit_battle_response = {"errorType": 0, "userId": 1, "metadata": {"newPVE": 0},
                       "data": []}
 
+    context = current_battle_context()
+    if param.get("fleet") in session.get("paused_battles", {}) and (context is None or context.player_fleet != param.get("fleet")):
+        context = resume_paused_battle(param["fleet"])["battle"][3]
+    if context is not None and context.kind == "campaign":
+        finish_battle(context)
+    elif context is not None and context.kind == "survival" and (param.get("retreat") or param.get("cancel")):
+        finish_battle(context)
+        session["survival"] = None
     #session["last_battle"] = session["battle"]
     session["battle"] = None
 
@@ -2684,105 +2726,7 @@ def exit_battle_response():
 
 
 def load_survival_mode_response(param):
-    wave_index = session["fleets"]["FleetName"]["playerLevel"] + 1 if is_continued_survival(param) else 1
-    if param.get("continueGame") or "playerFleet" in param or (not is_new_wave_survival(param) and is_resume_survival()):
-        wave_index = wave_index - 1
-    wave = lookup_wave("set3", wave_index)
-
-    if "playerFleet" not in param and not is_new_wave_survival(param) and is_resume_survival():
-        unit_codes = decode_unit_count_list(wave['fleet'])
-        #baddies = [encode_unit_string(code, hp=hp) for code, hp in zip(unit_codes, session["battle"][1]) if hp > 0]
-        baddies = encode_unit_strings(decode_unit_count_list(wave['fleet']))
-    else:
-        baddies = encode_unit_strings(decode_unit_count_list(wave['fleet']))
-
-    fleet = {
-        "type": wave["-unitType"],
-        "uid": 1,
-        "name": "FleetName",
-        "status": 4096, #survival enemy
-        "target": "",
-        "consumables": [],
-        "inventory": [],
-        "playerLevel": wave_index,
-        "specialBits": None,
-        "lost": None,
-        "lastUnitLost": None,
-        "lastIndexLost": None,
-        "allies": None,
-        "battleTarget": None,
-        "battleTimestamp": None,
-        "ransomRandom": None,
-        "ransomResource": None,
-        "ransomAmount": None,
-        "units": baddies,
-        "store": [0],  # [0, 0, 0],
-        "fleets": [],
-        "upgrades": None,
-        "hp": None,
-        "invader": True
-    }
-
-    if "playerFleet" in param:
-        load_survival_mode_resp = {"errorType": 0, "userId": 1, "metadata": {"newPVE": 0},
-                                   "data": {'state': 1, 'storage': {"curSet": "set3", "curWave": wave_index, "curLoop": 0,
-                                                                    "curPlayerFleet": None,
-                                                                    "curEnemyFleet": None, "lastPlayedTime": 0,
-                                                                    "rewardRefreshCount": 0, "rewards": {},
-                                                                    "rewardChanged": False}}}
-        session["fleets"][param['playerFleetName']] = param["playerFleet"]["units"]
-    elif is_new_wave_survival(param):
-        # load_survival_mode_resp = {"errorType": 0, "userId": 1, "metadata": {"newPVE": 0},
-        #                            "data": {}}
-        load_survival_mode_resp = {"errorType": 0, "userId": 1, "metadata": {"newPVE": 0},
-                                   "data": {'state': 3, 'storage': {"curSet": "set3", "curWave": wave_index, "curLoop": 0,
-                                                                    "curPlayerFleet": get_survival_player_fleet(),
-                                                                    "curEnemyFleet": fleet, "lastPlayedTime": 0,
-                                                                    "rewardRefreshCount": 0, "rewards": {},
-                                                                    "rewardChanged": False}, "enemyWaveFleet": fleet, "playerFleet":get_survival_player_fleet()}}
-        session["battle"] = session["last_battle"]
-        session["battle"] = ([e for e in session["battle"][0] if e != 0], None, session["battle"][2], session["battle"][3])
-        register_fleetname_fleet(fleet)
-    elif is_resume_survival():
-        print("resume paused survival")
-        # load_survival_mode_resp = {"errorType": 0, "userId": 1, "metadata": {"newPVE": 0},
-        #                            "data": {}}
-        load_survival_mode_resp = {"errorType": 0, "userId": 1, "metadata": {"newPVE": 0},
-                                   "data": {'state': 3,
-                                            'storage': {"curSet": "set3", "curWave": wave_index, "curLoop": 0,
-                                                        "curPlayerFleet": get_survival_player_fleet(),
-                                                        "curEnemyFleet": fleet, "lastPlayedTime": 0,
-                                                        "rewardRefreshCount": 0, "rewards": {},
-                                                        "rewardChanged": False}, "enemyWaveFleet": fleet,
-                                            "playerFleet": get_survival_player_fleet()}}
-        #session["battle"] = session["last_battle"]  # paused # current battle is still in battle  WorldService.exitBattle isn't called on pause only genericString with ExitBattle
-        # session["battle"] = ([e for e in session["battle"][0] if e != 0], None, session["battle"][2])
-        register_fleetname_fleet(fleet)
-    else:
-        load_survival_mode_resp = {"errorType": 0, "userId": 1, "metadata": {"newPVE": 0},
-                                   "data": {'state': 2, 'storage': {"curSet": "set3", "curWave": wave_index, "curLoop": 0,
-                                                                    "curPlayerFleet": None,
-                                                                    "curEnemyFleet": None, "lastPlayedTime": 0,
-                                                                    "rewardRefreshCount": 0, "rewards": {},
-                                                                    "rewardChanged": False}, "enemyWaveFleet": fleet}}
-        register_fleetname_fleet(fleet)
-        session["last_battle"] = None
-    return load_survival_mode_resp
-
-
-def is_continued_survival(param):
-    return "FleetName" in session["fleets"] and \
-           session["fleets"]["FleetName"]["status"] == 4096 and \
-           (param["set"] is None or is_resume_survival())
-
-
-def is_new_wave_survival(param):
-    return param["set"] is None and not param.get("continueGame")
-
-
-def is_resume_survival():
-    return session.get("last_battle") and "FleetName" in session["fleets"] and session["fleets"]["FleetName"][
-        "status"] == 4096
+    return load_survival_mode(param)
 
 
 # def unit_encode
@@ -2853,6 +2797,9 @@ def enc_hook(obj):
             "map_name": obj.map_name,
             "island": obj.island,
             "replaying": obj.replaying,
+            "kind": obj.kind,
+            "player_fleet": obj.player_fleet,
+            "enemy_fleet": obj.enemy_fleet,
         }
     raise TypeError
 
@@ -2862,6 +2809,9 @@ def decode_objects(obj):
             map_name=obj.get("map_name"),
             island=obj.get("island"),
             replaying=obj.get("replaying", False),
+            kind=obj.get("kind"),
+            player_fleet=obj.get("player_fleet"),
+            enemy_fleet=obj.get("enemy_fleet"),
         )
 
     if isinstance(obj, list):
