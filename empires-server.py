@@ -48,7 +48,8 @@ from battle_engine import battle_complete_response, spawn_fleet, next_campaign_r
     cancel_unstarted_invasions, register_fleetname_fleet, get_last_fleet_name, is_shielded, decode_unit_count_list, \
     encode_unit_strings, encode_unit_string, BattleContext, StaleBattleReference, pause_current_battle, \
     resume_paused_battle, finish_battle, current_battle_context, remember_fleet_info, release_fleet_units, record_fleet_sources, \
-    prepare_paused_battles_for_page_load, load_survival_mode, fleet_number
+    prepare_paused_battles_for_page_load, load_survival_mode, fleet_number, \
+    COMBAT_DAMAGE_VARIANT
 from game_settings import get_zid, initial_island, random_image, randomReward, get_sessions_id, unlock_expansion, \
     lookup_wave, lookup_crew_template
 import threading #, webbrowaser
@@ -1465,7 +1466,7 @@ def init_user():
         "DEATHMATCH_DURATION": None,
         "clansInfo": None,
         "immunityTimeVariant": 0,
-        "experiments": {"empire_combataicancritical": 2, "empire_decorations_master": 2, "empire_doober_pickup": 3,
+        "experiments": {"empire_combataicancritical": 2, "empire_combat_damage": COMBAT_DAMAGE_VARIANT, "empire_decorations_master": 2, "empire_doober_pickup": 3,
                         "empires_consumable_2": 3, "empire_research_shield_upgrade": 2, "empires_support_units": 5,
                         "empire_buildable_zrig_master": 3, "empire_request2_master": 2, "empire_mfs_uili": 4,
                         "empire_survivalmode3_master": 3, "empire_survivalMode_master": 2,
@@ -1586,6 +1587,7 @@ def user_response():
     # session['user_object']["experiments"]["empire_store_sorting_rev_enhanced"] = 0
     # session['user_object']["experiments"]["empires_shop_improvements"] = 0
     session['user_object']["experiments"]["empire_combataicancritical"] = 2
+    session['user_object']["experiments"]["empire_combat_damage"] = COMBAT_DAMAGE_VARIANT  # tier-based damage
     unlock_expansion(156)
     unlock_expansion(157)
     unlock_expansion(181)

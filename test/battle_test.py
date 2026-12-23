@@ -805,3 +805,30 @@ def test_page_load_on_the_pre_battle_screen_keeps_no_battle():
         assert session["paused_battles"] == {}
         assert session['user_object']["userInfo"]["world"]["fleets"] == []
         assert session['user_object']["userInfo"]["world"]["campaign"]["active"]["C037"]["fleets"] == []
+
+
+def test_combat_damage_base_follows_unit_tiers():
+    with app.test_request_context():
+        setup_session()
+        nimitzern, vintage_bomber = battle_engine.lookup_item_by_code("UM71"), battle_engine.lookup_item_by_code("U72")
+        assert (battle_engine.get_unit_tier(nimitzern), battle_engine.get_unit_tier(vintage_bomber)) == (8, 1)
+
+        session['user_object']["experiments"] = {}  # variant 0: tiers don't matter
+        assert battle_engine.get_combat_damage_base(nimitzern, vintage_bomber) == 25
+        assert battle_engine.get_combat_damage_base(vintage_bomber, nimitzern) == 25
+
+        session['user_object']["experiments"] = {"empire_combat_damage": battle_engine.COMBAT_DAMAGE_VARIANT}
+        assert battle_engine.get_combat_damage_base(nimitzern, vintage_bomber) == 25 + 7 * 5
+        assert battle_engine.get_combat_damage_base(vintage_bomber, nimitzern) == 10  # 25 - 7 * 5, at least 10
+        assert battle_engine.get_combat_damage_base(nimitzern, nimitzern) == 25
+
+
+
+def test_same_tier_units_deal_the_same_damage_both_ways():
+    with app.test_request_context():
+        setup_session()
+        session['user_object']["experiments"] = {"empire_combat_damage": battle_engine.COMBAT_DAMAGE_VARIANT}
+        cadets, vintage_bomber = battle_engine.lookup_item_by_code("U01"), battle_engine.lookup_item_by_code("U72")
+        assert (battle_engine.get_unit_tier(cadets), battle_engine.get_unit_tier(vintage_bomber)) == (1, 1)
+        assert battle_engine.get_combat_damage_base(cadets, vintage_bomber) == 25
+        assert battle_engine.get_combat_damage_base(vintage_bomber, cadets) == 25

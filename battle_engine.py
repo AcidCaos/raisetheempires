@@ -65,7 +65,8 @@ def battle_complete_response(params):
 
         hit = roll >= direct
 
-        base_damage = 25 # TODO tier difference & increments
+        base_damage = get_combat_damage_base(friendlies[player_unit_id], baddies[enemy_unit_id]) if player_turn \
+            else get_combat_damage_base(baddies[enemy_unit_id], friendlies[player_unit_id])
 
         if player_turn:
             damage = base_damage * (3 * friendly_max_strength + baddie_strength) / (3 * baddie_strength + friendly_max_strength)
@@ -1047,6 +1048,34 @@ def assign_consumable_response(params):
     assign_consumable_response = {"errorType": 0, "userId": 1, "metadata": meta,
                           "data": []}
     return assign_consumable_response
+
+
+COMBAT_DAMAGE_VARIANT = 2  # experiment "empire_combat_damage": +5 base damage per tier of difference, minimum base 10
+
+
+def get_unit_tier(unit):
+    return int(unit.get("unit", {}).get("-tier", "1"))  # UnitItem.tier
+
+
+def get_combat_damage_value(name, default):
+    """GameSettingsInit.getCombatDamageValue: settings combatDamage hold one value per variant of the
+    "empire_combat_damage" experiment, the variant the client got in its experiments."""
+    values = game_settings['settings'].get('combatDamage', {}).get('-' + name)
+    variant = session['user_object'].get("experiments", {}).get("empire_combat_damage", 0)
+    if not values:
+        return default
+    values = values.split(',')
+    return float(values[variant]) if 0 <= variant < len(values) else default
+
+
+def get_combat_damage_base(attacker, defender):
+    """BattleAI.GetDamageBase: higher-tier attackers hit harder, lower-tier ones softer."""
+    damage_base = get_combat_damage_value("combatDamageBase", 25)
+    tier_difference = get_unit_tier(attacker) - get_unit_tier(defender)
+    if tier_difference != 0:
+        damage_base += tier_difference * get_combat_damage_value("combatDamageTierIncrement", 0)
+        damage_base = max(get_combat_damage_value("combatDamageBaseMin", 25), damage_base)
+    return damage_base
 
 
 def get_alive_unit_index(strengths):
