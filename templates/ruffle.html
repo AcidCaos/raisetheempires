@@ -12,6 +12,7 @@
 	<link rel="stylesheet" href="css/buttons.css"/>
 	<link rel="stylesheet" href="css/tooltiplink.css"/>
 	<link rel="stylesheet" href="css/zbar.css"/>
+	<link rel="stylesheet" href="css/languages.css"/>
 	<!-- JS -->
 	<!-- Local Ruffle, built from the unmerged 9-slice (scale9Grid) PR ruffle-rs/ruffle#23681: released Ruffle has no
 	     9-slice scaling, which stretched the corners of most window frames (Inventory, Build, battle popups).
@@ -21,6 +22,7 @@
 	<script src="js/flash.js"></script>
 	<script src="js/session.js"></script>
 	<script src="js/empires.js"></script>
+	<script src="js/languages.js"></script>
 	<script>
 		function getUserInfo() {
 			console.log("getUserInfo called");
@@ -199,7 +201,14 @@
 										<a title="Adds 10k Empire Points" href="/gazillionaire" class="unsel">Get Empire Points</a>
 										<a href="#" class="unsel">Earn Empire Points</a>
 										<a href="#" class="unsel">GameCards</a>
-										<a href="#" style="display:inline; float:right; padding-top: 0px;"><img src="img/globe.png" style="height:25px"></a>
+										<span class="langMenu" id="langMenu">
+											<a href="#" title="Language" onclick="toggleLanguageMenu(); return false;"><img src="img/globe.png" style="height:25px"></a>
+											<ul class="langDropdown">
+												{% for code, name in languages | default([("en", "English")]) %}
+												<li><a href="#" class="{{ 'current' if code == lang | default('en') }}" onclick="setLanguage('{{ code }}'); return false;">{{ name }}</a></li>
+												{% endfor %}
+											</ul>
+										</span>
 									</div>
 								</div>
 								<div>

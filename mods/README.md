@@ -55,3 +55,9 @@ Other files could be replaced immediately e.g. by creating a `mods/mod_name/asse
 ## Running mods
 If you have mods you can add them to the mods folder in your `My Games\RaiseTheEmpires\mods` folder. Mods should be unzipped so it's like the folder structure above.
 Mods can be enabled and disabled in the `mods/mods.conf` file by setting its folder name to true or false e.g. `folder_name = true` for enabling the mod inside `mods/folder_name`
+
+## Language mods
+`lang-id`, `lang-es`, `lang-pt`, `lang-it` and `lang-tr` each replace `assets/29oct2012/en_US.xml` (all the game's text) with a translation.
+Keep them `false` in `mods.conf`: each player picks a language with the globe button on the game page (gold dropdown, English at the top), which stores it in the `rte_lang` cookie and reloads the page.
+Setting one to `true` instead makes that language everyone's default text.
+To add a finished language, put its `mods/<folder>/assets/29oct2012/en_US.xml` in place and add a line to `GAME_LANGUAGES` in `empires-server.py`.

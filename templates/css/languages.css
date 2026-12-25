@@ -1,0 +1,65 @@
+/* Globe language menu (home.html, ruffle.html, nodebug.html): a plain flat orange-gold list like the original game's,
+   English at the top. Opens on mouse hover, or by clicking/tapping the globe (touch screens). */
+#gameButtons .langMenu {
+    position: relative;
+    display: inline-block;
+    float: right;
+}
+
+#gameButtons .langMenu > a {
+    display: inline-block;
+    padding-top: 0;
+}
+
+#gameButtons .langDropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 1000;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: #ed9f51;
+    border: 1px solid #b0621a;
+}
+
+#gameButtons .langMenu:hover .langDropdown,
+#gameButtons .langMenu.open .langDropdown {
+    display: block;
+}
+
+/* facebook.css styles every "ul li a" as a blue Facebook menu; undo that here. */
+#gameButtons .langDropdown li {
+    display: block;
+    float: none;
+    position: static;
+    border-top: 1px solid #b0621a; /* table-like line between the rows */
+}
+
+#gameButtons .langDropdown li:first-child {
+    border-top: 0;
+}
+
+#gameButtons .langDropdown li a {
+    display: block;
+    margin: 0;
+    border: 0;
+    padding: 3px 12px;
+    background: transparent;
+    color: #000;
+    font: 16px "Times New Roman", Times, serif;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+#gameButtons .langDropdown li a:hover {
+    background: transparent;
+    text-decoration: underline;
+}
+
+/* The language in use: a slightly darker row. */
+#gameButtons .langDropdown li a.current,
+#gameButtons .langDropdown li a.current:hover {
+    background: #e67e17;
+}

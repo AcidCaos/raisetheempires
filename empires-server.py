@@ -154,7 +154,9 @@ def home():
                            worldname=session['user_object']["userInfo"]["worldName"] if 'user_object' in session else "Emperor",
                            picture=get_avatar_pic(),
                            dropdown_items=get_sessions_dropdown_info(saves),
-                           motd=get_motd()
+                           motd=get_motd(),
+                           languages=available_languages(),
+                           lang=current_language()
                            )
 
 @app.route("/ruffle.html")
@@ -172,7 +174,9 @@ def ruffle():
                            worldname=session['user_object']["userInfo"]["worldName"] if 'user_object' in session else "Emperor",
                            picture=get_avatar_pic(),
                            dropdown_items=get_sessions_dropdown_info(saves),
-                           motd=get_motd()
+                           motd=get_motd(),
+                           languages=available_languages(),
+                           lang=current_language()
                            )
 
 def get_allies_friend(saves):
@@ -210,7 +214,9 @@ def no_debug():
                            worldname=session['user_object']["userInfo"]["worldName"] if 'user_object' in session else "Emperor",
                            picture=get_avatar_pic(),
                            dropdown_items=get_sessions_dropdown_info(saves),
-                           motd=get_motd()
+                           motd=get_motd(),
+                           languages=available_languages(),
+                           lang=current_language()
                            )
 
 
@@ -539,10 +545,49 @@ def game_settings_file():
     return send_from_directory_mod("assets/29oct2012", "gameSettings_with_fixes.xml")
 
 
+# Game languages for the globe menu on home.html: (rte_lang cookie value, name shown, translation mod folder).
+# English is the game's own text (plus whatever enabled mods change). Only finished translations are listed;
+# add a line here together with its mods/<folder>/assets/29oct2012/en_US.xml when a new language is done.
+GAME_LANGUAGES = [
+    ("en", "English", None),
+    ("id", "Bahasa Indonesia", "lang-id"),
+    ("es", "Español", "lang-es"),
+    ("pt", "Português", "lang-pt"),
+    ("it", "Italiano", "lang-it"),
+    ("tr", "Türkçe", "lang-tr"),
+]
+
+
+def language_texts_dir(folder):
+    """The folder holding a translation mod's en_US.xml (install mods first, then the My Games mods), or None."""
+    for mods_dir in mod_engine.mod_folders:
+        directory = os.path.join(mods_dir, folder, "assets", "29oct2012")
+        if os.path.isfile(os.path.join(directory, "en_US.xml")):
+            return directory
+    return None
+
+
+def available_languages():
+    return [(code, name) for code, name, folder in GAME_LANGUAGES if folder is None or language_texts_dir(folder)]
+
+
+def current_language():
+    code = request.cookies.get("rte_lang", "en")
+    return code if code in dict(available_languages()) else "en"
+
+
 @app.route("/127.0.0.1en_US.xml")
 def en_us_file():
     # return send_from_directory_mod("assets/32995", "en_US.xml")
-    return send_from_directory_mod("assets/29oct2012", "en_US.xml")
+    folder = dict((code, folder) for code, _, folder in GAME_LANGUAGES).get(current_language())
+    directory = language_texts_dir(folder) if folder else None
+    if directory:  # language picked with the globe menu (rte_lang cookie)
+        response = make_response(send_from_directory(directory, "en_US.xml"))
+    else:
+        response = make_response(send_from_directory_mod("assets/29oct2012", "en_US.xml"))
+    response.headers["Cache-Control"] = "no-cache"  # same URL for every language
+    response.headers["Vary"] = "Cookie"
+    return response
 
 
 @app.route("/127.0.0.1questSettings.xml")
