@@ -555,6 +555,7 @@ GAME_LANGUAGES = [
     ("pt", "Português", "lang-pt"),
     ("it", "Italiano", "lang-it"),
     ("tr", "Türkçe", "lang-tr"),
+    ("nl", "Nederlands", "lang-nl"),
 ]
 
 
@@ -1006,7 +1007,7 @@ def post_gateway():
         elif reqq.functionName == 'UserService.buyBack':
             resps.append(dummy_response())
         elif reqq.functionName == 'MiniGameService.buyMiniGameFuel':
-            resps.append(dummy_response())
+            resps.append(mini_game_buy_fuel_response())
         elif reqq.functionName == 'PVPService.buyCrewRepelPosition':
             resps.append(dummy_response())
         elif reqq.functionName == 'UserService.buyExpansion':
@@ -1046,7 +1047,7 @@ def post_gateway():
         elif reqq.functionName == 'UserService.crewZMCEvent':
             resps.append(dummy_response())
         elif reqq.functionName == 'MiniGameService.dropBomb':
-            resps.append(dummy_response())
+            resps.append(mini_game_drop_bomb_response())
         elif reqq.functionName == 'UserService.energizerSetup':
             resps.append(dummy_response())
         elif reqq.functionName == 'UserService.EPGiftSend':
@@ -1224,9 +1225,9 @@ def post_gateway():
         elif reqq.functionName == 'WorldService.startMayhemEvent':
             resps.append(dummy_response())
         elif reqq.functionName == 'MiniGameService.loadGame':
-            resps.append(dummy_response())
+            resps.append(mini_game_load_response())
         elif reqq.functionName == 'MiniGameService.stop':
-            resps.append(dummy_response())
+            resps.append(mini_game_stop_response(reqq.params[0] if reqq.params else None))
         elif reqq.functionName == 'UserService.streamPublishWithComment':
             resps.append(dummy_response())
         elif reqq.functionName == 'UserService.superOreOrder':
@@ -1523,7 +1524,9 @@ def init_user():
                         "empire_survivalmode3_master": 3, "empire_survivalMode_master": 2,
                         "empire_survivalmode_enhancements": 2, "empire_mech_fight_master": 3, "empire_mech_fight_gate_flat": 5,
                         "empire_mech_lab_master": 3, "empire_titanresearch_master": 2, "empire_tier_8": 4,
-                        "empire_campv2_enabled": 2, "empire_campaign_mastery": 2},
+                        "empire_campv2_enabled": 2, "empire_campaign_mastery": 2,
+                        "empire_campaign_2_5": 3,  # Molten Terror part II (islands D016-D031)
+                        "empire_bombingrun_master": 1},  # Bombing Run mini-game (HUD button from level 8)
         "completedQuests": [],
         "decorationsInfo": None,
         "treasureVaultHighlights": None,
@@ -1639,6 +1642,12 @@ def user_response():
     # session['user_object']["experiments"]["empires_shop_improvements"] = 0
     session['user_object']["experiments"]["empire_combataicancritical"] = 2
     session['user_object']["experiments"]["empire_combat_damage"] = COMBAT_DAMAGE_VARIANT  # tier-based damage
+    # Molten Terror part II: island groups D016-D031 carry experiment="empire_campaign_2_5" and stay locked
+    # ("This island will be available soon!") below variant 3 (ExperimentsManager.EXPERIMENT_CAMPAIGN_2_5_ENABLED_VARIANT)
+    session['user_object']["experiments"]["empire_campaign_2_5"] = 3
+    # Bombing Run mini-game: PromoMenuItemContainer shows its HUD button when this is exactly 1 (and level >= 8)
+    session['user_object']["experiments"]["empire_bombingrun_master"] = 1
+    bomber_player()  # older saves get the mini-game fields and the prize-code key before initUser is sent
     unlock_expansion(156)
     unlock_expansion(157)
     unlock_expansion(181)
@@ -2643,6 +2652,154 @@ def buy_quest_task_response(param):
     handle_quest_progress(meta, progress_quest_task(param["name"], param["taskIndex"]))
     buy_quest_task_response = {"errorType": 0, "userId": 1, "metadata": meta, "data": []}
     return buy_quest_task_response
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Bombing Run mini-game (MiniGameService). Client: BomberGameManager / PlayBomberGame / EndBomberPopup.
+# Each response carries a random number "sc" and the code of the next prize "sr" (XOR-encoded, see
+# BomberGameManager.calculateNextReward). On the next bomb the client raises its tier counter, picks the crate the
+# bomb lands on from sc and that tier's <bombTier> hit chances, draws the prize icon on it, and dropBomb then
+# delivers that same prize. So the prize for the next bomb is picked here, from the crate the client will pick.
+# ---------------------------------------------------------------------------------------------------------------
+BOMBER_GAME_CODE = "MIG0"
+BOMBER_FREE_BOMB = "MGB0"  # 2 free per day
+BOMBER_PAID_BOMB = "MGB1"  # bought with Empire Points (WorldService.buyItem)
+BOMBER_FUEL = "MGF0"  # fuel refill, bought with Empire Points (MiniGameService.buyMiniGameFuel)
+BOMBER_DAILY_FREE_BOMBS = 2  # BomberGameManager.DAILY_FREE_BOMB_SUPPLY
+BOMBER_COOLDOWN_SECONDS = 86400  # BomberGameManager.MINIGAME_COOLDOWN_TIME
+BOMBER_MAX_REWARDS_KEPT = 5  # BomberGameManager.MAX_REWARD_STORED
+# The crates' loot tables lived on Zynga's server and were never archived. Rebuilt from the prizes each crate shows
+# (its "icon" list in gameSettings <miniGames>): (prize, amount, weight). "xp"/"cash"/"coins"/"wood" are generic.
+BOMBER_LOOT = {
+    "MCR0": [("xp", 50, 5), ("xp", 100, 3), ("xp", 250, 1)],  # blue crate
+    "MCR1": [("EN5", 1, 3), ("xk01", 1, 2), ("coins", 2500, 3), ("wood", 500, 2)],  # copper crate
+    "MCR2": [("EN6", 1, 3), ("N23", 1, 3), ("N01", 1, 3)],  # bronze crate
+    "MCR3": [("UB14", 1, 2), ("U119", 1, 2), ("N42", 1, 3), ("N33", 1, 3)],  # silver crate
+    "MCR4": [("N73", 1, 3), ("UB67", 1, 2), ("UT66", 1, 2), ("UB53", 1, 2), ("cash", 10, 1)],  # gold crate
+}
+
+
+def bomber_settings():
+    return [m for m in simple_list(game_settings['settings']['miniGames']['minigame'])
+            if m["-id"] == BOMBER_GAME_CODE][0]
+
+
+def bomber_player():
+    """The player's Bombing Run fields (older saves may lack some)."""
+    player = session['user_object']["userInfo"]["player"]
+    for key, default in (("miniGamePlayedTS", 0), ("bomberFuel", 1000), ("bombTierReached", 0),
+                         ("miniGameRewardTier", 0), ("miniGameRewards", []), ("miniGameTotalFuel", 1500)):
+        player.setdefault(key, default)
+    if not str(player.get("mgrsData") or "").isdigit():
+        player["mgrsData"] = str(random.randint(1000, 9999))  # key for the prize code (client reads it in initUser)
+    return player
+
+
+def bomber_reset(player, reset_tiers=True):
+    """Mirror of BomberGameManager.reset(): full fuel and the day's free bombs (the client does the same locally)."""
+    player["miniGamePlayedTS"] = int(datetime.now().timestamp())
+    if reset_tiers:
+        player["bombTierReached"] = 0
+        player["miniGameRewardTier"] = 0
+    player["bomberFuel"] = player["miniGameTotalFuel"]
+    player["inventory"]["items"][BOMBER_FREE_BOMB] = BOMBER_DAILY_FREE_BOMBS
+
+
+def bomber_next_tiers(player):
+    """Mirror of BomberGameManager.setParams(): the (bomb tier, reward tier) the next bomb will have."""
+    settings_ = bomber_settings()
+    bomb_tier = player["bombTierReached"] % int(settings_["-resetTier"]) + 1
+    return bomb_tier, min(int(settings_["-numBombTiers"]), bomb_tier)
+
+
+def bomber_crate_for(sc, reward_tier):
+    """Mirror of BomberGameManager.getCrateType() in bomb mode: the crate the bomb lands on."""
+    tier = [t for t in simple_list(bomber_settings()["bombTiers"]["bombTier"]) if int(t["-index"]) == reward_tier][0]
+    cum = 0.0
+    for hit in simple_list(tier["hitProbability"]):
+        prob = float(hit["-chance"])
+        if sc <= prob + cum:
+            return hit["-crateName"]
+        cum += prob
+    return None
+
+
+def bomber_encode(code, player):
+    """Inverse of BomberGameManager.calculateNextReward/doXOR."""
+    key = (get_zid() % 10000) ^ int(player["mgrsData"]) ^ 0x1EE3
+    return [ord(c) ^ key for c in code]
+
+
+def bomber_prepare_next(player):
+    """Pick sc and the next bomb's prize (stored in the session until dropBomb) and return the client's sc/sr."""
+    sc = round(random.uniform(0.0001, 0.9999), 4)
+    crate = bomber_crate_for(sc, bomber_next_tiers(player)[1]) or "MCR0"
+    prize, amount, _ = random.choices(BOMBER_LOOT[crate], weights=[w for _, _, w in BOMBER_LOOT[crate]])[0]
+    session["bomber_next"] = {"sc": sc, "crate": crate, "code": prize, "amount": amount}
+    print("Bombing Run: next bomb lands on", crate, "->", amount, prize)
+    return {"sc": sc, "sr": bomber_encode(prize, player)}
+
+
+def bomber_award(prize, amount, meta):
+    """Give a prize and return the client's reward object and its miniGameRewards entry."""
+    if prize in ("xp", "cash", "coins", "wood"):
+        do_rewards("Bombing Run", {"_type": prize, "_count": str(amount)}, meta)
+        handler, kind = {"xp": ("awardUserXP", 0), "cash": ("awardUserCash", 3)}.get(prize, ("addResource", 1))
+    else:
+        do_rewards("Bombing Run", {"_type": "item", "_item": prize, "_count": str(amount)}, meta)
+        handler, kind = "addLootToInventory", 2
+    return {"itemCode": prize, "amount": amount, "handler": handler}, f"{kind},{prize},{amount}"
+
+
+def mini_game_load_response():
+    player = bomber_player()
+    if datetime.now().timestamp() - player["miniGamePlayedTS"] > BOMBER_COOLDOWN_SECONDS:
+        bomber_reset(player)  # same 24-hour reset the client did in canStartGame()
+    data = bomber_prepare_next(player)
+    data["fuel"] = player["bomberFuel"]
+    return {"errorType": 0, "userId": 1, "metadata": {"newPVE": 0}, "data": data}
+
+
+def mini_game_drop_bomb_response():
+    meta = {"newPVE": 0}
+    player = bomber_player()
+    items = player["inventory"]["items"]
+    bomb = BOMBER_FREE_BOMB if items.get(BOMBER_FREE_BOMB, 0) > 0 else BOMBER_PAID_BOMB
+    pending = session.get("bomber_next")
+    reward = "0"
+    if items.get(bomb, 0) > 0 and pending:
+        items[bomb] -= 1
+        player["bombTierReached"], player["miniGameRewardTier"] = bomber_next_tiers(player)
+        reward, entry = bomber_award(pending["code"], pending["amount"], meta)
+        player["miniGameRewards"] = (player["miniGameRewards"] + [entry])[-BOMBER_MAX_REWARDS_KEPT:]
+        print("Bombing Run: bomb", bomb, "hit", pending["crate"], "->", entry, "| bombs left:",
+              items.get(BOMBER_FREE_BOMB, 0), "free,", items.get(BOMBER_PAID_BOMB, 0), "bought")
+    else:
+        print("Bombing Run: dropBomb without a bomb or a prepared prize", bomb, items.get(bomb, 0), pending)
+    player["miniGamePlayedTS"] = int(datetime.now().timestamp())
+    data = bomber_prepare_next(player)
+    data["fuel"] = player["bomberFuel"]
+    data["reward"] = reward
+    return {"errorType": 0, "userId": 1, "metadata": meta, "data": data}
+
+
+def mini_game_stop_response(fuel):
+    player = bomber_player()
+    try:
+        player["bomberFuel"] = max(0, min(float(fuel), player["miniGameTotalFuel"]))  # fuel left, counted by the client
+    except (TypeError, ValueError):
+        pass
+    player["miniGamePlayedTS"] = int(datetime.now().timestamp())
+    print("Bombing Run: stopped, fuel left", player["bomberFuel"])
+    return {"errorType": 0, "userId": 1, "metadata": {"newPVE": 0}, "data": {"fuel": player["bomberFuel"]}}
+
+
+def mini_game_buy_fuel_response():
+    player = bomber_player()
+    player["cash"] -= get_cash_cost(lookup_item_by_code(BOMBER_FUEL), 1)
+    bomber_reset(player, reset_tiers=False)  # EndBomberPopup.buyItem -> BomberGameManager.reset(false)
+    print("Bombing Run: bought fuel, cash left", player["cash"])
+    return {"errorType": 0, "userId": 1, "metadata": {"newPVE": 0}, "data": {}}
 
 
 def buy_expansion_response(param):

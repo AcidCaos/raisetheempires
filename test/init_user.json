@@ -3372,7 +3372,7 @@
           "empire_survivalmode3_master": 3, "empire_survivalMode_master": 2, "empire_survivalmode_enhancements": 2,
           "empire_mech_fight_master": 3, "empire_mech_fight_gate_flat": 5, "empire_mech_lab_master": 3,
           "empire_titanresearch_master": 2, "empire_tier_8": 4, "empire_campv2_enabled": 2,
-          "empire_campaign_mastery": 2},
+          "empire_campaign_mastery": 2, "empire_campaign_2_5": 3, "empire_bombingrun_master": 1},
         "completedQuests": [],
         "decorationsInfo": null,
         "treasureVaultHighlights": null,
