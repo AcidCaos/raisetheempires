@@ -1647,6 +1647,9 @@ def user_response():
     # Molten Terror part II: island groups D016-D031 carry experiment="empire_campaign_2_5" and stay locked
     # ("This island will be available soon!") below variant 3 (ExperimentsManager.EXPERIMENT_CAMPAIGN_2_5_ENABLED_VARIANT)
     session['user_object']["experiments"]["empire_campaign_2_5"] = 3
+    # Tier 8/9 units (Venom, ...): 52 items carry <requiredExperiment name="empire_tier_8" variants="3,4"/>; the
+    # inventory hides them below variant 3 (ExperimentsManager.validateItem). Only new saves got it, so set it here
+    session['user_object']["experiments"]["empire_tier_8"] = 4
     # Bombing Run mini-game: PromoMenuItemContainer shows its HUD button when this is exactly 1 (and level >= 8)
     session['user_object']["experiments"]["empire_bombingrun_master"] = 1
     bomber_player()  # older saves get the mini-game fields and the prize-code key before initUser is sent
