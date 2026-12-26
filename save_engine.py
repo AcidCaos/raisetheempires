@@ -165,8 +165,12 @@ def store_session(save):
     record = sess_model.query.filter_by(
             session_id=save["session_id"]).first()
 
-    record.data = pickle.dumps(dict(save))
-    sess_int.db.session.commit()
+    # flask-session 0.8 stores sessions with its msgspec serializer and calls the SQLAlchemy object "client"
+    # (older versions: pickle and "db"); write the save the same way the session interface would
+    serializer = getattr(sess_int, "serializer", None)
+    record.data = serializer.encode(dict(save)) if serializer is not None else pickle.dumps(dict(save))
+    db = getattr(sess_int, "client", None) or getattr(sess_int, "db")
+    db.session.commit()
 
 
 def validate_save(save, blank_allowed = False):
