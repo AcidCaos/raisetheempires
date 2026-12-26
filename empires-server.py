@@ -556,6 +556,8 @@ GAME_LANGUAGES = [
     ("it", "Italiano", "lang-it"),
     ("tr", "Türkçe", "lang-tr"),
     ("nl", "Nederlands", "lang-nl"),
+    ("de", "Deutsch", "lang-de"),
+    ("fr", "Français", "lang-fr"),
 ]
 
 
