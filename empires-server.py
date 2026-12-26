@@ -98,6 +98,14 @@ def is_asset_request(path):
 
 
 class AssetSkippingSessionInterface(SessionInterface):
+    # The save is read when a request starts and written back when it ends. Two requests at once would let the one
+    # that read first write its old copy over the other's changes (e.g. clicking "Get Empire Points" while a game
+    # request runs: the game shows the new EP, the save loses them, and spending them makes EP negative).
+    # So requests that use the save run one at a time: the lock is taken when the save is read and released once it
+    # is written back (or, if the request failed before that, when the request ends: release_save_lock).
+    save_lock = threading.RLock()
+    holder = threading.local()
+
     def __init__(self, inner):
         self.inner = inner
 
@@ -107,17 +115,30 @@ class AssetSkippingSessionInterface(SessionInterface):
     def open_session(self, app, request):
         if is_asset_request(request.path):
             return SecureCookieSession()
+        if not getattr(self.holder, "locked", False):
+            self.save_lock.acquire()
+            self.holder.locked = True
         return self.inner.open_session(app, request)
+
+    @classmethod
+    def release_save_lock(cls, exception=None):
+        if getattr(cls.holder, "locked", False):
+            cls.holder.locked = False
+            cls.save_lock.release()
 
     def save_session(self, app, session, response):
         if is_asset_request(request.path):
             return
-        self.inner.save_session(app, session, response)
+        try:
+            self.inner.save_session(app, session, response)
+        finally:
+            self.release_save_lock()
 
 
 start = datetime.now()
 app_base_path = base_path()
 app: Flask = Flask(__name__, root_path=app_base_path)
+app.teardown_request(AssetSkippingSessionInterface.release_save_lock)
 
 print("Root folder", app.root_path)
 print("Instance folder", app.instance_path)
@@ -290,7 +311,7 @@ def more_money():
     if 'user_object' in session:
         create_backup("gazillionaire cheat")
         player = session['user_object']["userInfo"]["player"]
-        player['cash'] += 10000
+        player['cash'] = min(player['cash'] + 10000, MAX_GAME_INT)  # the game stores EP as a 32-bit int
         session['saved'] = str(session.get('saved', "")) +  "gazillionaire"
         response = make_response(redirect('/home.html'))
         return response
@@ -1131,7 +1152,7 @@ def post_gateway():
         elif reqq.functionName == 'UserService.purchaseEnergyRefill':
             resps.append(purchase_energy_refill_response(reqq.params[0]))
         elif reqq.functionName == 'UserService.purchaseManaRefill':
-            resps.append(dummy_response())
+            resps.append(purchase_mana_refill_response())
         elif reqq.functionName == 'UserService.purchaseUnlock':
             resps.append(dummy_response())
         elif reqq.functionName == 'PVPService.globalPVPOptInOut':
@@ -1275,6 +1296,9 @@ def post_gateway():
 
         if reqq.functionName != 'UserService.tutorialProgress' and reqq.functionName != 'WorldService.performAction':
             report_other_log(reqq.functionName, resps[-1] if resps else None, reqq, resp_msg.bodies[0][0])
+
+    if 'user_object' in session:
+        keep_save_values_in_range()
 
     emsg = {
         "serverTime": datetime.now().timestamp(),
@@ -1631,6 +1655,7 @@ def user_response():
     #     session['user_object']["userInfo"]["player"]["lastEnergyCheck"] = datetime.now().timestamp()
 
     replenish_energy()
+    keep_save_values_in_range()  # also repairs saves that already went negative
 
     prepare_paused_battles_for_page_load(user)  # paused battles (and their fleets) survive the page load
     session["battle"] = None
@@ -2584,6 +2609,9 @@ def buy_item(meta, code, amount):
     player = session['user_object']["userInfo"]["player"]
     world = session['user_object']["userInfo"]["world"]
     resources = world['resources']
+    if not can_afford(item, amount):
+        print("Buy refused: not enough to pay for", code, "x" + str(amount), item.get("cost", {}))
+        return
     # standard_resources = ["coins", "oil", "wood", "aluminum", "copper", "gold", "iron", "uranium"]
     # resources[standard_resources[int(market["item"])]] += market["units"]
     if item["-type"] == 'mercenary':
@@ -2644,6 +2672,34 @@ def purchase_energy_refill_response(param):
     purchase_energy_refill_response = {"errorType": 0, "userId": 1, "metadata": {"newPVE": 0},
                       "data": []}
     return purchase_energy_refill_response
+
+
+def mana_cap():
+    """The player's Element Z cap, as the client computes it (PlayerMana.updateCap): none below manaStartingLevel, then
+    a start value plus manaCapLevelIncrease per manaCapLevelJump levels, up to a maximum (manaValues, by the variant of
+    the empires_support_units_mana_maxcap experiment)."""
+    settings_ = game_settings['settings']
+    general = settings_['gamesettings']
+    level = session['user_object']["userInfo"]["player"]["level"]
+    starting_level = int(general['-manaStartingLevel'])
+    if level < starting_level:
+        return 0
+    variant = session['user_object'].get("experiments", {}).get("empires_support_units_mana_maxcap", 0)
+
+    def value(key, default):
+        values = settings_.get('manaValues', {}).get(key, "").split(",")
+        return int(values[variant]) if variant < len(values) and values[variant] else default
+
+    cap = (level - starting_level) // int(general['-manaCapLevelJump']) * int(general['-manaCapLevelIncrease'])
+    return min(value('-exp_su_mana_maxcap_max', 15), cap + value('-exp_su_mana_maxcap_start', 5))
+
+
+def purchase_mana_refill_response():
+    # Free, like purchase_energy_refill_response: the client fills Element Z to its cap (BuyManaCard.refillamount)
+    mana = session['user_object']["userInfo"]["player"]["mana"]
+    mana["value"] = max(mana["value"], mana_cap())
+    print("Element Z refilled:", mana["value"])
+    return {"errorType": 0, "userId": 1, "metadata": {"newPVE": 0}, "data": []}
 
 
 def buy_quest_task_response(param):
@@ -2834,6 +2890,33 @@ def purchase_contact_unlock(param):
     purchase_contact_unlock = {"errorType": 0, "userId": 1, "metadata": meta,
                               "data": []}
     return purchase_contact_unlock
+
+
+MAX_GAME_INT = 2147483647  # the game client keeps EP, coins and resources in signed 32-bit ints
+
+
+def keep_save_values_in_range():
+    """EP, coins, wood, oil, ores, energy and Element Z are never saved below 0 or above the game's 32-bit limit
+    (the client would show a value past MAX_GAME_INT as negative)."""
+    player = session['user_object']["userInfo"].get("player", {})
+    resources = session['user_object']["userInfo"].get("world", {}).get('resources', {})
+    values = [(resources, k) for k in resources] + [(player, "cash"), (player, "energy")] + \
+             ([(player["mana"], "value")] if isinstance(player.get("mana"), dict) else [])
+    for owner, key in values:
+        value = owner.get(key)
+        if isinstance(value, (int, float)) and not isinstance(value, bool) and not 0 <= value <= MAX_GAME_INT:
+            print("WARNING:", key, "was", value, "- kept within 0 ..", MAX_GAME_INT)
+            owner[key] = type(value)(min(max(value, 0), MAX_GAME_INT))
+
+
+def can_afford(item, amount):
+    """Whether the player has the Empire Points (or coins, for RS11-RS15) that buy_item takes for this item."""
+    player = session['user_object']["userInfo"]["player"]
+    resources = session['user_object']["userInfo"]["world"]['resources']
+    costs = item.get("cost", {})
+    if "-cash" in costs:
+        return player['cash'] >= get_cash_cost(item, amount)
+    return all(resources.get(k[1:], 0) >= int(v.split('|')[0]) * amount for k, v in costs.items() if k[1:] in resources)
 
 
 def get_cash_cost(item, amount):
