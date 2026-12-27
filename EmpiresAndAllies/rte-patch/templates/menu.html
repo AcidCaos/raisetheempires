@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
+	<meta name="theme-color" content="#000000"/>
+	<title>Empires &amp; Allies</title>
+	<link rel="manifest" href="/manifest.webmanifest"/>
+	<link rel="icon" type="image/png" href="/img/app-icon-192.png"/>
+	<link rel="stylesheet" href="/css/rte.css"/>
+	<style>
+		html, body { margin: 0; height: 100%; background: #2b0d05; overflow: hidden; overscroll-behavior: none;
+			-webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+		.screen { position: fixed; inset: 0; padding: .9rem var(--r) .9rem var(--l); display: flex; flex-direction: column; gap: .75rem; }
+		.head { display: flex; align-items: center; gap: .75rem; }
+		.head h1 { font-size: 2rem; margin-right: auto; }
+		.head .back-bt { width: 3rem; }
+		/* main */
+		#main { left: auto; width: calc(17.6rem + var(--r)); padding: 0 calc(var(--r) - .9rem) 0 0; box-shadow: 0 0 1rem #000; }
+		#main .panel { flex: 1; padding: .3rem .5rem; display: flex; flex-direction: column; justify-content: space-between; gap: .3rem; min-height: 0; }
+		#main .logo { display: block; margin: 0 auto; width: 13.5rem; height: 5.6rem; object-fit: contain; }
+		#main .btn { width: 100%; font-size: 1.25rem; }
+		#main .cont { min-height: 4.6rem; justify-content: flex-start; font-size: 1.5rem; text-align: left; }
+		#main .cont small { display: block; font: 600 .9rem/1.25 Jost, sans-serif; margin-top: .15rem; -webkit-text-stroke-width: .2rem; }
+		#main .cont span { min-width: 0; overflow: hidden; }
+		#main .cont small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		#main .two { display: flex; gap: .5rem; } #main .two .btn { font-size: 1rem; flex: 1; }
+		.art.dim { background: #2b0d05 url(/img/menu/wood.svg) center / cover; } .art.dim .back { display: none; }
+		#dots { position: fixed; left: max(.5rem, env(safe-area-inset-left)); bottom: .3rem; display: flex; }
+		#dots button { width: 2.75rem; height: 2.75rem; border: 0; padding: 0; background: none; display: flex; align-items: center; justify-content: center; }
+		#dots span { width: .65rem; height: .65rem; border-radius: .4rem; background: #fff; border: 1px solid #1c0d0b; }
+		#dots .on span { width: 1.6rem; background: #ffc24a; }
+		.av { flex: none; width: 3.1rem; height: 3.1rem; border-radius: .5rem; border: 2px solid #450003; background: #8fb7cc; object-fit: cover; }
+		/* saves */
+		#cards { display: flex; gap: .75rem; overflow-x: auto; padding: 4px; margin: -4px; scroll-snap-type: x proximity; }
+		.card { flex: 0 0 calc((100% - 1.5rem) / 3); min-width: 14.5rem; height: 13.2rem; scroll-snap-align: start; padding: .2rem; background: none; display: flex; flex-direction: column; gap: .6rem;
+			text-align: left; font: 500 .95rem/1.3 Jost, sans-serif; color: #3b1d05; }
+		.card.on { box-shadow: 0 0 0 4px #b9e36b; border-radius: .7rem; }
+		.card .top { display: flex; gap: .6rem; align-items: center; min-width: 0; }
+		.card .av { width: 4.5rem; height: 4.5rem; }
+		.card .name { font: 1.25rem/1.1 "Lilita One", sans-serif; color: #a63f00; overflow-wrap: anywhere; }
+		.card .money { display: flex; gap: 1rem; font-weight: 600; } .card .money span { display: flex; align-items: center; gap: .25rem; }
+		.card .money img { width: 1.6rem; height: 1.6rem; }
+		.card .when { margin-top: auto; } .card b { display: inline-block; } .card b::first-letter { text-transform: uppercase; }
+		.card.trash { filter: brightness(.85); } .card.trash .av { filter: grayscale(1); }
+		.card.add { border: 3px dashed #ffc24a; border-radius: .9rem; background: rgba(24,10,8,.45); color: #fff; align-items: center; justify-content: center;
+			font: 1.25rem "Lilita One", sans-serif; } .card.add svg { width: 2.5rem; height: 2.5rem; }
+		#bar { margin-top: auto; min-height: 3.6rem; display: flex; align-items: center; gap: .75rem; color: #fff; }
+		#bar .btn { min-height: 3.5rem; font-size: 1rem; } #bar .go { width: 13rem; font-size: 1.4rem; }
+		#erase { position: relative; margin-left: auto; min-width: 12rem; touch-action: none; }
+		#erase i { position: absolute; left: -.45rem; top: -.45rem; bottom: -.45rem; width: 0; background: rgba(69,0,3,.75); border-radius: .2rem; } #erase span { position: relative; }
+		#erase.down i { width: calc(100% + .9rem); transition: width 1.2s linear; }
+		#toast { margin-left: auto; padding: 0 0 0 .4rem; display: flex; align-items: center; gap: .75rem; color: #3b1d05; min-height: 3.5rem; }
+		#toast .btn { min-height: 2.75rem; } #toast span { margin-right: .5rem; }
+		/* new game */
+		#new .cols { flex: 1; display: flex; gap: .9rem; min-height: 0; }
+		#new .left { flex: 1.8; padding: .1rem .3rem; display: flex; flex-direction: column; gap: .5rem; min-height: 0; }
+		#new .right { flex: 1; padding: .3rem; display: flex; flex-direction: column; gap: .75rem; min-height: 0; overflow-y: auto; }
+		#avs { flex: 1; min-height: 0; display: grid; grid-template: repeat(3, minmax(0, 1fr)) / repeat(5, minmax(0, 1fr)); gap: .5rem; }
+		#avs button { padding: 0; border: 0; background: none; min-height: 0; display: flex; align-items: center; justify-content: center; }
+		#avs img { height: 100%; width: auto; aspect-ratio: 1; max-width: 100%; border-radius: .6rem; border: 3px solid #450003; background: #8fb7cc; }
+		#avs .on img { box-shadow: 0 0 0 4px #80b539; }
+		#new .who { display: flex; gap: .8rem; align-items: center; } #new .who .av { width: 5.5rem; height: 5.5rem; }
+		#new label { font-weight: 600; } #new input { display: block; width: 100%; height: 3rem; margin-top: .25rem; border: 2px solid #8a4a10; border-radius: .65rem;
+			background: #fff; padding: 0 .75rem; font: 1.1rem Jost, sans-serif; color: #3b1d05; -webkit-user-select: text; user-select: text; }
+		#new .go { margin-top: auto; flex: none; min-height: 3.5rem; font-size: 1.4rem; }
+		/* settings, credits */
+		#settings .panel { flex: 1; padding: 0 .6rem; min-height: 0; overflow-y: auto; }
+		#credits .panel { flex: 1; padding: .5rem 1.1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 2.2rem; align-content: center; overflow-y: auto; }
+		#rotate { display: none; position: fixed; inset: 0; z-index: 20; background: #1c0d0b; color: #fff; font-size: 6vmin; align-items: center; justify-content: center; text-align: center; padding: 8vmin; }
+		@media (orientation: portrait) { #rotate { display: flex; } }
+	</style>
+</head>
+<body class="rte">
+	<div class="art" id="art"><img class="back" alt=""/><img class="pic" alt=""/></div>
+	<div id="dots"></div>
+
+	<main class="screen wood" id="main"><div class="panel">
+		<h1><img class="logo" src="/img/menu/logo.png" alt="Empires &amp; Allies"/></h1>
+		<button class="btn go cont" id="cont" hidden><img class="av" alt=""/><span><span data-t="continue"></span><small></small></span></button>
+		<button class="btn" id="toNew" data-open="new" data-t="newGame"></button>
+		<button class="btn" data-open="saves" data-t="loadGame"></button>
+		<div class="two"><button class="btn plain" data-open="settings" data-t="settings"></button><button class="btn plain" data-open="credits" data-t="credits"></button></div>
+	</div></main>
+
+	<main class="screen" id="saves" hidden>
+		<div class="head"><button class="btn icon back-bt" data-open="main" data-tl="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+			<h1 data-t="loadGame"></h1><button class="btn plain" id="import" data-t="importSave"></button><input type="file" id="file" hidden/></div>
+		<div id="cards"></div>
+		<div id="bar">
+			<button class="btn go" id="play" data-t="play"></button>
+			<button class="btn plain" id="export" data-t="exportSave"></button>
+			<button class="btn red" id="erase"><i></i><span data-t="holdErase"></span></button>
+			<button class="btn go" id="restore" data-t="restore"></button>
+			<p id="hint" data-t="pickSave"></p>
+			<div id="toast" class="panel" role="status"><span></span><button class="btn" id="undo" data-t="undo"></button></div>
+		</div>
+	</main>
+
+	<main class="screen" id="new" hidden>
+		<div class="head"><button class="btn icon back-bt" data-open="main" data-tl="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 data-t="newGame"></h1></div>
+		<form class="cols">
+			<div class="panel left"><h2 data-t="pickCommander"></h2><div id="avs"></div></div>
+			<div class="panel right">
+				<div class="who"><img class="av" alt=""/><p data-t="othersStay"></p></div>
+				<label><span data-t="islandName"></span><input id="name" maxlength="20" value="Rising Empire" autocomplete="off" enterkeyhint="done"/></label>
+				<button class="btn go" data-t="start"></button>
+			</div>
+		</form>
+	</main>
+
+	<main class="screen" id="settings" hidden>
+		<div class="head"><button class="btn icon back-bt" data-open="main" data-tl="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 data-t="settings"></h1></div>
+		<div class="panel rows"></div>
+	</main>
+
+	<main class="screen" id="credits" hidden>
+		<div class="head"><button class="btn icon back-bt" data-open="main" data-tl="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 data-t="credits"></h1></div>
+		<div class="panel">
+			<div><h2 data-t="cOriginal"></h2><p data-t="cOriginalText"></p></div>
+			<div><h2>Raise The Empires</h2><p data-t="cServerText"></p></div>
+			<div><h2>Ruffle</h2><p data-t="cRuffleText"></p></div>
+			<div><h2 data-t="cPort"></h2><p data-t="cPortText"></p></div>
+		</div>
+	</main>
+	<div id="rotate" data-t="rotate"></div>
+
+	<script src="/js/rte.js"></script>
+	<script>
+		const $ = (id) => document.getElementById(id);
+		const post = async (action, params, body) => {
+			const r = await fetch("/rte/save/" + action + "?" + new URLSearchParams(params), { method: "POST", credentials: "same-origin", body });
+			if (!r.ok) throw new Error(await r.text());
+			return r.text();
+		};
+		const toGame = () => { location.href = "/mobile" + location.search; };
+
+		// ---- pictures: strong ones without prices; the next one is shown only once it has loaded
+		const PICS = ["World_Domination", "FightingTitan", "MiniGame", "Campaign02Part01", "Operation_Arctic_Blast"];
+		let pic = -1, picTimer = null;
+		$("dots").append(...PICS.map((_, i) => {
+			const b = document.createElement("button");
+			b.append(document.createElement("span")); b.addEventListener("click", () => showPic(i));
+			return b;
+		}));
+		function showPic(i) {
+			clearTimeout(picTimer);
+			const src = "/img/motds/MOTD_" + PICS[i] + ".png", load = new Image();
+			load.onload = () => {
+				pic = i;
+				document.querySelectorAll("#art img").forEach((e) => { e.src = src; });
+				[...$("dots").children].forEach((d, k) => d.classList.toggle("on", k === i));
+			};
+			load.src = src;
+			picTimer = setTimeout(() => showPic((i + 1) % PICS.length), 12000);
+		}
+
+		// ---- screens
+		let screen = "main";
+		function open(name) {
+			screen = name;
+			for (const s of document.querySelectorAll(".screen")) s.hidden = s.id !== name;
+			$("art").classList.toggle("dim", name !== "main");
+			$("dots").hidden = name !== "main";
+			if (name === "main" || pic < 0) showPic(Math.max(pic, 0));
+			if (name !== "main") clearTimeout(picTimer);
+			if (name === "saves") { sel = (saves.find((s) => s.current) || saves[0] || {}).id; erased = null; note = ""; drawSaves(); }
+			if (name === "settings") drawSettings(document.querySelector("#settings .rows"), settingChanged);
+		}
+		function settingChanged(key) { if (key === "lang") texts(); }
+		document.addEventListener("click", (e) => { const b = e.target.closest("[data-open]"); if (b) open(b.dataset.open); });
+		/** Android's back button: true = handled here. */
+		window.rteBack = () => { if (screen === "main") return false; open("main"); return true; };
+
+		// ---- saves
+		let saves = [], trash = [], sel = null, erased = null, note = "";
+		const num = (n) => n.toLocaleString(settings.lang === "en" ? "en" : "id");
+		function when(ms) {
+			const day = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()), days = Math.round((day(new Date(ms)) - day(new Date())) / 864e5);
+			const loc = settings.lang === "en" ? "en" : "id";
+			return days > -7 ? new Intl.RelativeTimeFormat(loc, { numeric: "auto" }).format(days, "day") : new Date(ms).toLocaleDateString(loc, { dateStyle: "medium" });
+		}
+		async function load() {
+			const r = await fetch("/rte/save/list", { credentials: "same-origin" });
+			if (!r.ok) throw new Error(await r.text());
+			({ saves, trash } = await r.json());
+			for (const l of [saves, trash]) l.sort((a, b) => b.played - a.played);
+			texts();
+		}
+		function el(tag, cls, ...kids) { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; }
+		function img(src, cls, alt) { const e = el("img", cls); e.src = src; e.alt = alt || ""; return e; }
+		function texts() {
+			translate();
+			[...$("dots").children].forEach((d, i) => d.setAttribute("aria-label", t("picture") + " " + (i + 1)));
+			const last = saves.find((s) => s.current) || saves[0], c = $("cont");
+			c.hidden = !last;
+			$("toNew").classList.toggle("go", !last);
+			if (last) {
+				c.dataset.id = last.id;
+				c.querySelector("img").src = "/" + last.avatar;
+				c.querySelector("small").textContent = last.name + ", " + t("level") + " " + last.level;
+			}
+			if (screen === "saves") drawSaves();
+		}
+		function drawSaves() {
+			const card = (s, dead) => {
+				const b = el("button", "card panel" + (dead ? " trash" : "") + (s.id === sel ? " on" : ""),
+					el("span", "top", img("/" + s.avatar, "av"), el("span", "", el("span", "name", s.name), el("br"), el("b", "", t("level") + " " + num(s.level)))),
+					el("span", "money", el("span", "", img("/img/Coins_96.png", "", t("coins")), num(s.coins)), el("span", "", num(s.medals) + " " + t("medals"))),
+					el("span", "when", dead ? t("trashed") : t("lastPlayed") + " " + when(s.played)));
+				b.setAttribute("aria-pressed", s.id === sel);
+				b.addEventListener("click", () => { sel = s.id; erased = null; note = ""; drawSaves(); });
+				return b;
+			};
+			const add = el("button", "card add"); add.dataset.open = "new";
+			add.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'; add.append(t("newGame"));
+			const left = $("cards").scrollLeft;
+			$("cards").replaceChildren(...saves.map((s) => card(s)), add, ...trash.map((s) => card(s, true)));
+			$("cards").scrollLeft = left;
+			const live = saves.some((s) => s.id === sel), dead = trash.some((s) => s.id === sel);
+			for (const id of ["play", "export", "erase"]) $(id).hidden = !live || !!note;
+			$("restore").hidden = !dead || !!note;
+			$("toast").hidden = !note; $("undo").hidden = !erased; $("toast").firstElementChild.textContent = note;
+			$("hint").hidden = live || dead || !!note;
+		}
+		/** Runs a save action, then shows the new list; a failure is shown and changes nothing here. */
+		let busy = false;
+		async function act(work, failText) {
+			if (busy) return;
+			busy = true;
+			try { await work(); }
+			catch (e) { console.error(e); erased = null; note = failText || t("failed"); if (screen === "saves") drawSaves(); }
+			busy = false;
+		}
+		const play = (id) => act(async () => { await post("play", { id }); toGame(); });
+		$("cont").addEventListener("click", () => play($("cont").dataset.id));
+		$("play").addEventListener("click", () => play(sel));
+		$("export").addEventListener("click", () => { location.href = "/rte/save/export?id=" + sel; });
+		const restore = (id) => act(async () => { await post("restore", { id }); await load(); sel = id; erased = null; note = ""; drawSaves(); });
+		$("restore").addEventListener("click", () => restore(sel));
+		$("undo").addEventListener("click", () => restore(erased));
+		$("import").addEventListener("click", () => $("file").click());
+		$("file").addEventListener("change", () => {
+			const f = $("file").files[0];
+			$("file").value = "";
+			if (f) act(async () => { const id = await post("import", {}, f); await load(); sel = id; erased = null; note = t("imported"); drawSaves(); setTimeout(() => { if (sel === id && !erased) { note = ""; drawSaves(); } }, 2500); }, t("badImport"));
+		});
+		// Erase: hold the button for 1.2 s. The save goes to the trash, so it can still come back.
+		let holding = null;
+		const release = () => { clearTimeout(holding); $("erase").classList.remove("down"); };
+		const hold = () => {
+			release(); void $("erase").offsetWidth; $("erase").classList.add("down");
+			holding = setTimeout(() => { release(); const s = saves.find((x) => x.id === sel); if (s) act(async () => {
+				await post("erase", { id: s.id }); await load(); erased = s.id; sel = null; note = s.name + " " + t("inTrash"); drawSaves(); }); }, 1200);
+		};
+		$("erase").addEventListener("pointerdown", hold);
+		for (const e of ["pointerup", "pointerleave", "pointercancel", "keyup", "blur"]) $("erase").addEventListener(e, release);
+		$("erase").addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && !e.repeat) { e.preventDefault(); hold(); } });
+
+		// ---- new game
+		const AVATARS = ["4_NavyCP_04", "5_NavyCP_03", "6_NavyCP_02", "7_NavyCP_01", "8_HansCP", "9_ArtCP", "2_PincusCP", "10_ArmyCP_04", "11_ArmyCP_03", "12_ArmyCP_02",
+			"13_ArmyCP_01", "14_AirForceCP_04", "15_AirForceCP_03", "16_AirForceCP_02", "17_AirForceCP_01"].map((n) => n + "_100.png");
+		let avatar = AVATARS[0];
+		function pick(a) {
+			avatar = a;
+			document.querySelector("#new .who img").src = "/img/avatars/" + a;
+			[...$("avs").children].forEach((b, i) => { b.classList.toggle("on", AVATARS[i] === a); b.setAttribute("aria-pressed", AVATARS[i] === a); });
+		}
+		$("avs").append(...AVATARS.map((a, i) => {
+			const b = el("button", "", img("/img/avatars/" + a, "", t("commander") + " " + (i + 1)));
+			b.type = "button"; b.addEventListener("click", () => pick(a));
+			return b;
+		}));
+		pick(avatar);
+		document.querySelector("#new form").addEventListener("submit", (e) => {
+			e.preventDefault();
+			act(async () => { await post("new", { name: $("name").value, avatar }); toGame(); });
+		});
+
+		window.addEventListener("contextmenu", (e) => e.preventDefault());
+		window.addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });
+		translate();
+		load().catch((e) => console.error("saves:", e)).finally(() => open(location.hash === "#saves" ? "saves" : "main"));
+	</script>
+</body>
+</html>

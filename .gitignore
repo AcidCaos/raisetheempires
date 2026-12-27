@@ -1,16 +1,21 @@
-/dist*/
-/.idea
-/build/
-/*.spec
-*.rar
-/log.txt
-/chromium
-/chromium-profile
-/cache
-/save.db
-/instance
-/backup-save-db
-.coverage
-coverage.xml
-test-results.xml
-/tools/ruffle-swf/ffdec/
+# Android / Gradle build output and local settings
+EmpiresAndAllies/.gradle/
+EmpiresAndAllies/build/
+EmpiresAndAllies/app/build/
+EmpiresAndAllies/local.properties
+EmpiresAndAllies/.idea/
+*.iml
+# Downloaded Raise The Empires zip (~600 MB, re-downloaded by the build)
+EmpiresAndAllies/rte-cache/
+# Leftovers from the old Python-based build (not used any more)
+EmpiresAndAllies/rte-pydeps/
+# JVM crash logs
+hs_err_pid*.log
+replay_pid*.log
+# Third-party tool and game-derived files: download / regenerate (see README)
+tools/ffdec/
+tools/ffdec_*.zip
+tools/decomp/
+tools/swf-orig/
+tools/swf-patched/
+*.cpuprofile
