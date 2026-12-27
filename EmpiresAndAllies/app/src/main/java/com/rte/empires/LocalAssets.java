@@ -86,10 +86,7 @@ final class LocalAssets {
         if (rel.contains("..")) return null;
 
         File file = null;
-        // English setting: the page sets the cookie rte_lang=en; use the game's own text, not the
-        // translation mod (same rule as HttpServer).
-        boolean original = rel.equals("assets/29oct2012/en_US.xml") && englishChosen(url);
-        for (int i = original ? -1 : enabledMods.size() - 1; i >= 0; i--) {
+        for (int i = enabledMods.size() - 1; i >= 0; i--) {
             File modDir = new File(gameDir, "mods/" + enabledMods.get(i));
             // .xmldiff / .jsonpatch mods need the Python mod engine
             if (new File(modDir, rel + ".xmldiff").exists() || new File(modDir, rel + ".jsonpatch").exists())
@@ -118,13 +115,6 @@ final class LocalAssets {
         } catch (IOException e) {
             return null; // not found: let the server answer (404 etc.)
         }
-    }
-
-    private static boolean englishChosen(Uri url) {
-        String cookies = android.webkit.CookieManager.getInstance().getCookie(url.getScheme() + "://" + url.getAuthority() + "/");
-        if (cookies == null) return false;
-        for (String c : cookies.split(";")) if (c.trim().equals("rte_lang=en")) return true;
-        return false;
     }
 
     /** URL path -> file path relative to the game folder ("" = empty response, null = not static). */

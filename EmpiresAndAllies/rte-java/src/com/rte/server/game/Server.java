@@ -745,8 +745,6 @@ public final class Server {
             meta = dict("newPVE", 0L, "QuestComponent", incompleteQuests());
         } else {
             user = (PyDict) Py.deepCopy(initUser());
-            Object islandName = session.remove("rte_name");   // typed in the main menu (SaveMenu.create)
-            if (islandName instanceof String) gd(user, "userInfo").put("worldName", islandName);
             session.put("user_object", user);
             session.put("quests", new PyList());
             session.put("save_version", version);
@@ -1018,15 +1016,6 @@ public final class Server {
 
         if (Py.eq(step, "move")) {
             Py.setItem(SaveEngine.lookupObject(id), "position", position);
-            // Not in Python: nothing progressed "move" quest tasks (Q0805 "move an army unit", W126), so those
-            // quests could never finish. Count a move of an object that matches the task's item/subtype filters.
-            Object movedItem;
-            try { movedItem = GameSettings.lookupItemByName(itemName); } catch (RuntimeException e) { movedItem = null; }
-            if (movedItem != null) {
-                QuestEngine.handleQuestProgress(meta, QuestEngine.allLambda(QuestEngine.progressAction("move"),
-                        QuestEngine.progressMatchFilters(movedItem),
-                        (PyFn) a -> Py.lt(a[1], (Object) Py.asLong(Py.get(a[0], "_total")))));
-            }
         }
 
         if (Py.eq(step, "place")) {
@@ -1072,22 +1061,13 @@ public final class Server {
         }
 
         if (Py.eq(step, "sell")) {
-            // Python sold the first object at the same position, whatever it was. When two objects share a
-            // position that removed the wrong one, and the sold building came back on reload. Prefer the
-            // object at that position with the same itemName. Ids are not used: client and server count
-            // them separately and can drift.
             PyList objs = gl(world, "objects");
-            int hit = -1;
             for (int i = 0; i < objs.size(); i++) {
-                Object o = objs.get(i);
-                if (Py.eq(Py.get(o, "position"), position) && Py.eq(Py.get(o, "itemName", null), itemName)) { hit = i; break; }
-            }
-            if (hit < 0) {
-                for (int i = 0; i < objs.size(); i++) {
-                    if (Py.eq(Py.get(objs.get(i), "position"), position)) { hit = i; break; }
+                if (Py.eq(Py.get(objs.get(i), "position"), position)) {
+                    objs.remove(i);
+                    break;
                 }
             }
-            if (hit >= 0) objs.remove(hit);
         }
 
         if (Py.eq(step, "staffPosition")) {

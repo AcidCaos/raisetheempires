@@ -2,6 +2,7 @@ package com.rte.server.http;
 
 import com.rte.server.game.GameSettings;
 import com.rte.server.py.*;
+import com.rte.server.store.SessionStore;
 
 import java.io.File;
 import java.io.IOException;
@@ -77,6 +78,16 @@ final class MobilePage {
         return "img/motds/" + Motds.LIST[java.util.concurrent.ThreadLocalRandom.current().nextInt(Motds.LIST.length)];
     }
 
+    // py: save_engine.py:get_saves  (every stored session that has a user_object)
+    private static List<PyDict> getSaves(SessionStore store) {
+        List<PyDict> out = new ArrayList<>();
+        for (Object[] row : store.all()) {
+            PyDict s = (PyDict) row[1];
+            if (s.containsKey("user_object")) out.add(s);
+        }
+        return out;
+    }
+
     private static Object nested(Object o, String... keys) {
         for (String k : keys) o = Py.get(o, k);
         return o;
@@ -121,19 +132,18 @@ final class MobilePage {
     }
 
     /** Renders templates/mobile.html; returns null if the save is invalid (caller redirects to /save-editor). */
-    static String render(File gameDir, String sid, PyDict session, String hostUrl) throws IOException {
+    static String render(File gameDir, SessionStore store, String sid, PyDict session, String hostUrl) throws IOException {
         if (!validateSave(session, true)) return null;
         File tpl = new File(gameDir, "templates/mobile.html");
         String text = new String(Files.readAllBytes(tpl.toPath()), StandardCharsets.UTF_8);
-        // Only the save being played: the game's server calls know no other saves, so visiting one would fail.
-        List<PyDict> saves = session.containsKey("user_object") ? Collections.singletonList(session) : Collections.emptyList();
+        List<PyDict> saves = getSaves(store);
         Map<String, Object> ctx = new HashMap<>();
         ctx.put("time", Clock.toTimestamp(Clock.now()));
         ctx.put("zid", String.valueOf(zid(sid)));
         ctx.put("version", VERSION);
-        ctx.put("allies", Json.dump(alliesFriend(saves)).replace("<", "\\u003c"));   // goes into a <script>
+        ctx.put("allies", Json.dump(alliesFriend(saves)));
         ctx.put("app_friends", Json.dump(alliesId(saves)));
-        Object world = session.containsKey("user_object") ? nested(session, "user_object", "userInfo", "worldName") : Py.get(session, "rte_name", "Emperor");
+        Object world = session.containsKey("user_object") ? nested(session, "user_object", "userInfo", "worldName") : "Emperor";
         ctx.put("worldname", world);
         ctx.put("picture", avatarPic(session));
         ctx.put("motd", motd());

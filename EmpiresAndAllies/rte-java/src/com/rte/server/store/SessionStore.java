@@ -188,7 +188,6 @@ public final class SessionStore {
 
     /** Atomic write (temp file + rename); skipped when the text is unchanged. */
     private synchronized void writeText(String sid, String text) throws IOException {
-        if (!cache.containsKey(sid)) return;   // erased while this write was waiting
         Integer prev = lastWritten.get(sid);
         if (prev != null && prev == text.hashCode() && file(sid).isFile()) return;
         File f = file(sid);
@@ -220,74 +219,6 @@ public final class SessionStore {
         cache.remove(sid);
         lastWritten.remove(sid);
         file(sid).delete();
-    }
-
-    // ---- Trash: erased saves stay in <dataDir>/trash/<sid>.<time erased>.json for a week -----------
-    public static final long TRASH_MS = 7L * 24 * 3600 * 1000;
-
-    private File trashDir() { return new File(dir.getParentFile(), "trash"); }
-
-    public long lastModified(String sid) { return file(sid).lastModified(); }
-
-    /** Moves a save to the trash. */
-    public void trash(String sid) throws IOException {
-        ReentrantLock l = lockFor(sid);
-        l.lock();
-        try {
-            PyDict d = load(sid);
-            if (d == null) throw new IOException("no such save");
-            saveNow(sid, d);
-            synchronized (this) {
-                trashDir().mkdirs();
-                Files.move(file(sid).toPath(), new File(trashDir(), sid + "." + System.currentTimeMillis() + ".json").toPath());
-                cache.remove(sid);
-                dirty.remove(sid);
-                lastWritten.remove(sid);
-            }
-        } finally {
-            l.unlock();
-        }
-    }
-
-    /** Brings a save back from the trash. */
-    public void restore(String sid) throws IOException {
-        File f = trashed().get(sid);
-        if (f == null) throw new IOException("not in the trash");
-        if (exists(sid)) throw new IOException("save exists");
-        Files.move(f.toPath(), file(sid).toPath());
-    }
-
-    /** Saves in the trash (sid, file); deletes the ones older than a week. */
-    public java.util.Map<String, File> trashed() {
-        java.util.Map<String, File> out = new java.util.TreeMap<>();
-        File[] files = trashDir().listFiles();
-        if (files != null) for (File f : files) {
-            String[] p = f.getName().split("\\.");
-            if (p.length != 3 || !validSid(p[0]) || !p[1].matches("\\d{1,18}")) continue;
-            if (System.currentTimeMillis() - Long.parseLong(p[1]) > TRASH_MS) f.delete();
-            else out.put(p[0], f);
-        }
-        return out;
-    }
-
-    /** Reads a save's text (session file, trash or import); throws when it is damaged. */
-    public static PyDict parse(String text) {
-        PyDict d = (PyDict) TaggedJson.load(Json.parse(text));
-        decodeObjects(d);
-        return d;
-    }
-
-    /** The save as text, to export it. */
-    public String text(String sid) throws IOException {
-        ReentrantLock l = lockFor(sid);
-        l.lock();
-        try {
-            PyDict d = load(sid);
-            if (d == null) throw new IOException("no such save");
-            return Json.dump(TaggedJson.dump(d), true);
-        } finally {
-            l.unlock();
-        }
     }
 
     public List<String> listSids() {

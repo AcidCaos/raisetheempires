@@ -26,6 +26,10 @@ public final class QuestSettings {
     public static Object prequels;
     /** py global: debut_quests */
     public static Object debutQuests;
+    /** py global: language_strings (dict, shared instance with LanguageSettings) */
+    public static Object languageStrings;
+    /** py global: quest_titles */
+    public static Object questTitles;
 
     // py: quest_settings.py:8 read_quest_settings
     public static Object readQuestSettings() {
@@ -68,6 +72,22 @@ public final class QuestSettings {
         debutQuests = debut;
         pre.putAll(debut);
         prequels = pre;
+
+        PyDict ls = (PyDict) LanguageSettings.languageStrings();
+        languageStrings = ls;
+        PyDict titles = new PyDict();
+        for (Object q : iter(quests)) {
+            String title = splitLast(Py.get(q, "_title"));
+            titles.put(Py.get(q, "_name"), Py.get(ls, title, "No title"));
+        }
+        questTitles = titles;
+    }
+
+    // s.split(":")[-1]
+    private static String splitLast(Object o) {
+        if (!(o instanceof String)) throw new PyException("AttributeError", "'" + Py.typeName(o) + "' object has no attribute 'split'");
+        String s = (String) o;
+        return s.substring(s.lastIndexOf(':') + 1);
     }
 
     static {

@@ -39,22 +39,6 @@
 			};
 		})();
 	</script>
-	<script>
-		// Ruffle's memory grows in 64 KB steps, and each step costs milliseconds: one shop opening uses about
-		// 100 MB and froze the game. Allocating and freeing one big block leaves that room ready from the start.
-		// Untouched memory takes no RAM. If the device refuses, a smaller block is tried, then none.
-		const wasmStart = WebAssembly.instantiateStreaming;
-		WebAssembly.instantiateStreaming = async (...args) => {
-			const result = await wasmStart.apply(WebAssembly, args);
-			const x = result.instance.exports;
-			for (const mb of [700, 400]) {
-				try { x.__wbindgen_free(x.__wbindgen_malloc(mb << 20, 8), mb << 20, 8); break; } catch (e) { console.warn("heap reserve " + mb + " MB:", e); }
-			}
-			return result;
-		};
-	</script>
-	<link rel="stylesheet" href="/css/rte.css"/>
-	<script src="/js/rte.js"></script>
 	<script src="/js/ruffle/ruffle.js"></script>
 	<script src="/js/empires.js"></script>
 	<script src="/js/session.js"></script>
@@ -82,16 +66,13 @@
 		#stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
 		#ruffle { width: 1000px; height: 750px; flex: none; transform-origin: center center; }
 		ruffle-player { width: 1000px; height: 750px; display: block; }
-		#loading_game { position: fixed; inset: 0; z-index: 10; }
-		#loading_game .side { position: absolute; right: 0; top: 0; bottom: 0; width: calc(15.6rem + var(--r)); padding-right: calc(var(--r) - .9rem); display: flex; box-shadow: 0 0 1rem #000; }
-		#loading_game .panel { flex: 1; padding: .5rem .7rem .8rem; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
-		#loading_game .side img { width: 100%; }
-		#loading_game .tip { border: .6rem solid transparent; border-image: url(/img/menu/tray.svg) 8 fill; font-weight: 500; }
-		#load_label { font: italic 1.35rem/1.2 "Lilita One", sans-serif; color: #fff; -webkit-text-stroke: .3rem #450003; paint-order: stroke fill; margin: 0 0 .4rem; overflow-wrap: anywhere; }
-		#progress_bar { height: 1.5rem; border: 3px solid #450003; border-radius: .5rem; background: #5b3a26; overflow: hidden; }
-		#inner_progress_bar { width: 5%; height: 100%; background: linear-gradient(#ffe37a, #ffc20e 45%, #f7941d); transition: width 1s linear; }
+		#loading_game { position: fixed; inset: 0; background: #000 url('{{ motd | safe }}') center/cover no-repeat;
+			display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 12vh; z-index: 10; }
+		#loading_message { color: #fff; font-size: 5vmin; text-shadow: 0 0 6px #000; margin: 0 0 2vmin; text-align: center; }
+		#progress_bar { width: 50vmin; height: 2.6vmin; border-radius: 2vmin; overflow: hidden; background: #6d5554; }
+		#inner_progress_bar { width: 5%; height: 100%; background: #e6b104; transition: width 1s linear; }
 		#flash_enabler { display: none; }
-		#rotate { display: none; position: fixed; inset: 0; z-index: 70; background: #000; color: #fff;
+		#rotate { display: none; position: fixed; inset: 0; z-index: 20; background: #000; color: #fff;
 			font-size: 6vmin; align-items: center; justify-content: center; text-align: center; padding: 8vmin; }
 		@media (orientation: portrait) { #rotate { display: flex; } }
 		#fs { position: fixed; right: 1.5vmin; bottom: 1.5vmin; z-index: 15; opacity: .35; background: #222; color: #fff;
@@ -101,48 +82,53 @@
 <body>
 	<div id="stage"><div id="ruffle"></div></div>
 
-	<div id="loading_game" class="rte">
-		<div class="art"><img class="back" src="{{ motd | safe }}" alt=""/><img class="pic" src="{{ motd | safe }}" alt=""/></div>
-		<div class="side wood"><div class="panel">
-			<img src="/img/menu/logo.png" alt="Empires &amp; Allies"/>
-			<div class="tip"><h2 data-t="tip"></h2><p id="tip"></p></div>
-			<div>
-				<p id="load_label" data-t="loading"></p>
-				<div id="progress_bar"><div id="inner_progress_bar"></div></div>
-			</div>
-		</div></div>
-		<p id="loading_message" hidden></p><!-- empires.js writes its English status here -->
+	<div id="loading_game">
+		<p id="loading_message">Loading game...</p>
+		<div id="progress_bar"><div id="inner_progress_bar"></div></div>
 		<div id="flash_enabler"></div>
 	</div>
 	<style>
-		#side { position: fixed; right: var(--r); top: 2.6rem; z-index: 40; display: flex; flex-direction: column; gap: .5rem; }
-		/* World map and battle: only the menu button, in the corner that is free there. */
-		#side.alone { right: auto; left: max(.4rem, env(safe-area-inset-left)); top: auto; bottom: .4rem; }
-		/* Battle with side panels: top left in the left panel (FullScreenBorders.as; its field is 760x640). */
-		#side.battle { left: max(.4rem, calc(25vw - 52.5vh)); top: 3.2vh; bottom: auto; }
-		#side .btn { width: 3rem; }
-		#placeHint { position: fixed; top: 3.2rem; left: 50%; transform: translateX(-50%); z-index: 40; padding: .3rem .9rem; border-radius: 1rem; background: rgba(20,8,6,.78); color: #fff; font-size: .95rem; pointer-events: none; white-space: nowrap; }
-		#friends { position: fixed; left: max(.75rem, env(safe-area-inset-left)); bottom: .4rem; z-index: 40; font-size: 1.05rem; }
-		.over { position: fixed; inset: 0; z-index: 50; background: rgba(20,8,6,.68); display: flex; align-items: center; justify-content: center; }
-		.over .panel { width: 22.5rem; max-height: 97vh; overflow-y: auto; padding: .1rem .6rem; display: flex; flex-direction: column; gap: .75rem; }
-		.over h1 { font-size: 2rem; line-height: 1.1; align-self: center; }
-		.over .panel > p { text-align: center; margin-top: -.6rem; min-height: 1.3em; }
-		.over .btn { min-height: 3.2rem; }
-		#settings .panel { width: min(54rem, 94vw); }
-		.foot { display: flex; align-items: center; gap: .6rem; } .foot h1 { margin-right: auto; } .foot .btn { min-height: 2.9rem; }
-		#medals .opts { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+		#gear { position: fixed; left: 6px; bottom: 6px; z-index: 40; width: 38px; height: 38px; border-radius: 50%;
+			border: 2px solid #c9a24a; background: rgba(20,20,40,.55); color: #ffd36b; font-size: 22px; line-height: 32px;
+			text-align: center; padding: 0; opacity: .75; }
+		#settings { display: none; position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.55);
+			align-items: center; justify-content: center; font-family: sans-serif; }
+		#settings .card { background: #2b2b55; border: 3px solid #c9a24a; border-radius: 12px; padding: 14px 18px;
+			color: #fff; min-width: 320px; max-width: 92vw; max-height: 92vh; overflow: auto; }
+		#settings h3 { margin: 0 0 10px; color: #ffd36b; font-size: 18px; }
+		#settings .row { margin: 8px 0; }
+		#settings .label { font-size: 13px; color: #ccd; margin-bottom: 4px; }
+		#settings .opts { display: flex; gap: 6px; flex-wrap: wrap; }
+		#settings button.opt { background: #3d3d7a; color: #fff; border: 1px solid #6b6bb0; border-radius: 8px;
+			padding: 7px 12px; font-size: 14px; }
+		#settings button.opt.on { background: #c9a24a; color: #222; border-color: #ffd36b; font-weight: bold; }
+		#settings .note { font-size: 12px; color: #aab; margin-top: 2px; }
+		#settings .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+		#settings .actions button { border: 0; border-radius: 8px; padding: 8px 14px; font-size: 14px; }
+		#apply { background: #6bbf3b; color: #fff; display: none; }
+		#closeSettings { background: #555; color: #fff; }
+		/* Medal menu (the game's "+" next to the medals opens it) -- same look as the settings card */
+		#medals { display: none; position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.55);
+			align-items: center; justify-content: center; font-family: sans-serif; }
+		#medals .card { background: #2b2b55; border: 3px solid #c9a24a; border-radius: 12px; padding: 14px 18px; color: #fff; min-width: 300px; }
+		#medals h3 { margin: 0 0 10px; color: #ffd36b; font-size: 18px; }
+		#medals .opts { display: flex; gap: 8px; flex-wrap: wrap; }
+		#medals .opts button { background: #3d3d7a; color: #fff; border: 1px solid #6b6bb0; border-radius: 8px; padding: 10px 16px; font-size: 16px; }
+		#medalsNote { font-size: 13px; color: #ccd; margin-top: 10px; min-height: 18px; }
+		#medals .actions { display: flex; justify-content: flex-end; margin-top: 10px; }
+		#closeMedals { border: 0; border-radius: 8px; padding: 8px 14px; font-size: 14px; background: #555; color: #fff; }
 	</style>
-	<div id="medals" class="over rte" hidden>
-		<div class="panel">
-			<h1 data-t="addMedals"></h1>
-			<p id="medalsNote" role="status"></p>
+	<div id="medals">
+		<div class="card">
+			<h3>Add medals</h3>
 			<div class="opts">
-				<button class="btn" data-n="10">+10</button>
-				<button class="btn" data-n="100">+100</button>
-				<button class="btn" data-n="1000">+1,000</button>
-				<button class="btn" data-n="10000">+10,000</button>
+				<button data-n="10">+10</button>
+				<button data-n="100">+100</button>
+				<button data-n="1000">+1,000</button>
+				<button data-n="10000">+10,000</button>
 			</div>
-			<button class="btn plain" id="closeMedals" data-t="close"></button>
+			<div id="medalsNote"></div>
+			<div class="actions"><button id="closeMedals">Close</button></div>
 		</div>
 	</div>
 	<script>
@@ -150,9 +136,9 @@
 		// originally). Here it opens the medal menu: the server adds the medals to the save, then the game is told.
 		(function () {
 			const panel = document.getElementById("medals"), note = document.getElementById("medalsNote");
-			const show = () => { note.textContent = ""; panel.hidden = false; };
+			const show = () => { note.textContent = ""; panel.style.display = "flex"; };
 			ZYFrameManager.switchToTab = function (tab) { if (tab === "money") show(); };
-			document.getElementById("closeMedals").addEventListener("click", () => { panel.hidden = true; });
+			document.getElementById("closeMedals").addEventListener("click", () => { panel.style.display = "none"; });
 			panel.querySelectorAll("button[data-n]").forEach((b) => b.addEventListener("click", async () => {
 				const n = Number(b.dataset.n);
 				try {
@@ -160,107 +146,87 @@
 					if (!r.ok) throw new Error(await r.text());
 					const p = document.querySelector("ruffle-player, ruffle-object, ruffle-embed");
 					const now = p && p.rteAddCash ? p.rteAddCash(n) : -1;
-					note.textContent = "+" + n.toLocaleString() + " " + t("medals") + (now >= 0 ? " (" + t("nowMedals") + " " + now.toLocaleString() + ")" : ": " + t("medalsLater"));
-				} catch (e) { note.textContent = t("noMedals") + ": " + e.message; }
+					note.textContent = "+" + n.toLocaleString() + " medals" + (now >= 0 ? " (now " + now.toLocaleString() + ")" : " - restart the game to see them");
+				} catch (e) { note.textContent = "Could not add medals: " + e.message; }
 			}));
 		})();
 	</script>
-	<div id="side" class="rte alone">
-		<button id="gear" class="btn icon" data-tl="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-		<button id="zin" class="btn icon" data-tl="zoomIn" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-		<button id="zout" class="btn icon" data-tl="zoomOut" hidden><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-	</div>
-	<div id="placeHint" class="rte" data-t="placeHint" hidden></div>
-	<button id="friends" class="btn rte" aria-expanded="false" hidden><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 010 8M18 14c3 1 4 3 4 6"/></svg><span></span></button>
-	<div id="pause" class="over rte" hidden>
-		<div class="panel">
-			<h1 data-t="paused"></h1>
-			<p id="pauseNote" role="status">{{ worldname }}</p>
-			<button class="btn go" id="resume" data-t="resume"></button>
-			<button class="btn" id="toSettings" data-t="settings"></button>
-			<button class="btn" data-leave="/menu#saves" data-t="loadGame"></button>
-			<button class="btn plain" data-leave="/menu" data-t="mainMenu"></button>
-		</div>
-	</div>
-	<div id="settings" class="over rte" hidden>
-		<div class="panel">
-			<div class="foot"><h1 data-t="settings"></h1><button class="btn go" id="apply" data-t="apply" hidden></button><button class="btn plain" id="closeSettings" data-t="close"></button></div>
-			<div class="rows"></div>
+	<button id="gear" aria-label="Settings">&#9881;</button>
+	<div id="settings">
+		<div class="card">
+			<h3>Settings</h3>
+			<div class="row">
+				<div class="label">Language / Bahasa</div>
+				<div class="opts" data-key="lang" data-restart="1">
+					<button class="opt" data-v="id">Bahasa Indonesia</button>
+					<button class="opt" data-v="en">English</button>
+				</div>
+			</div>
+			<div class="row">
+				<div class="label">UI size</div>
+				<div class="opts" data-key="ui">
+					<button class="opt" data-v="normal">Normal</button>
+					<button class="opt" data-v="large">Large</button>
+					<button class="opt" data-v="xlarge">Extra large</button>
+				</div>
+				<div class="note">Bigger buttons and text, a bit less map on screen.</div>
+			</div>
+			<div class="row">
+				<div class="label">Graphics</div>
+				<div class="opts" data-key="gfx" data-restart="1">
+					<button class="opt" data-v="smooth">Smooth</button>
+					<button class="opt" data-v="balanced">Balanced</button>
+					<button class="opt" data-v="sharp">Sharp</button>
+				</div>
+				<div class="note">Smooth = fastest (no anti-aliasing). Sharp = best looking, slowest.</div>
+			</div>
+			<div class="row">
+				<div class="label">Touch controls</div>
+				<div class="opts" data-key="touch" data-restart="1">
+					<button class="opt" data-v="simple">Simple</button>
+					<button class="opt" data-v="advanced">Advanced</button>
+				</div>
+				<div class="note">Simple: tap, drag, pinch. Advanced: also hold ~0.4 s then slide to move the cursor without clicking.</div>
+			</div>
+			<div class="row">
+				<div class="label">Renderer (advanced)</div>
+				<div class="opts" data-key="renderer" data-restart="1">
+					<button class="opt" data-v="auto">Auto</button>
+					<button class="opt" data-v="wgpu-webgl">WGPU-WebGL</button>
+					<button class="opt" data-v="webgl">WebGL</button>
+				</div>
+				<div class="note">Try another one if the game is choppy. Auto uses the first that works.</div>
+			</div>
+			<div class="actions">
+				<button id="apply">Restart game to apply</button>
+				<button id="closeSettings">Close</button>
+			</div>
 		</div>
 	</div>
 	<script>
 		(function () {
-			const $ = (id) => document.getElementById(id), pause = $("pause"), panel = $("settings");
-			const player = () => document.querySelector("ruffle-player, ruffle-object, ruffle-embed");
-			let leaving = false;
-			// The game stands still while the menu is open.
-			function run(on) { try { const r = player().ruffle(); on ? r.resume() : r.suspend(); } catch (e) { console.warn("pause:", e); } }
-			function openPause() { if (leaving || !pause.hidden || !panel.hidden) return; pause.hidden = false; if (window.__gameLoaded) run(false); }
-			function resume() { if (leaving) return; pause.hidden = panel.hidden = true; run(true); }
-			// The game holds its latest actions for up to 5 s: have it send them before leaving the page.
-			async function leave(go) {
-				if (leaving) return;
-				leaving = true;
-				$("pauseNote").textContent = t("saving"); $("apply").textContent = t("saving");
-				run(true);
-				const p = player(), end = Date.now() + 6000;
-				try {
-					if (window.__gameLoaded && p.rteFlush) {
-						while (p.rteFlush() > 0 && Date.now() < end) await new Promise((r) => setTimeout(r, 200));
-						await new Promise((r) => setTimeout(r, 300));   // the last call is on its way to the server
-					}
-				} catch (e) { console.warn("flush:", e); }
-				go();
+			const panel = document.getElementById("settings");
+			const applyBtn = document.getElementById("apply");
+			let needsRestart = false;
+			function refresh() {
+				panel.querySelectorAll(".opts").forEach((g) => {
+					g.querySelectorAll("button.opt").forEach((b) => b.classList.toggle("on", settings[g.dataset.key] === b.dataset.v));
+				});
+				applyBtn.style.display = needsRestart ? "inline-block" : "none";
 			}
-			$("gear").addEventListener("click", openPause);
-			$("resume").addEventListener("click", resume);
-			pause.addEventListener("click", (e) => {
-				const to = e.target.dataset.leave;
-				if (to) leave(() => { const [path, hash] = to.split("#"); location.href = path + location.search + (hash ? "#" + hash : ""); });
+			document.getElementById("gear").addEventListener("click", () => { refresh(); panel.style.display = "flex"; });
+			document.getElementById("closeSettings").addEventListener("click", () => { panel.style.display = "none"; });
+			applyBtn.addEventListener("click", () => location.reload());
+			panel.querySelectorAll(".opts").forEach((g) => {
+				g.addEventListener("click", (e) => {
+					const b = e.target.closest("button.opt");
+					if (!b || settings[g.dataset.key] === b.dataset.v) return;
+					settings[g.dataset.key] = b.dataset.v;
+					saveSettings();
+					if (g.dataset.restart) needsRestart = true; else fitStage();
+					refresh();
+				});
 			});
-			$("toSettings").addEventListener("click", () => { if (leaving) return; pause.hidden = true; panel.hidden = false; drawSettings(panel.querySelector(".rows"), changed); });
-			$("closeSettings").addEventListener("click", () => { if (leaving) return; panel.hidden = true; pause.hidden = false; });
-			$("apply").addEventListener("click", () => leave(() => location.reload()));
-			function changed(key, restart) {
-				if (restart) $("apply").hidden = false;
-				if (key === "lang") { translate(); showHud(); }
-				if (key === "ui") fitStage();
-				if (key === "sound") setSound();
-			}
-			// The game says which buttons fit what is on screen (see rteHud in GameSettingsInit.as).
-			let hud = 0;
-			function showHud() {
-				const open = hud & 4;
-				$("side").hidden = !!open;
-				$("side").classList.toggle("alone", !(hud & 3));
-				$("side").classList.toggle("battle", !!(hud & 16));
-				$("zin").hidden = $("zout").hidden = !(hud & 1);
-				$("placeHint").hidden = !(hud & (settings.touch === "advanced" ? 64 : 192));
-				$("placeHint").textContent = t(hud & 128 ? "moveHint" : "placeHint");
-				$("friends").hidden = !(hud & 2) || !!open;
-				$("friends").lastElementChild.textContent = t(hud & 8 ? "hide" : "friends");
-				$("friends").setAttribute("aria-expanded", !!(hud & 8));
-			}
-			function askHud() {
-				if (!window.__gameLoaded || document.hidden || !pause.hidden || !panel.hidden) return;
-				try { const now = player().rteHud(); if (now !== hud) { if (!hud) setSound(); if (now & ~hud & 32) window.rtePlaceNew(); hud = now; showHud(); } } catch (e) {}
-			}
-			setInterval(askHud, 500);
-			// A tap may open a menu under these buttons: look again at once.
-			addEventListener("pointerup", () => setTimeout(askHud, 100), true);
-			$("zin").addEventListener("click", () => player().rteZoom(true));
-			$("zout").addEventListener("click", () => player().rteZoom(false));
-			$("friends").addEventListener("click", () => { player().rteFriends(!(hud & 8)); askHud(); });
-			/** Android's back button: true = handled here. */
-			window.rteBack = () => {
-				if (!$("medals").hidden) $("medals").hidden = true;
-				else if (!panel.hidden) $("closeSettings").click();
-				else if (!pause.hidden) resume();
-				else openPause();
-				return true;
-			};
-			translate();
-			$("tip").textContent = TIPS[Math.floor(Math.random() * TIPS.length)][settings.lang === "en" ? 1 : 0];
 		})();
 	</script>
 	<div id="perf" style="display:none;position:fixed;left:4px;top:4px;z-index:30;font:11px/1.35 monospace;color:#7CFC00;background:rgba(0,0,0,.6);padding:2px 6px;border-radius:4px;pointer-events:none;white-space:pre"></div>
@@ -305,7 +271,7 @@
 			}, 1000);
 		})();
 	</script>
-	<div id="rotate" data-t="rotate"></div>
+	<div id="rotate">Rotate your phone to landscape to play</div>
 	<button id="fs" onclick="goFullscreen()">&#x26F6;</button>
 	<script>/* inside the Android app (WebView) the app is already fullscreen */
 		if (/; wv\)/.test(navigator.userAgent) || /EmpiresApp/.test(navigator.userAgent)) document.getElementById("fs").style.display = "none";</script>
@@ -313,19 +279,23 @@
 	<script>
 
 		// --- Touch controls -------------------------------------------------------
-		// Empires & Allies was made for a mouse. Two kinds of touch input live here:
-		// * On the island the fingers move the camera directly (rteCamera in GameSettingsInit.as): one finger
-		//   drags the map and lets it glide on, two fingers zoom and move it smoothly. A tap clicks, also when it
-		//   just misses a building. Holding shows what is under the finger. A new or moved building is dragged
-		//   from anywhere and put down by tapping it; near the edge of the screen the map moves along. With the
-		//   move tool, holding a building picks it up and lifting the finger puts it down.
-		// * Everywhere else (buttons, windows, battles, the tutorial) a touch becomes mouse input: tap = click,
-		//   drag = click-drag. The setting "mouse" uses this on the island too; there, holding ~0.4 s and
-		//   sliding moves the cursor without clicking.
+		// Empires & Allies was made for a mouse. Touches on the game are turned into mouse
+		// input here, so the game behaves as if a mouse were used:
+		//   tap                 -> cursor jumps to the finger, then click
+		//   drag                -> click-and-drag (scroll the map, move things)
+		//   hold ~0.4 s, slide  -> move the cursor WITHOUT clicking (hover / aim);
+		//                          lift to stop, then tap to act
+		//   two-finger pinch    -> zoom the island in / out (presses the game's zoom buttons)
 		(function () {
 			const HOLD_MS = 400, SLOP = 10, PINCH_STEP = 1.35;
+			// "simple" (default): touches go to the game as they are (Ruffle's own touch support),
+			// plus a mouse-over right before each touch and two-finger pinch zoom.
+			// "advanced": touches are fully converted to mouse input (drag = click-drag,
+			// hold + slide = move the cursor without clicking).
 			let ADV = false;
 			try { ADV = (JSON.parse(localStorage.getItem("rte_mobile_settings") || "{}").touch === "advanced"); } catch (e) {}
+			const simple = { touches: new Map(), pinching: false, base: 0, first: null };
+			function sdist() { const p = [...simple.touches.values()]; return Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); }
 			let canvas = null;
 			function getCanvas() {
 				if (canvas && canvas.isConnected) return canvas;
@@ -400,120 +370,22 @@
 			function showRing(x, y) { ring.style.left = x + "px"; ring.style.top = y + "px"; ring.style.display = "block"; }
 			function hideRing() { ring.style.display = "none"; }
 
+			// Game zoom buttons: top-right column, in game-stage coordinates from the right edge.
 			function pressZoom(zoomIn) {
-				try { document.querySelector("ruffle-player").rteZoom(zoomIn); } catch (e) {}   // the game is still loading
+				const box = document.getElementById("ruffle");
+				const rect = box.getBoundingClientRect();
+				const w = parseFloat(box.style.width) || 1000;
+				const s = rect.width / w;
+				const x = rect.left + (w - 22) * s, y = rect.top + (zoomIn ? 196 : 173) * s;
+				hover(x, y, 1); down(x, y, 1); up(x, y, 1);
 			}
 
-			const game = () => document.querySelector("ruffle-player");
-			// What the cursor is on, see rteTouch: 0 = use the mouse.
-			function under() { try { return ADV ? 0 : game().rteTouch() | 0; } catch (e) { return 0; } }
-			function stageScale() { const c = getCanvas(); return c.offsetWidth / c.getBoundingClientRect().width; }
-
 			const touches = new Map();
-			let mode = "idle";      // idle | pending | drag | hover | pinch (mouse) | pan | look | carry | camera (island)
+			let mode = "idle";      // idle | pending | drag | hover | pinch
 			let primary = null, holdTimer = null, pinchBase = 0;
-			let kind = 0;           // under() for the first finger
 			function dist() {
 				const p = [...touches.values()];
 				return Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
-			}
-
-			// --- camera: finger movements are added up and handed to the game once per frame
-			let move = null, frame = 0, glide = null, lastCenter = null, lastDist = 0, zoomed = false, trail = [];
-			function camera(dx, dy, zoom, x, y) {
-				if (!move) move = { dx: 0, dy: 0, zoom: 1, x: 0, y: 0 };
-				move.dx += dx; move.dy += dy; move.zoom *= zoom; move.x = x; move.y = y;
-				if (!frame) frame = requestAnimationFrame(applyCamera);
-			}
-			function applyCamera() {
-				frame = 0;
-				const m = move, c = getCanvas();
-				move = null;
-				if (!m || !c) return;
-				const k = stageScale(), r = c.getBoundingClientRect();
-				try { game().rteCamera(m.dx * k, m.dy * k, m.zoom, (m.x - r.left) * k, (m.y - r.top) * k); } catch (e) {}
-				// a building waiting for its place stays where it is on the island
-				if (curX !== null) { curX = m.x + (curX + m.dx - m.x) * m.zoom; curY = m.y + (curY + m.dy - m.y) * m.zoom; }
-			}
-			function endCamera(zoom) {
-				if (frame) { cancelAnimationFrame(frame); applyCamera(); }
-				try { game().rteCameraEnd(zoom); } catch (e) {}
-			}
-			function center() {
-				const p = [...touches.values()];
-				return { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2 };
-			}
-			// The map glides on after a quick swipe.
-			function startGlide(x, y) {
-				const now = performance.now(), from = trail.find((p) => now - p.t < 90), last = trail[trail.length - 1];
-				if (!from || last.t - from.t < 8 || now - last.t > 50) return endCamera(false);
-				let vx = (last.x - from.x) / (last.t - from.t), vy = (last.y - from.y) / (last.t - from.t), prev = now;
-				if (Math.hypot(vx, vy) < 0.15) return endCamera(false);
-				glide = requestAnimationFrame(function step(t) {
-					const dt = Math.min(50, Math.max(0, t - prev)), slow = Math.exp(-dt / 325);
-					prev = t;
-					camera(vx * dt, vy * dt, 1, x, y);
-					vx *= slow; vy *= slow;
-					if (Math.hypot(vx, vy) > 0.03) glide = requestAnimationFrame(step);
-					else { glide = null; endCamera(false); }
-				});
-			}
-			function stopGlide() { if (glide) { cancelAnimationFrame(glide); glide = null; endCamera(false); } }
-			let unhoverTimer = null;
-			function unhover() { clearTimeout(unhoverTimer); try { game().rteUnhover(); } catch (e) {} }
-			// A new building appears in the middle of the screen instead of under the shop's button.
-			window.rtePlaceNew = () => { if (!touches.size) { unpark(innerWidth / 2, innerHeight / 2); hover(innerWidth / 2, innerHeight / 2, 1); } };
-			// A finger is wider than a cursor: when nothing is under it, look around it. Mostly below, because
-			// the signs that float over a building do not count as the building. Leaves the cursor on the find.
-			const AROUND = [[0, 12], [0, 24], [0, 36], [-12, 0], [12, 0], [0, -12], [-10, 10], [10, 10]];
-			function aim(x, y) {
-				if (kind & 2) return;
-				for (const [dx, dy] of AROUND) { hover(x + dx, y + dy, 1); if ((under() & 3) === 3) return; }
-				hover(x, y, 1);
-			}
-			// --- a building in hand
-			const EDGE = 70;        // this close to the edge of the screen the map moves along
-			let carrying = 0, dropIt = false;
-			function carry() {
-				mode = "carry";
-				try { game().rteHold(true); } catch (e) {}
-				let prev = performance.now(), x = null, y = null, moved = false;
-				// (only when it was dragged towards that edge: a building picked up there stays put)
-				const startX = Math.min(innerWidth - 24, Math.max(24, curX)), startY = Math.min(innerHeight - 24, Math.max(24, curY));
-				const push = (p, size, start) => p < EDGE && p < start - 8 ? (EDGE - p) / EDGE : p > size - EDGE && p > start + 8 ? (size - EDGE - p) / EDGE : 0;
-				cancelAnimationFrame(carrying);
-				carrying = requestAnimationFrame(function step(now) {
-					if (mode !== "carry") { if (moved) endCamera(false); return; }
-					const dt = Math.min(50, Math.max(0, now - prev)) * 0.7;
-					let dx = push(curX, innerWidth, startX) * dt, dy = push(curY, innerHeight, startY) * dt;
-					prev = now;
-					const at = (dx || dy) && heldAt();
-					if (at && Math.hypot(at.x - curX, at.y - curY) > 120) dx = dy = 0;   // it is at the end of the world
-					if (dx || dy) {
-						const cx = curX, cy = curY;
-						camera(dx, dy, 1, cx, cy);
-						cancelAnimationFrame(frame); applyCamera();
-						curX = cx; curY = cy; moved = true;
-					}
-					if (dx || dy || x !== curX || y !== curY) { x = curX; y = curY; hover(x, y, 1); }
-					carrying = requestAnimationFrame(step);
-				});
-			}
-			function letGo() { hover(curX, curY, 1); try { game().rteHold(false); } catch (e) {} }
-			// The middle of the building in hand, on the screen.
-			function heldAt() {
-				try {
-					const p = game().rteHeldAt().split(",").map(Number), k = stageScale(), r = getCanvas().getBoundingClientRect();
-					if (p.length === 2) return { x: r.left + p[0] / k, y: r.top + p[1] / k };
-				} catch (e) {}
-				return null;
-			}
-			// The building just picked up stays where it is: the cursor goes to its middle.
-			function grab() {
-				if (ADV || !(under() & 8)) return false;
-				const at = heldAt();
-				if (at) hover(at.x, at.y, 1);
-				return true;
 			}
 			function swallow(e) { e.stopImmediatePropagation(); e.preventDefault(); }
 
@@ -532,52 +404,32 @@
 					"inGame=" + inGame(e), "target=" + (e.composedPath()[0].id || e.composedPath()[0].tagName));
 				if (e.pointerType !== "touch" || !inGame(e)) return;
 				swallow(e);
-				clearTimeout(unhoverTimer);
-				unpark(e.clientX, e.clientY);
+				clearTimeout(parkTimer);
+				if (parked) { parked = false; send("pointerenter", e.clientX, e.clientY, e.pointerId, 0, -1); }   // Ruffle ignores input until the cursor re-enters
 				touches.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY });
 				if (touches.size === 1) {
-					stopGlide();
-					const oldX = curX, oldY = curY;
-					primary = e.pointerId; mode = "pending"; trail = [];
+					primary = e.pointerId; mode = "pending";
 					hover(e.clientX, e.clientY, primary);   // cursor jumps under the finger right away
-					kind = under();
-					if (kind & 8 && oldX !== null) hover(oldX, oldY, primary);   // the building stays; it is dragged from anywhere
 					clearTimeout(holdTimer);
-					if (ADV || (kind && !(kind & 8))) holdTimer = setTimeout(() => {
+					if (ADV) holdTimer = setTimeout(() => {
 						if (mode !== "pending") return;
 						const t = touches.get(primary);
-						if ((kind & 18) === 18) { hover(t.x, t.y, 1); down(t.x, t.y, 1); up(t.x, t.y, 1); }
-						if ((kind & 18) === 18 && grab()) { kind |= 8; dropIt = true; carry(); }
-						else mode = ADV ? "hover" : "look";
-						if (ADV) showRing(t.x, t.y);
+						mode = "hover"; showRing(t.x, t.y);
 						try { navigator.vibrate && navigator.vibrate(15); } catch (err) {}
 					}, HOLD_MS);
 				} else if (touches.size === 2) {
 					clearTimeout(holdTimer);
 					const t = touches.get(primary);
 					if (mode === "drag" && t) up(t.x, t.y, primary);   // end the drag, no click
-					if (mode === "carry") { letGo(); dropIt = false; }
-					hideRing(); pinchBase = dist();
-					if (kind) {
-						if (!(kind & 8)) unhover();
-						mode = "camera"; lastCenter = center(); lastDist = dist();
-					} else mode = "pinch";
+					hideRing(); mode = "pinch"; pinchBase = dist();
 				}
 			}, true);
 
 			window.addEventListener("pointermove", (e) => {
 				if (e.pointerType !== "touch" || !touches.has(e.pointerId)) return;
 				swallow(e);
-				const t = touches.get(e.pointerId), dx = e.clientX - t.x, dy = e.clientY - t.y;
+				const t = touches.get(e.pointerId);
 				t.x = e.clientX; t.y = e.clientY;
-				if (mode === "camera") {
-					if (touches.size < 2) return;
-					const c = center(), d = Math.max(20, dist());
-					if (Math.abs(d - pinchBase) > SLOP) zoomed = true;   // two fingers that only move do not zoom
-					camera(c.x - lastCenter.x, c.y - lastCenter.y, zoomed ? d / lastDist : 1, c.x, c.y);
-					lastCenter = c; lastDist = d;
-					return;
-				}
 				if (mode === "pinch") {
 					if (touches.size < 2) return;
 					const r = dist() / pinchBase;
@@ -588,60 +440,29 @@
 				if (e.pointerId !== primary) return;
 				if (mode === "pending" && Math.hypot(t.x - t.sx, t.y - t.sy) > SLOP) {
 					clearTimeout(holdTimer);
-					if (kind & 8) carry();
-					else if (kind) { mode = "pan"; unhover(); }
-					else { mode = "drag"; hover(t.sx, t.sy, primary); down(t.sx, t.sy, primary); }   // (hover was sent at touch start)
+					mode = "drag"; hover(t.sx, t.sy, primary); down(t.sx, t.sy, primary);   // (hover was sent at touch start)
 				}
 				if (mode === "drag") drag(t.x, t.y, primary);
-				else if (mode === "pan") { camera(dx, dy, 1, t.x, t.y); trail.push({ x: t.x, y: t.y, t: performance.now() }); if (trail.length > 12) trail.shift(); }
-				else if (mode === "carry") { curX = Math.min(innerWidth - 8, Math.max(8, curX + dx)); curY = Math.min(innerHeight - 8, Math.max(8, curY + dy)); }
-				else if (mode === "hover" || mode === "look") { hover(t.x, t.y, primary); if (ADV) showRing(t.x, t.y); }
+				else if (mode === "hover") { hover(t.x, t.y, primary); showRing(t.x, t.y); }
 			}, true);
 
-			// Puts down what is being placed, or moves it to the finger when the tap was somewhere else.
-			function tapPlace(x, y) {
-				if (Math.hypot(x - curX, y - curY) > 60) return hover(x, y, 1);
-				putDown();
-			}
-			function putDown() {
-				const cx = curX, cy = curY;
-				hover(cx, cy, 1);
-				if (!(under() & 8)) return;   // it was dragged under a button
-				down(cx, cy, 1);
-				requestAnimationFrame(() => up(cx, cy, 1));
-			}
 			function end(e) {
 				if (e.pointerType !== "touch" || !touches.has(e.pointerId)) return;
 				swallow(e);
 				const t = touches.get(e.pointerId);
 				touches.delete(e.pointerId);
-				if (mode === "camera") {
-					if (touches.size === 1 && !(kind & 8)) {   // one finger stays: it goes on dragging the map
-						primary = [...touches.keys()][0]; mode = "pan"; trail = [];
-					} else if (touches.size) return;
-					else { mode = "idle"; primary = null; park(); }
-					endCamera(zoomed);
-					zoomed = false;
-					return;
-				}
 				if (mode === "pinch") { if (touches.size === 0) mode = "idle"; return; }
 				if (e.pointerId !== primary) return;
 				clearTimeout(holdTimer);
-				if (mode === "pan") { if (e.type === "pointercancel") endCamera(false); else startGlide(t.x, t.y); }
-				else if (mode === "look") unhover();
-				else if (mode === "carry") { letGo(); if (dropIt && e.type !== "pointercancel") { putDown(); unhoverTimer = setTimeout(unhover, 1500); } dropIt = false; }
-				else if (e.type === "pointercancel") { if (mode === "drag") up(t.x, t.y, primary); }
-				else if (mode === "pending" && kind & 8) tapPlace(t.x, t.y);
+				if (e.type === "pointercancel") { if (mode === "drag") up(t.x, t.y, primary); }
 				else if (mode === "pending") {   // tap: cursor is already there (moved at touch start), click now
-					const id = primary;
-					let x = t.x, y = t.y;
+					const x = t.x, y = t.y, id = primary;
 					tlog("tap ->", Math.round(x), Math.round(y));
 					// Move again first: the hover at touch start can change what is under the finger
 					// (highlights, tooltips), and Ruffle aims the press at the last-hovered object.
 					hover(x, y, id);
-					if (kind) { aim(x, y); x = curX; y = curY; unhoverTimer = setTimeout(unhover, 1500); }
 					down(x, y, id);
-					requestAnimationFrame(() => { up(x, y, id); if (kind) grab(); });
+					requestAnimationFrame(() => up(x, y, id));
 				}
 				else if (mode === "drag") { tlog("drag end"); up(t.x, t.y, primary); }
 				// hover mode: lifting the finger just leaves the cursor there (no click)
@@ -654,10 +475,6 @@
 			// close at that moment, like a mouse leaving the window.
 			const PARK_MS = 5000;
 			let parkTimer = null, parked = false;
-			function unpark(x, y) {
-				clearTimeout(parkTimer);
-				if (parked) { parked = false; send("pointerenter", x, y, 1, 0, -1); }   // Ruffle ignores input until the cursor re-enters
-			}
 			function park() {
 				clearTimeout(parkTimer);
 				parkTimer = setTimeout(() => {
@@ -687,7 +504,15 @@
 				get: () => Math.max(0.5, REAL_DPR * renderScale),
 			});
 		} catch (e) {}
-		// (The player's settings are in rte.js.)
+		// ---- Player settings (saved on this device) ----
+		const SETTINGS_KEY = "rte_mobile_settings";
+		const DEFAULTS = { lang: "id", ui: "normal", gfx: "balanced", renderer: "auto", touch: "simple" };
+		let settings = Object.assign({}, DEFAULTS);
+		try { Object.assign(settings, JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}")); } catch (e) {}
+		if (settings.renderer === "webgpu") settings.renderer = "auto";   // removed option (could hang)
+		function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {} }
+		// The server picks the game text file (en_US.xml) by this cookie: "en" = original English, else Indonesian.
+		document.cookie = "rte_lang=" + settings.lang + "; Path=/; Max-Age=31536000";
 		// UI size = how tall the game's stage is. A smaller stage is drawn bigger on screen,
 		// so buttons and text get larger (and you see a bit less of the map).
 		const UI_STAGE_HEIGHT = { normal: 750, large: 660, xlarge: 590 };
@@ -708,13 +533,6 @@
 			box.style.transform = "scale(" + s + ")";
 		}
 		window.addEventListener("resize", fitStage);
-		function setSound() {
-			const p = document.querySelector("#ruffle ruffle-player");
-			try {
-				p.ruffle().volume = settings.sound === "off" ? 0 : 1;
-				if (p.rteSound) p.rteSound(settings.sound !== "fx", settings.sound !== "music");
-			} catch (e) { console.warn("sound:", e); }
-		}
 		window.addEventListener("orientationchange", () => setTimeout(fitStage, 300));
 		document.addEventListener("fullscreenchange", fitStage);
 		function goFullscreen() {
@@ -751,7 +569,6 @@
 			logLevel: "warn",
 			allowScriptAccess: true,
 			allowFullscreen: true,
-			backgroundExecutionMode: "none",   // don't keep running the game while the app is in the background
 		};
 		if (settings.renderer !== "auto") {
 			window.RufflePlayer.config.preferredRenderer = settings.renderer;
@@ -772,10 +589,10 @@
 			allowScriptAccess: true,
 			parameters: "serverTime={{time}}&is_staging=true&debugMode=true&generateSchema=1&sn_app_url=&stats=1&app_url={{ request.host_url }}127.0.0.1"
 		}).then(() => {
+			document.getElementById("loading_message").innerHTML = "Loading Empire...";
 			document.getElementById("inner_progress_bar").style.width = "15%";
-			setSound();
 		}).catch((e) => {
-			document.getElementById("load_label").textContent = t("cantStart") + ": " + e;
+			document.getElementById("loading_message").innerHTML = "Failed to start: " + e;
 		});
 	</script>
 </body>

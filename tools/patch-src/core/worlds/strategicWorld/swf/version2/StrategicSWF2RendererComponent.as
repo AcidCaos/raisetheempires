@@ -14,8 +14,6 @@ package core.worlds.strategicWorld.swf.version2
    import dispatchers.StrategicDispatcher;
    import dispatchers.UIDispatcher;
    import events.RepositionEvent;
-   import flash.display.Bitmap;
-   import flash.display.BitmapData;
    import flash.display.DisplayObject;
    import flash.display.DisplayObjectContainer;
    import flash.display.MovieClip;
@@ -23,6 +21,7 @@ package core.worlds.strategicWorld.swf.version2
    import flash.events.Event;
    import flash.events.FullScreenEvent;
    import flash.events.MouseEvent;
+   import flash.geom.ColorTransform;
    import flash.geom.Point;
    import flash.utils.Dictionary;
    import flash.utils.getQualifiedClassName;
@@ -415,25 +414,27 @@ package core.worlds.strategicWorld.swf.version2
          }
       }
       
-      // rte: the sea's lighting layers (darken/screen/overlay/multiply blend modes) each make Ruffle render the
-      // whole sea off-screen every frame (map ~30 fps instead of ~42 on phones). Blend them once, when the map
-      // opens, and show the result as a picture. Only the slow drift of the light over the water is lost.
-      private static function bakeSea(param1:DisplayObjectContainer) : void
+      // The sea's lighting layers (darken/screen/overlay/multiply blend modes) each make Ruffle render the
+      // whole sea off-screen every frame (map ~30 fps instead of ~42 on phones). A plain tint (cheap) keeps
+      // the darker teal they gave the water; colours measured on a phone with the layers on and off.
+      private static function hideSeaBlendLayers(param1:DisplayObject, param2:Boolean) : void
       {
-         var _loc2_:int = 0;
-         var _loc3_:DisplayObjectContainer = null;
-         var _loc4_:BitmapData = null;
-         while(_loc2_ < param1.numChildren)
+         if(!param2 && getQualifiedClassName(param1) == "SeaBackground")
          {
-            _loc3_ = param1.getChildAt(_loc2_) as DisplayObjectContainer;
-            if(_loc3_ && getQualifiedClassName(_loc3_) == "SeaBackground" && !(_loc3_.getChildAt(0) is Bitmap))
+            param2 = true;
+            param1.transform.colorTransform = new ColorTransform(1,0.8,0.65);
+         }
+         if(param2 && param1.blendMode != "normal")
+         {
+            param1.visible = false;
+         }
+         var _loc3_:DisplayObjectContainer = param1 as DisplayObjectContainer;
+         if(_loc3_)
+         {
+            for(var _loc4_:int = 0; _loc4_ < _loc3_.numChildren; _loc4_++)
             {
-               _loc4_ = new BitmapData(WIDTH,640,false,0);
-               _loc4_.draw(_loc3_);
-               while(_loc3_.numChildren > 0) _loc3_.removeChildAt(0);
-               _loc3_.addChild(new Bitmap(_loc4_,"auto",true));
+               hideSeaBlendLayers(_loc3_.getChildAt(_loc4_),param2);
             }
-            _loc2_++;
          }
       }
       
@@ -444,7 +445,7 @@ package core.worlds.strategicWorld.swf.version2
          {
             this.m_resource = param1;
             Sprite(displayObject).addChild(this.m_resource.clip);
-            bakeSea(this.m_resource.clip);
+            hideSeaBlendLayers(this.m_resource.clip,false);
             if(ExperimentsManager.instance.getExperimentVariant(ExperimentsManager.EXPERIMENT_CAMPV3_ENABLED) == ExperimentsManager.EXPERIMENT_CAMPV3_ENABLED_VARIANT_ENABLED)
             {
                _loc2_ = ZGlobal.player.campaign.currentCampaignName;

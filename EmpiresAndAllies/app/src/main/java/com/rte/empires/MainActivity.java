@@ -1,12 +1,5 @@
 package com.rte.empires;
 
-import android.widget.ImageView;
-import android.graphics.drawable.LayerDrawable;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ClipDrawable;
-import android.graphics.BitmapFactory;
-import android.content.res.ColorStateList;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
@@ -27,7 +20,6 @@ import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.webkit.ConsoleMessage;
 import android.webkit.CookieManager;
-import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -61,7 +53,7 @@ import java.util.List;
 public class MainActivity extends Activity {
     private static final String TAG = "EmpiresApp";
     private static final int PORT = 5005;
-    private static final String GAME_URL = "http://127.0.0.1:" + PORT + "/menu";
+    private static final String GAME_URL = "http://127.0.0.1:" + PORT + "/mobile";
 
     private static volatile boolean serverThreadStarted = false;
     private static volatile String serverError = null;
@@ -81,10 +73,6 @@ public class MainActivity extends Activity {
             getWindow().getAttributes().layoutInDisplayCutoutMode =
                     WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
         }
-        // The game runs at 30 fps: on 90/120 Hz screens the extra refreshes only cost battery and heat.
-        WindowManager.LayoutParams attrs = getWindow().getAttributes();
-        attrs.preferredRefreshRate = 60f;
-        getWindow().setAttributes(attrs);
         root = new FrameLayout(this);
         root.setBackgroundColor(Color.BLACK);
         setContentView(root);
@@ -273,57 +261,36 @@ public class MainActivity extends Activity {
         loadingView = new LinearLayout(this);
         loadingView.setOrientation(LinearLayout.VERTICAL);
         loadingView.setGravity(Gravity.CENTER);
-        // Same look as the menu page: cream panel with an orange edge on brown wood.
-        loadingView.setBackgroundColor(Color.rgb(0x4a, 0x24, 0x13));
+        loadingView.setBackgroundColor(Color.rgb(0x1b, 0x1b, 0x3a));
+        int pad = dp(32);
+        loadingView.setPadding(pad, pad, pad, pad);
 
-        LinearLayout panel = new LinearLayout(this);
-        panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setGravity(Gravity.CENTER);
-        panel.setBackground(box(0xfff0e9dc, 0xffd4872e, 5, 12));
-        int pad = dp(24);
-        panel.setPadding(pad, dp(16), pad, dp(16));
-        loadingView.addView(panel, new LinearLayout.LayoutParams(dp(400), ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        ImageView logo = new ImageView(this);
-        try (InputStream in = getAssets().open("game/templates/img/menu/logo.png")) {
-            logo.setImageBitmap(BitmapFactory.decodeStream(in));
-        } catch (IOException e) {
-            Log.w("Empires", "logo", e);
-        }
-        panel.addView(logo, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(110)));
+        TextView title = new TextView(this);
+        title.setText("Empires & Allies");
+        title.setTextColor(Color.rgb(0xff, 0xc8, 0x3d));
+        title.setTextSize(28);
+        title.setGravity(Gravity.CENTER);
+        loadingView.addView(title);
 
         progressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         progressBar.setMax(100);
         progressBar.setIndeterminate(true);
-        progressBar.setProgressDrawable(new LayerDrawable(new Drawable[] { box(0xff5b3a26, 0xff450003, 2, 7),
-                new ClipDrawable(box(0xffffc20e, 0xff450003, 2, 7), Gravity.START, ClipDrawable.HORIZONTAL) }) {
-            { setId(0, android.R.id.background); setId(1, android.R.id.progress); }
-        });
-        progressBar.setIndeterminateTintList(ColorStateList.valueOf(0xfff7941d));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(22));
-        lp.topMargin = dp(12);
-        panel.addView(progressBar, lp);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(360), ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(24);
+        loadingView.addView(progressBar, lp);
 
         statusText = new TextView(this);
-        statusText.setTextColor(0xff3b1d05);
+        statusText.setTextColor(Color.WHITE);
         statusText.setTextSize(15);
         statusText.setGravity(Gravity.CENTER);
         statusText.setText("Loading…");
         LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        tp.topMargin = dp(10);
-        panel.addView(statusText, tp);
+        tp.topMargin = dp(16);
+        loadingView.addView(statusText, tp);
 
         root.addView(loadingView, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-    }
-
-    private GradientDrawable box(int fill, int edge, int edgeDp, int radiusDp) {
-        GradientDrawable d = new GradientDrawable();
-        d.setColor(fill);
-        d.setStroke(dp(edgeDp), edge);
-        d.setCornerRadius(dp(radiusDp));
-        return d;
     }
 
     private void status(String text, int percent) {
@@ -385,18 +352,6 @@ public class MainActivity extends Activity {
             }
 
 
-            // Low on memory, Android can kill the WebView's process; without this the whole app dies with it.
-            // Reload the game instead (the server and the save live in this process and are not affected).
-            @Override
-            public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
-                Log.w(TAG, "WebView process gone, reloading");
-                root.removeView(view);
-                view.destroy();
-                webView = null;
-                recreate();
-                return true;
-            }
-
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri u = request.getUrl();
@@ -409,35 +364,10 @@ public class MainActivity extends Activity {
             }
         });
         webView.setWebChromeClient(new WebChromeClient() {
-            // "Import save" in the main menu.
-            @Override
-            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
-                if (importCallback != null) importCallback.onReceiveValue(null);
-                importCallback = callback;
-                try {
-                    startActivityForResult(params.createIntent(), PICK_IMPORT);
-                } catch (android.content.ActivityNotFoundException e) {
-                    importCallback = null;
-                    return false;
-                }
-                return true;
-            }
-
             @Override
             public boolean onConsoleMessage(ConsoleMessage m) {
                 Log.d(TAG + "-js", m.message() + " (" + m.sourceId() + ":" + m.lineNumber() + ")");
                 return true;
-            }
-        });
-
-        // "Export copy" in the main menu: ask where to put the file, then copy it there (onActivityResult).
-        webView.setDownloadListener((url, userAgent, disposition, mime, length) -> {
-            exportUrl = url;
-            try {
-                startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                        .setType("application/json").putExtra(Intent.EXTRA_TITLE, android.webkit.URLUtil.guessFileName(url, disposition, mime)), PICK_EXPORT);
-            } catch (android.content.ActivityNotFoundException e) {
-                toast("Tidak ada aplikasi berkas / No files app");
             }
         });
 
@@ -448,41 +378,6 @@ public class MainActivity extends Activity {
         webView.loadUrl(debuggable ? GAME_URL + "?perf=1" : GAME_URL);
         // Keep the loading screen briefly so the page has time to paint, then remove it.
         ui.postDelayed(() -> root.removeView(loadingView), 1500);
-    }
-
-    // ---------------------------------------------------------------- save files
-
-    private static final int PICK_IMPORT = 1, PICK_EXPORT = 2;
-    private ValueCallback<Uri[]> importCallback;
-    private String exportUrl;
-
-    private void toast(String text) {
-        ui.post(() -> android.widget.Toast.makeText(this, text, android.widget.Toast.LENGTH_LONG).show());
-    }
-
-    @Override
-    protected void onActivityResult(int request, int result, Intent data) {
-        super.onActivityResult(request, result, data);
-        if (request == PICK_IMPORT && importCallback != null) {
-            importCallback.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result, data));
-            importCallback = null;
-        } else if (request == PICK_EXPORT && result == RESULT_OK && data != null && data.getData() != null && exportUrl != null) {
-            final String from = exportUrl;
-            final Uri to = data.getData();
-            exportUrl = null;
-            new Thread(() -> {
-                try (InputStream in = new java.net.URL(from).openStream();
-                     OutputStream out = getContentResolver().openOutputStream(to)) {
-                    byte[] buf = new byte[64 * 1024];
-                    int n;
-                    while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
-                    toast("Simpanan diekspor / Save exported");
-                } catch (Exception e) {
-                    Log.e(TAG, "export failed", e);
-                    toast("Ekspor gagal / Export failed");
-                }
-            }, "rte-export").start();
-        }
     }
 
     @SuppressWarnings("deprecation")
@@ -533,11 +428,8 @@ public class MainActivity extends Activity {
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
-        // The page opens or closes its menus; where it has nothing to close (main menu), go to the background.
-        if (webView == null) { moveTaskToBack(true); return; }
-        webView.evaluateJavascript("!!(window.rteBack && window.rteBack())", handled -> {
-            if (!"true".equals(handled)) moveTaskToBack(true);
-        });
+        // Don't close the game (it would reload); just go to the background.
+        moveTaskToBack(true);
     }
 
     @Override

@@ -97,21 +97,11 @@ public final class QuestEngine {
 
     // py: quest_engine.py:20 lookup_quest
     public static Object lookupQuest(Object name) {
-        java.util.Map<Object, Object> m = questsByName;
-        if (m == null || questsFrom != QuestSettings.questSettings) {
-            Object from = QuestSettings.questSettings;
-            m = new java.util.HashMap<>();
-            for (Object r : (List<?>) g(g(from, "quests"), "quest"))
-                m.put(g(r, "_name"), m.containsKey(g(r, "_name")) ? null : r);   // a repeated name finds nothing, as in Python
-            questsByName = m;
-            questsFrom = from;
-        }
-        return m.get(name);
+        List<?> all = (List<?>) g(g(QuestSettings.questSettings, "quests"), "quest");
+        List<Object> quests = new ArrayList<>();
+        for (Object r : all) if (eq(g(r, "_name"), name)) quests.add(r);
+        return quests.size() == 1 ? quests.get(0) : null;
     }
-
-    // Index for lookupQuest, which runs for every open quest on every action (1,663 quests).
-    private static volatile java.util.Map<Object, Object> questsByName;
-    private static volatile Object questsFrom;
 
     // py: quest_engine.py:25 new_quest
     public static Object newQuest(Object quest) {

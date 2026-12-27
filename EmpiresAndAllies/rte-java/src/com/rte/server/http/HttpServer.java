@@ -25,7 +25,6 @@ public final class HttpServer {
     private final File gameDir;
     private final SessionStore store;
     private final StaticFiles statics;
-    private final SaveMenu saves;
     private final int requestedPort;
     private ServerSocket server;
     private ExecutorService pool;
@@ -39,7 +38,6 @@ public final class HttpServer {
         this.gameDir = gameDir;
         this.store = store;
         this.statics = new StaticFiles(gameDir);
-        this.saves = new SaveMenu(store);
         this.requestedPort = port;
     }
 
@@ -253,7 +251,7 @@ public final class HttpServer {
     private static String reason(int s) {
         switch (s) {
             case 200: return "OK"; case 204: return "No Content"; case 302: return "Found"; case 400: return "Bad Request";
-            case 403: return "Forbidden"; case 404: return "Not Found"; case 405: return "Method Not Allowed"; case 500: return "Internal Server Error";
+            case 404: return "Not Found"; case 405: return "Method Not Allowed"; case 500: return "Internal Server Error";
             default: return "Status";
         }
     }
@@ -310,19 +308,8 @@ public final class HttpServer {
                 if (get) return Response.text(405, "text/plain", "POST only");
                 return addCash(req);
             case "/":
-                return Response.redirect("/menu");
-            case "/menu":
-                if (!get) return Response.text(405, "text/plain", "Method Not Allowed").header("Allow", "GET, HEAD");
-                return Response.bytes(200, "text/html; charset=utf-8",
-                        java.nio.file.Files.readAllBytes(new File(gameDir, "templates/menu.html").toPath())).header("Cache-Control", "no-cache");
+                return Response.redirect("/mobile");
             default:
-        }
-        if (p.startsWith("/rte/save/")) {
-            // Another web page open on the phone must not be able to change the saves.
-            String origin = req.headers.get("origin");
-            if (post && origin != null && !origin.equals("http://" + req.headers.get("host")))
-                return Response.text(403, "text/plain", "wrong origin");
-            return saves.handle(p.substring(10), get, req);
         }
         if (!get) return Response.text(404, "text/plain; charset=utf-8", "Not Found");
         String rel = StaticFiles.map(p);
@@ -365,7 +352,8 @@ public final class HttpServer {
                     try { store.save(o.sid, o.session); } catch (IOException e) { System.err.println("session save failed: " + e); }
                 }
                 if (SessionStore.isNonEmpty(o.session)) {
-                    setCookie(resp, o.sid);
+                    ZonedDateTime exp = ZonedDateTime.now(ZoneOffset.UTC).plusSeconds(COOKIE_LIFETIME_SECONDS);
+                    resp.header("Set-Cookie", COOKIE_NAME + "=" + o.sid + "; Expires=" + HTTP_DATE.format(exp) + "; Path=/");
                     resp.header("Vary", "Cookie");
                 }
                 return resp;
@@ -375,12 +363,6 @@ public final class HttpServer {
         } finally {
             if (lock != null) lock.unlock();
         }
-    }
-
-    /** Makes sid the save that /mobile and the game's calls use. */
-    static Response setCookie(Response resp, String sid) {
-        ZonedDateTime exp = ZonedDateTime.now(ZoneOffset.UTC).plusSeconds(COOKIE_LIFETIME_SECONDS);
-        return resp.header("Set-Cookie", COOKIE_NAME + "=" + sid + "; Expires=" + HTTP_DATE.format(exp) + "; Path=/");
     }
 
     private Response wipeSession(Request req) throws Exception {
@@ -413,7 +395,7 @@ public final class HttpServer {
         return withSession(req, (sid, session) -> {
             String host = req.headers.get("host");
             if (host == null) host = "127.0.0.1:" + port();
-            String html = MobilePage.render(gameDir, sid, session, "http://" + host + "/");
+            String html = MobilePage.render(gameDir, store, sid, session, "http://" + host + "/");
             if (html == null) return Response.redirect("/save-editor");
             return Response.text(200, "text/html; charset=utf-8", html);
         });

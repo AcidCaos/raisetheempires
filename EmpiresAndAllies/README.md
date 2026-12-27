@@ -55,15 +55,12 @@ readout; release builds don't.
 - If the app shows "Could not start the game", the error text is selectable; copy it and send it.
 
 ## In-game extras
-- **Main menu:** continue, start a new game, keep several saves, export, import or erase them (erased saves stay in the trash for 7 days).
-- **Touch:** drag the map with one finger, zoom with two, hold a building to see its info. Drag a new building into place and tap it to put it down. With the move tool, hold a building, drag it and let go.
-- **Menu button** in the game: pause, settings (language, UI size, graphics, touch controls, sound), back to the main menu.
-- **Home screen widget** with the game's logo, which starts the game.
+- **Gear button** (bottom left): language (Bahasa Indonesia / English), UI size, graphics, touch mode.
 - **"+" next to the medals** opens an "Add medals" menu.
 
 ## Known issues
 - Some sound effects misbehave.
-- A few buildings only show "Coming soon", because their files are missing from the archived game.
+- Some UI is cropped at the screen edges on some screens.
 - Some fonts are replaced by a default font.
 
 For how the port works and how to change the game's code, see the developer README one folder up.

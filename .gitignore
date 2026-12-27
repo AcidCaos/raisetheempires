@@ -19,3 +19,11 @@ tools/decomp/
 tools/swf-orig/
 tools/swf-patched/
 *.cpuprofile
+
+.gradle/
+build/
+app/build/
+local.properties
+rte-cache/
+.idea/
+*.iml

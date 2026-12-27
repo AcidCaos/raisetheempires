@@ -2,6 +2,7 @@ package rendering.rendering2d
 {
    import flash.display.MovieClip;
    import flash.events.Event;
+   import flash.utils.Dictionary;
    import sound.SoundEvent;
    import zlabs.components.AnimatedComponent;
    import zlabs.debug.Logger;
@@ -36,28 +37,18 @@ package rendering.rendering2d
       
       private var m_nativeStarted:Boolean = false;
       
-      // rte: play or stop a clip and every clip inside it.
-      public static function playTree(param1:MovieClip, param2:Boolean) : void
+      // Clips this class has set playing natively (weak keys; debug census only).
+      private static var s_started:Dictionary = new Dictionary(true);
+      
+      // Debug: how many natively started clips are currently off the stage.
+      public static function offStageCount() : int
       {
-         var _loc3_:MovieClip = null;
-         if(param2)
+         var n:int = 0;
+         for(var k:Object in s_started)
          {
-            param1.play();
+            if(MovieClip(k).stage == null) n++;
          }
-         else
-         {
-            param1.stop();
-         }
-         var _loc4_:int = 0;
-         while(_loc4_ < param1.numChildren)
-         {
-            _loc3_ = param1.getChildAt(_loc4_) as MovieClip;
-            if(_loc3_ != null)
-            {
-               playTree(_loc3_,param2);
-            }
-            _loc4_++;
-         }
+         return n;
       }
       
       // A natively playing clip taken off the stage would keep animating (and costing CPU) forever:
@@ -186,19 +177,6 @@ package rendering.rendering2d
          var _loc2_:int = 0;
          var _loc3_:MovieClip = null;
          var _loc4_:int = 0;
-         // A looping movie whose container is off the stage (view switched, menu item detached) must stay
-         // stopped: checking only its own parent restarted it on the next tick and it then played unseen
-         // for good. m_time keeps running, so it resumes on the right frame when it is back.
-         _loc3_ = this.m_animations[0];
-         if(this.m_mode == LOOP && _loc3_.parent != null && _loc3_.stage == null)
-         {
-            if(this.m_nativeStarted)
-            {
-               this.stop();
-               this.m_nativeStarted = false;
-            }
-            return;
-         }
          for each(_loc3_ in this.m_animations)
          {
             if(null == _loc3_.parent)
@@ -217,6 +195,7 @@ package rendering.rendering2d
                   _loc4_ = _loc3_.totalFrames;
                }
                _loc3_.gotoAndPlay(Math.max(1,_loc4_));
+               s_started[_loc3_] = true;
                _loc3_.addEventListener(Event.REMOVED_FROM_STAGE,this.onClipRemoved);   // repeat adds are no-ops
             }
             else if(this.m_mode == ONCE && (_loc3_.currentFrame >= _loc3_.totalFrames || param1 >= _loc3_.totalFrames - 1))

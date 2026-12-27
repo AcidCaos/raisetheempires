@@ -4,7 +4,7 @@ This project runs **Empires & Allies** (Zynga's 2011 Flash game) on Android phon
 
 - the **Raise The Empires** server by [AcidCaos](https://github.com/AcidCaos/raisetheempires), ported from Python to Java and run inside the app,
 - the **Ruffle** Flash emulator (web build, 0.9 nightly) in a fullscreen WebView,
-- a main menu with several saves, real touch controls, phone layouts for the game's windows, and a set of small patches to the game's own ActionScript so it is playable and fast enough on a phone.
+- a touch layer, a settings panel, and a set of small patches to the game's own ActionScript so it is playable and fast enough on a phone.
 
 > **About this port:** it was built largely with an AI coding assistant ("vibe-coded"), then tested by playing it on a real phone (Pixel 8a). Each fix below was measured on the device. Expect rough edges.
 
@@ -20,12 +20,9 @@ EmpiresAndAllies/            Android Studio project (build this)
   rte-java/                  The Raise The Empires server, ported to Java (see rte-java/DESIGN.md)
   rte-patch/                 Files that replace / extend the upstream game files in the APK
     assets/ZGame.109338_tracer2.swf   the PATCHED game SWF (built by tools/build-swf.ps1)
-    templates/menu.html      the main menu: continue, new game, saves, settings, credits
-    templates/mobile.html    the phone page: Ruffle config, touch layer, pause menu, medal menu, perf readout
-    templates/js/rte.js      settings and texts shared by both pages
-    templates/img/battle/    pictures for the phone layouts inside the game
+    templates/mobile.html    the phone page: Ruffle config, touch layer, settings, medal menu, perf readout
     mods/bahasa-indonesia/   Indonesian translation (en_US.xml override)
-  docs/                      design notes (phone-ui-option-d.md: an early UI plan)
+  docs/                      design notes (e.g. phone-ui-option-d.md, a planned UI redesign)
   README.md                  build / install guide for players
 tools/                       everything needed to change the game's ActionScript
   patch-src/                 patched ActionScript classes (one file per class, same package paths as the game)
@@ -55,15 +52,15 @@ Debug builds enable WebView debugging and open the page with `?perf=1`, which sh
 
 ## How it fits together
 
-1. **`MainActivity`** unpacks the server files once, starts the Java server (`com.rte.server.Main`) on `127.0.0.1`, and loads the main menu in a WebView; the game itself runs on `/mobile`. Game assets are served straight from the APK.
+1. **`MainActivity`** unpacks the server files once, starts the Java server (`com.rte.server.Main`) on `127.0.0.1`, and loads `http://127.0.0.1:<port>/mobile` in a WebView. Game assets are served straight from the APK.
 2. **`rte-java`** answers the game's AMF gateway calls exactly like the Python server: it was checked call-by-call against recorded sessions. Saves live in the app's private storage. Uninstalling deletes them; installing over keeps them.
-3. **`mobile.html`** configures Ruffle, sizes the stage to the screen, and handles touch.
+3. **`mobile.html`** configures Ruffle, sizes the stage to the screen, and turns touch into mouse input.
 4. **Ruffle** runs the patched `ZGame.109338_tracer2.swf`.
 
 ### mobile.html (the phone page)
-- **Touch layer.** On the island the fingers drive the game's camera directly through SWF callbacks (`rteCamera`, `rteCameraEnd`): one finger drags the map and lets it glide on, two fingers zoom smoothly around the point between them. `rteTouch()` tells the page what is under the finger. A tap that just misses a building looks around it, holding shows the building's info, and a new or moved building is dragged from anywhere and put down by tapping it; near the edge of the screen the map moves along. With the move tool, holding a building picks it up and lifting the finger puts it down. Buttons, windows, battles and the tutorial still get mouse input: tap = click, drag = click-drag. The setting *Like a mouse* uses that on the island too. Pointer `offsetX/offsetY` are corrected for the scaled stage; don't break that.
+- **Touch layer.** Tap = click, drag = pan, pinch = zoom. *Advanced* mode adds hold-then-slide to hover. It converts pointer events and sends them to Ruffle's canvas. Pointer `offsetX/offsetY` are corrected for the scaled stage; don't break that.
 - **Cursor park.** 5 s after the last touch, the page sends Ruffle a `pointerleave`. Otherwise Ruffle hit-tests the whole display tree under the "mouse" every frame, which cost about 16% of CPU on a big island. The next touch sends `pointerenter` first, because Ruffle ignores input until the pointer re-enters.
-- **Settings (main menu or pause menu).** Language (Bahasa Indonesia / English), UI size (stage height 750 / 660 / 590), graphics quality (Ruffle `low` / `medium` / `high`), touch controls, sound, and renderer (Auto / WGPU-WebGL / WebGL). Settings are stored in `localStorage`.
+- **Settings (gear button).** Language (Bahasa Indonesia / English), UI size (stage height 750 / 660 / 590), graphics quality (Ruffle `low` / `medium` / `high`), touch mode, and renderer (Auto / WGPU-WebGL / WebGL). Settings are stored in `localStorage` (`rte_mobile_settings`).
 - **Language.** The page sets an `rte_lang` cookie. The server serves the game's original `en_US.xml` when it is `en`, and the Indonesian mod's override otherwise (`HttpServer` static-file branch).
 - **Medal menu.** The game's "+" next to the medals calls `ZYFrameManager.switchToTab("money")`, which used to open Facebook payments. The page overrides that to open an "Add medals" menu. A click POSTs `/rte/add_cash?n=` (server adds to the save), then calls the SWF callback `rteAddCash(n)` (client updates the HUD).
 
@@ -80,16 +77,6 @@ The game is AS3, decompiled with JPEXS FFDec. To change a class, copy it from `t
 | `displays/popups/battleSelect/BattleSelectPopup` | Removes the drop shadow on the mission popup panel. With animated content inside, Ruffle re-rendered the whole 1817×1339 panel off-screen every frame (setup screen ~20 → ~40 fps). |
 | `core/worlds/strategicWorld/swf/version2/StrategicSWF2RendererComponent` | Hides the 4 blend-mode lighting layers on the campaign map's sea, which Ruffle renders off-screen every frame. A cheap `ColorTransform(1, 0.8, 0.65)` keeps the darker teal look. |
 | `core/ui/Tooltip`, `core/ui/components/PortraitSlidePick/PortraitSlidePick`, `core/gamemode/prebattle/PreBattleEnemyTooltipCard`, `displays/screens/neighborScreen/UserGrid` | Touch has no hover. Rollover-only tooltips, pop-outs and context menus get tap-to-open, tap-outside-to-close and auto-hide. This also fixes the enemy-portrait "Attack" pop-out. |
-| `rendering/rendering2d/FullScreenBorders` | Home of the phone layout. FFDec can only replace classes that exist, so the shared helpers live here: side panels in battle, the frame of the unit, research, market, depot, crew and parts windows (`unitWindow`, `dress`), and the big menu for battles and campaigns (`sheet`). Used when the screen is at least 1.95 times as wide as high; other screens keep the old windows, enlarged. |
-| `zlabs/managers/WindowManager`, `zlabs/displays/popups/PopUpBase` | Every window is enlarged to fill the height of the screen. Windows named `"fullScreen"` lay themselves out. |
-| `zlabs/displays/popups/SWFPopUp`, `UnitContractsEnhancementScreen`, `UnitsPurchaseDialog` | Some window files are missing from the archived game. They left a dark screen that could not be closed; now the window closes and says "Coming soon", or the normal unit window opens instead. |
-| `displays/screens/Store`, `CategoryDialog`, `SlotDialog`, `gridScreen/GridScreen`, `contractScreen/ContractsScreen`, `researchScreens/*`, `powerupFactoryScreens/*`, `displays/popups/quest/QuestManagerPopup` | Phone layouts for the shop, unit production, research and missions. Cards are built a few per frame, so opening a window no longer freezes the game. |
-| `core/gamemode/prebattle/*`, `displays/screens/pickUnitsScreen/*`, `core/ui/menuitem/CombatBarUIItem`, `StrategicBattlePrompt` | Phone layouts for the battle setup, the battle and the battle prompt on the map. |
-| `core/ui/menuitem/OptionUIItem`, `ContextualBarUIItem`, `PlayerStatsUIItem`, `QuestsUIItem`, `SettingsUIItem` | Larger island buttons; `SettingsUIItem` also has the smooth zoom for two fingers. |
-| `core/gamemode/GMObjectMove` | A building in hand glides with the finger. Only its picture moves every frame; the building itself moves when it reaches a new tile, because each real move makes the game sort the whole island. |
-| `core/gamemode/GridPointer`, `PlacementRect` | Tell the touch layer whether something is under the finger or waits for its place. |
-| `core/gameobjects/GameItem`, `ZQuest/Init/QuestSettingsInit` | Values that never change are read from the XML once. |
-| `core/entities/components/*`, `NeighborSlot`, `zlabs/rendering/renderingISO/*`, `utils/TextFieldUtil`, `zlabs/debug/Logger` | Less work per frame: no empty sprites for Ruffle to step, no needless rendering, text layout or logging. |
 | `zlabs/resource/provider/FallbackResourceProvider` | 3 parallel asset loads instead of 12, which is gentler on the in-app server and the WebView. |
 
 #### Setting up `tools/` (first time)
@@ -98,8 +85,6 @@ The decompiled code, the original SWF and FFDec are not in the repository. To re
 2. Build the app once, so `EmpiresAndAllies/rte-cache/raisetheempires-<commit>.zip` exists. Copy `assets/ZGame.109338_tracer2.swf` from that zip to `tools/swf-orig/`.
 3. Decompile it: `java -jar tools/ffdec/ffdec.jar -export script tools/decomp tools/swf-orig/ZGame.109338_tracer2.swf`. This gives `tools/decomp/scripts/...`.
 4. Change classes in `tools/patch-src/`, run `powershell -ExecutionPolicy Bypass -File tools/build-swf.ps1`, then rebuild the app. `build-swf.ps1 -Only core.ui.Tooltip` rebuilds a subset, which helps when bisecting a broken patch. FFDec reports compile errors as `SEVERE: ... on line N`.
-
-**FFDec trap:** when it recompiles an E4X filter like `(@id == id)`, where the attribute has the name of a local variable, it silently drops the `@`. The game then finds nothing. After a build, export the patched classes from the new SWF and check that `grep -rnE '\.\(\w+ == '` finds nothing.
 
 ### Debug callbacks (in the SWF, call them from the page)
 The Ruffle player element exposes these (`document.querySelector("ruffle-player").rteCount()` etc.). They cost nothing unless called:
@@ -136,14 +121,12 @@ Measured on a Pixel 8a. Island (fresh start vs. after a battle): about 50 fps bo
 
 ## Known issues / ideas
 - Sound: some sound effects misbehave (not investigated yet).
-- These buildings only show "Coming soon", because their window files are missing from the archived game: Black Market, Drone Command Center, Prison Camp, Farm Camp, Commando yard, Energiser, Espionage HQ, Capsule Housing, Acceleration Center.
-- The LE Unit Factory and the Super Ore Mine do not open.
-- The Titan lab, Treasure Vault, Bounty Center, Neighborhood and level-up windows have no phone layout yet; they are only enlarged.
+- Some UI gets cropped at the screen edges on some screens and UI sizes.
 - Some fonts fall back to a default font.
+- `docs/phone-ui-option-d.md` describes a planned phone-style UI (bottom HUD, larger touch targets). Not built yet.
 
 ## Credits
 - **[AcidCaos / Raise The Empires](https://github.com/AcidCaos/raisetheempires)**: the server, the game preservation work and the assets this is built on.
 - **[Ruffle](https://ruffle.rs)**: the Flash emulator.
 - **[JPEXS FFDec](https://github.com/jindrapetrik/jpexs-decompiler)**: decompiling and recompiling the game's ActionScript.
-- Fonts of the menus: [Jost](https://github.com/indestructible-type/Jost) and [Lilita One](https://fonts.google.com/specimen/Lilita+One), both under the SIL Open Font License 1.1.
 - Empires & Allies is © Zynga. This is a non-commercial fan preservation project.

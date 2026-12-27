@@ -21,15 +21,7 @@ public final class Json {
 
     private static final class Parser {
         final char[] c; final int n; int i = 0;
-        // The settings repeat the same few thousand keys and values hundreds of thousands of times: share them.
-        private final java.util.HashMap<String, String> seen = new java.util.HashMap<>();
         Parser(char[] c) { this.c = c; this.n = c.length; }
-
-        private String share(String s) {
-            if (s.length() >= 40) return s;
-            String old = seen.putIfAbsent(s, s);
-            return old != null ? old : s;
-        }
 
         PyException err(String m) { return PyException.valueError(m + ": char " + i); }
 
@@ -106,7 +98,7 @@ public final class Json {
             int st = i;
             while (i < n) {
                 char ch = c[i];
-                if (ch == '"') { String r = share(new String(c, st, i - st)); i++; return r; }
+                if (ch == '"') { String r = new String(c, st, i - st); i++; return r; }
                 if (ch == '\\') break;
                 if (ch < 0x20) throw err("Invalid control character at");
                 i++;
