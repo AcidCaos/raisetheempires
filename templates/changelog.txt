@@ -1,4 +1,33 @@
 upcoming
+    Update CI/CD and README.md for auto-update link Willy030125 01/01/2027 16:03
+    Enables World Embassy, fix immune system and quest Willy030125 01/01/2027 15:41
+    Fix Titan units if dies on battle bug not removed Willy030125 01/01/2027 15:20
+    Fix selling roads bug not retrieve coins Willy030125 01/01/2027 15:05
+    Enables Depots, storing units, retrieve units, more fixes Willy030125 01/01/2027 14:57
+    Fix Bombing Run mini-game landing-reward mistake Willy030125 01/01/2027 14:33
+    Update VaporX5 asset, better foam and reduce aliasing Willy030125 01/01/2027 14:09
+    Fix 'Name your Titan' screen on Titan Lab build Willy030125 01/01/2027 13:27
+    Fix duplication bug: selling and moving buildings/units Willy030125 01/01/2027 13:02
+    Add missing some tier 8-9 units Willy030125 01/01/2027 07:17
+    Add missing PU_Pvp_Defeat popup (invasion defeat/retreat screen) Willy030125 26/12/2026 20:09
+    Add missing popup screens (Golden Mermaid, Drone Center, Lighthouse, etc.) Willy030125 26/12/2026 03:39
+    Fix negative resources and EP, as well on unaffordable purchases Willy030125 26/12/2026 03:23
+    Fix several high tier unit not appearing on inventory Willy030125 26/12/2026 03:19
+    Adding more 3 languages support, with 4 languages fix Willy030125 26/12/2026 03:02
+    Fix invade error because sqlite serialization mismatch Willy030125 26/12/2026 02:58
+    Enable Molten Terror part II and Bombing Run mini-game Willy030125 25/12/2026 10:00
+    add 5 languages support by translation Willy030125 25/12/2026 02:07
+    Enable support for Tier-unit specific damages on battle Willy030125 24/12/2026 00:31
+    Added support for Pausing-resuming any battles, fixes dead units respawn Willy030125 21/12/2026 17:40
+    Fixed out-of-sync bug when using Ally consumables and Element-Z opponents (powerup) Willy030125 20/12/2026 16:40
+    Working to make Ruffle works, custom-ruffle-wasm engine and ruffle.html Willy030125 20/12/2026 13:28
+    Fixes CI/CD workflows unzip command not found Willy030125 20/12/2026 10:28
+    Update Readme.md to prepare next update name Willy030125 20/12/2026 10:27
+    Make the game playable with Ruffle xMystico 02/11/2026 11:48
+    Skip the server side session for static asset requests gozlemesevdalisi 25/09/2026 17:36
+    Fix mods never being served gozlemesevdalisi 24/09/2026 23:30
+    Fix server crashes when buying with coins and on missing objects gozlemesevdalisi 24/09/2026 23:12
+    Fix typo in README: Emipres -> Empires gozlemesevdalisi 24/09/2026 20:00
     CI/CD pipeline fix 3 fix Natlies 03/11/2026 15:26
     CI/CD pipeline fix 2 fix Natlies 03/11/2026 13:15
     CI/CD pipeline fix Natlies 03/11/2026 11:40

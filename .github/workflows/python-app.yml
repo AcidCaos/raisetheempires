@@ -504,6 +504,28 @@ jobs:
             --notes-file nightly-release-notes.md \
             --prerelease    
 
+      - name: Update nightly row in README
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          DATE=$(date -u +'%B %-d, %Y')
+          # master can get a new commit while this runs: then start again from the newest one
+          for attempt in 1 2 3; do
+            git fetch origin master
+            git checkout -f -B readme-update origin/master
+            grep -q '<!-- nightly-date -->' README.md || { echo "nightly-date marker missing in README.md"; exit 1; }
+            sed -i -E "s#[^|]*<!-- nightly-date --># ${DATE} <!-- nightly-date -->#" README.md
+            if git diff --quiet README.md; then
+              echo "README already up to date"
+              exit 0
+            fi
+            git commit -m "Update nightly release date in README" README.md
+            git push origin HEAD:master && exit 0
+          done
+          echo "Could not push the README update"
+          exit 1
+
       - name: Create preview branch release
         if: github.event_name == 'push' && (env.BRANCH != 'main' && env.BRANCH != 'master')  && env.TAG_SEMANTIC_RELEASE != true
         env:
