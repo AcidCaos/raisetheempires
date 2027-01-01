@@ -55,8 +55,8 @@
         </aside>
         <h2>
             <span class="text">362 statements &nbsp;</span>
-            <button type="button" class="run button_toggle_run" value="run" data-shortcut="r" title="Toggle lines run">289<span class="text"> run</span></button>
-            <button type="button" class="mis show_mis button_toggle_mis" value="mis" data-shortcut="m" title="Toggle lines missing">73<span class="text"> missing</span></button>
+            <button type="button" class="run button_toggle_run" value="run" data-shortcut="r" title="Toggle lines run">291<span class="text"> run</span></button>
+            <button type="button" class="mis show_mis button_toggle_mis" value="mis" data-shortcut="m" title="Toggle lines missing">71<span class="text"> missing</span></button>
             <button type="button" class="exc show_exc button_toggle_exc" value="exc" data-shortcut="x" title="Toggle lines excluded">0<span class="text"> excluded</span></button>
         </h2>
         <p class="text">
@@ -65,7 +65,7 @@
             <a id="nextFileLink" class="nav" href="quest_settings_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.18.0">coverage.py v7.18.0</a>,
-            created at 2027-01-01 14:23 +0000
+            created at 2027-01-01 14:38 +0000
         </p>
         <aside class="hidden">
             <button type="button" class="button_next_chunk" data-shortcut="j"></button>
@@ -609,8 +609,8 @@
     <p class="run"><span class="n"><a id="t527" href="#t527">527</a></span><span class="t">        <span class="nam">player</span><span class="op">[</span><span class="str">&#x27;energyMax&#x27;</span><span class="op">]</span> <span class="op">=</span> <span class="nam">int</span><span class="op">(</span><span class="nam">energy_cap</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t528" href="#t528">528</a></span><span class="t">        <span class="nam">levels_count</span> <span class="op">+=</span> <span class="num">1</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t529" href="#t529">529</a></span><span class="t">        <span class="key">if</span> <span class="str">&quot;reward&quot;</span> <span class="key">in</span> <span class="nam">level</span> <span class="key">and</span> <span class="nam">level</span><span class="op">[</span><span class="str">&quot;reward&quot;</span><span class="op">]</span><span class="op">[</span><span class="str">&quot;-type&quot;</span><span class="op">]</span> <span class="op">==</span> <span class="str">&quot;cash&quot;</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
-    <p class="mis show_mis"><span class="n"><a id="t530" href="#t530">530</a></span><span class="t">            <span class="nam">player</span><span class="op">[</span><span class="str">&#x27;cash&#x27;</span><span class="op">]</span> <span class="op">+=</span> <span class="nam">int</span><span class="op">(</span><span class="nam">level</span><span class="op">[</span><span class="str">&quot;reward&quot;</span><span class="op">]</span><span class="op">[</span><span class="str">&quot;-count&quot;</span><span class="op">]</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
-    <p class="mis show_mis"><span class="n"><a id="t531" href="#t531">531</a></span><span class="t">            <span class="nam">level_cash</span> <span class="op">+=</span> <span class="nam">int</span><span class="op">(</span><span class="nam">level</span><span class="op">[</span><span class="str">&quot;reward&quot;</span><span class="op">]</span><span class="op">[</span><span class="str">&quot;-count&quot;</span><span class="op">]</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t530" href="#t530">530</a></span><span class="t">            <span class="nam">player</span><span class="op">[</span><span class="str">&#x27;cash&#x27;</span><span class="op">]</span> <span class="op">+=</span> <span class="nam">int</span><span class="op">(</span><span class="nam">level</span><span class="op">[</span><span class="str">&quot;reward&quot;</span><span class="op">]</span><span class="op">[</span><span class="str">&quot;-count&quot;</span><span class="op">]</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t531" href="#t531">531</a></span><span class="t">            <span class="nam">level_cash</span> <span class="op">+=</span> <span class="nam">int</span><span class="op">(</span><span class="nam">level</span><span class="op">[</span><span class="str">&quot;reward&quot;</span><span class="op">]</span><span class="op">[</span><span class="str">&quot;-count&quot;</span><span class="op">]</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t532" href="#t532">532</a></span><span class="t">        <span class="nam">create_backup</span><span class="op">(</span><span class="str">&quot;Level &quot;</span> <span class="op">+</span> <span class="nam">level</span><span class="op">[</span><span class="str">&quot;-num&quot;</span><span class="op">]</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t533" href="#t533">533</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t534" href="#t534">534</a></span><span class="t">    <span class="key">if</span> <span class="nam">inc</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
@@ -758,7 +758,7 @@
             <a class="nav" href="quest_settings_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.18.0">coverage.py v7.18.0</a>,
-            created at 2027-01-01 14:23 +0000
+            created at 2027-01-01 14:38 +0000
         </p>
     </div>
 </footer>
