@@ -317,12 +317,15 @@ def send_batch(player, retry, sequence, *calls):
     return target, body.body['data']
 
 
-def saved_world(player):
+def saved_session(player):
     [sid] = [c.value for c in player.cookies if c.name == "session"]
     [(data,)] = sqlite3.connect(player.db_path).execute("select data from sessions where session_id = ?",
                                                          ("session:" + sid,)).fetchall()
-    save = empires_server.decode_objects(msgspec.msgpack.Decoder().decode(data))
-    return save['user_object']["userInfo"]["world"]
+    return empires_server.decode_objects(msgspec.msgpack.Decoder().decode(data))
+
+
+def saved_world(player):
+    return saved_session(player)['user_object']["userInfo"]["world"]
 
 
 def place_house(position):
@@ -389,3 +392,81 @@ def test_id_counter_is_never_behind_the_objects_after_loading(game_server):
     data = player.call('UserService.initUser')[0]["data"]
 
     assert data["userInfo"]["world"]["globalObjectId"] == highest
+
+
+# -- Bombing Run: the answer to a bomb must not overtake the falling bomb ----------------------------------------------
+
+def same_prize(encoded, code):
+    """Whether the prize the client was told beforehand (XOR-encoded with one key per player) is this item code."""
+    return len(encoded) == len(code) and len({number ^ ord(char) for number, char in zip(encoded, code)}) == 1
+
+
+def test_bomb_answer_arrives_after_the_bomb_landed_and_before_the_ground_moves_on():
+    bomb_drop_time, pause = 3.644, 2.0  # PlayBomberGame.BOMB_DROP_TIME, pauseGame
+    assert bomb_drop_time + 0.1 < empires_server.BOMBER_ANSWER_DELAY_SECONDS < bomb_drop_time + pause - 1
+
+
+def test_bomb_gives_the_prize_shown_on_its_crate(game_server, monkeypatch):
+    monkeypatch.setattr(empires_server, "BOMBER_ANSWER_DELAY_SECONDS", 0.5)
+    player = Player(*game_server).start()
+    [told] = player.call('MiniGameService.loadGame')
+
+    for _ in range(2):  # the two free bombs of the day
+        started = time.monotonic()
+        [answer] = player.call('MiniGameService.dropBomb')
+        assert time.monotonic() - started >= 0.5
+        assert same_prize(told["data"]["sr"], answer["data"]["reward"]["itemCode"])
+        told = answer
+
+    assert player.saved()[0]["bombTierReached"] == 2
+
+
+def test_falling_bomb_is_saved_at_once_and_does_not_hold_up_other_requests(game_server, monkeypatch):
+    monkeypatch.setattr(empires_server, "BOMBER_ANSWER_DELAY_SECONDS", 3.0)
+    player, other = Player(*game_server).start(), Player(*game_server).start()
+    player.call('MiniGameService.loadGame')
+    started = time.monotonic()
+    bomb = threading.Thread(target=player.call, args=('MiniGameService.dropBomb',))
+    bomb.start()
+    while player.saved()[0]["bombTierReached"] == 0 and time.monotonic() - started < 2.5:
+        time.sleep(0.05)
+    other.buy("VR00", 100)
+
+    assert player.saved()[0]["bombTierReached"] == 1
+    assert time.monotonic() - started < 2.5
+    assert bomb.is_alive()  # its answer is still on the way
+    bomb.join(5)
+    assert not bomb.is_alive()
+
+
+def test_one_click_uses_up_one_bomb_after_closing_the_game_while_a_bomb_fell(game_server, monkeypatch):
+    monkeypatch.setattr(empires_server, "BOMBER_ANSWER_DELAY_SECONDS", 0.3)
+    player = Player(*game_server).start()
+    player.call('MiniGameService.loadGame')
+    player.call('MiniGameService.dropBomb')
+    player.call('MiniGameService.stop', 900)  # waited for the bomb's answer
+    player.call('MiniGameService.loadGame')  # "Keep Playing"
+    bombs = player.saved()[0]["inventory"]["items"]["MGB0"]
+
+    [first] = player.call('MiniGameService.dropBomb')
+    [double] = player.call('MiniGameService.dropBomb')
+
+    assert first["data"]["reward"] != "0"
+    assert double["data"]["reward"] == "0"
+    assert player.saved()[0]["inventory"]["items"]["MGB0"] == bombs - 1
+
+    player.start()  # the page is loaded again: no doubles any more
+    assert "bomber_double_clicks" not in saved_session(player)
+
+
+def test_bombs_count_when_the_game_was_closed_after_the_bomb_landed(game_server, monkeypatch):
+    monkeypatch.setattr(empires_server, "BOMBER_ANSWER_DELAY_SECONDS", 0.1)
+    monkeypatch.setattr(empires_server, "BOMBER_QUEUED_CALL_SECONDS", 0.5)
+    player = Player(*game_server).start()
+    player.call('MiniGameService.loadGame')
+    player.call('MiniGameService.stop', 900)
+    player.call('MiniGameService.loadGame')
+
+    for _ in range(2):  # a quick second bomb is not a double
+        [answer] = player.call('MiniGameService.dropBomb')
+        assert answer["data"]["reward"] != "0"

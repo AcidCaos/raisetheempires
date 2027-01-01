@@ -29,7 +29,7 @@ from save_engine import db, save_database_uri, log_path, lookup_objects_save_by_
     store_session, validate_save, InvalidSaveException, set_crash_log, my_games_path, install_path, base_path
 from save_migration import migrate, is_0_08a_preview
 from builtins import print
-from time import sleep
+from time import sleep, monotonic
 from datetime import timedelta
 
 from flask import Flask, render_template, send_from_directory, request, Response, make_response, redirect, g
@@ -902,6 +902,20 @@ def remember_batch_answer(body, answer):
         last_answers[sid] = (batch_key(body[1]), answer)
 
 
+def delay_answer(response, seconds):
+    """Sends the response later. The save is already written and unlocked by then, so other requests don't wait."""
+    ready_at = monotonic() + seconds
+    body = response.get_data()
+
+    def wait_and_send():
+        sleep(max(0.0, ready_at - monotonic()))
+        yield body
+
+    response.response = wait_and_send()
+    response.headers["Content-Length"] = str(len(body))
+    return response
+
+
 def encode_gateway_answer(target, answer):
     emsg = {
         "serverTime": datetime.now().timestamp(),
@@ -1361,6 +1375,8 @@ def handle_gateway():
 
     response = encode_gateway_answer(resp_msg.bodies[0][0], resps)
     remember_batch_answer(resp_msg.bodies[0][1].body, resps)
+    if any(call.functionName == 'MiniGameService.dropBomb' for call in resp_msg.bodies[0][1].body[1]):
+        response = delay_answer(response, session.get("bomber_bomb_done_at", 0) - datetime.now().timestamp())
     return response
 
     # return ('', 204)
@@ -1729,6 +1745,7 @@ def user_response():
     # Bombing Run mini-game: PromoMenuItemContainer shows its HUD button when this is exactly 1 (and level >= 8)
     session['user_object']["experiments"]["empire_bombingrun_master"] = 1
     bomber_player()  # older saves get the mini-game fields and the prize-code key before initUser is sent
+    session.pop("bomber_double_clicks", None)
     unlock_expansion(156)
     unlock_expansion(157)
     unlock_expansion(181)
@@ -2792,6 +2809,14 @@ def buy_quest_task_response(param):
 # BomberGameManager.calculateNextReward). On the next bomb the client raises its tier counter, picks the crate the
 # bomb lands on from sc and that tier's <bombTier> hit chances, draws the prize icon on it, and dropBomb then
 # delivers that same prize. So the prize for the next bomb is picked here, from the crate the client will pick.
+# The crate is only drawn up to about a second after the click, when the next piece of ground scrolls in. If the answer
+# to dropBomb is there first, the client already uses the new sc/sr: the bomb hits the next bomb's crate. The answer
+# also enables the bomb button again, and a second bomb in the air takes over the first one's crate. So the answer is
+# sent when the bomb has landed, while the client still pauses the ground (2 seconds) and keeps the button off.
+# When the player closes the game while a bomb falls, that answer puts the closed window's click listener back on the
+# button. Until the page is loaded again, one click then sends dropBomb twice, and the double must not use up a bomb.
+# Such a "stop", and later each double, waits for the bomb's answer and arrives soon after it. Without a double after a
+# bomb, the game was closed at another moment and nothing is ignored any more.
 # ---------------------------------------------------------------------------------------------------------------
 BOMBER_GAME_CODE = "MIG0"
 BOMBER_FREE_BOMB = "MGB0"  # 2 free per day
@@ -2799,6 +2824,8 @@ BOMBER_PAID_BOMB = "MGB1"  # bought with Empire Points (WorldService.buyItem)
 BOMBER_FUEL = "MGF0"  # fuel refill, bought with Empire Points (MiniGameService.buyMiniGameFuel)
 BOMBER_DAILY_FREE_BOMBS = 2  # BomberGameManager.DAILY_FREE_BOMB_SUPPLY
 BOMBER_COOLDOWN_SECONDS = 86400  # BomberGameManager.MINIGAME_COOLDOWN_TIME
+BOMBER_ANSWER_DELAY_SECONDS = 3.9  # a bit more than PlayBomberGame.BOMB_DROP_TIME (3644 ms)
+BOMBER_QUEUED_CALL_SECONDS = 4  # a call that waited for the bomb's answer arrives within this time after it
 BOMBER_MAX_REWARDS_KEPT = 5  # BomberGameManager.MAX_REWARD_STORED
 # The crates' loot tables lived on Zynga's server and were never archived. Rebuilt from the prizes each crate shows
 # (its "icon" list in gameSettings <miniGames>): (prize, amount, weight). "xp"/"cash"/"coins"/"wood" are generic.
@@ -2887,6 +2914,7 @@ def mini_game_load_response():
     player = bomber_player()
     if datetime.now().timestamp() - player["miniGamePlayedTS"] > BOMBER_COOLDOWN_SECONDS:
         bomber_reset(player)  # same 24-hour reset the client did in canStartGame()
+    session.pop("bomber_bomb_done_at", None)
     data = bomber_prepare_next(player)
     data["fuel"] = player["bomberFuel"]
     return {"errorType": 0, "userId": 1, "metadata": {"newPVE": 0}, "data": data}
@@ -2899,7 +2927,15 @@ def mini_game_drop_bomb_response():
     bomb = BOMBER_FREE_BOMB if items.get(BOMBER_FREE_BOMB, 0) > 0 else BOMBER_PAID_BOMB
     pending = session.get("bomber_next")
     reward = "0"
-    if items.get(bomb, 0) > 0 and pending:
+    now = datetime.now().timestamp()
+    double = session.get("bomber_double_clicks") and bomber_waited_for_answer(now)
+    if session.pop("bomber_bomb_done_at", None) and not double:
+        session.pop("bomber_double_clicks", None)
+    if double:
+        player["bombTierReached"], player["miniGameRewardTier"] = bomber_next_tiers(player)  # the client counted it
+        print("Bombing Run: second dropBomb for the same click, ignored")
+    elif items.get(bomb, 0) > 0 and pending:
+        session["bomber_bomb_done_at"] = now + BOMBER_ANSWER_DELAY_SECONDS
         items[bomb] -= 1
         player["bombTierReached"], player["miniGameRewardTier"] = bomber_next_tiers(player)
         reward, entry = bomber_award(pending["code"], pending["amount"], meta)
@@ -2915,8 +2951,14 @@ def mini_game_drop_bomb_response():
     return {"errorType": 0, "userId": 1, "metadata": meta, "data": data}
 
 
+def bomber_waited_for_answer(now):
+    return now < session.get("bomber_bomb_done_at", 0) + BOMBER_QUEUED_CALL_SECONDS
+
+
 def mini_game_stop_response(fuel):
     player = bomber_player()
+    if bomber_waited_for_answer(datetime.now().timestamp()):
+        session["bomber_double_clicks"] = True  # closed while the bomb was falling
     try:
         player["bomberFuel"] = max(0, min(float(fuel), player["miniGameTotalFuel"]))  # fuel left, counted by the client
     except (TypeError, ValueError):
