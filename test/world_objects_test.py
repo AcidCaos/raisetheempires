@@ -154,3 +154,34 @@ def test_empty_titan_name_is_refused(world):
 def test_naming_popups_exist(popup):
     dialogs = TEST_DIR.parent / 'assets' / 'sol_assets_octdict' / 'assets' / 'displays' / 'dialogs'
     assert (dialogs / popup).read_bytes()[:3] in (b'CWS', b'FWS', b'ZWS')
+
+
+# -- roads: the client only sends the new layout ----------------------------------------------------------------------
+
+def test_road_tiles():
+    assert empires_server.road_cells(["5,7|5,5", "5,5|5,5", "6,5|7,5"]) == {(5, 5), (5, 6), (5, 7), (6, 5), (7, 5)}
+    assert empires_server.road_cells(None) == set()
+
+
+def test_selling_a_road_pays_and_buying_one_costs_what_the_client_shows(world):
+    world["roadData"] = ["5,5|5,7"]
+
+    empires_server.sell_road_response(["5,5|5,6"])
+    assert (world["roadData"], world["resources"]["coins"]) == (["5,5|5,6"], 1001)
+
+    empires_server.buy_road_response(["5,5|5,6", "9,9|9,9"])
+    assert (world["roadData"], world["resources"]["coins"]) == (["5,5|5,6", "9,9|9,9"], 981)
+
+
+def test_selling_the_middle_of_a_road_splits_it_and_pays_once(world):
+    world["roadData"] = ["5,5|5,7"]
+    empires_server.sell_road_response(["5,5|5,5", "5,7|5,7"])
+    assert world["resources"]["coins"] == 1001
+
+
+def test_moving_roads_and_an_unchanged_layout_are_free(world):
+    world["roadData"] = ["5,5|5,7"]
+    empires_server.update_roads_response(["5,5|5,6", "8,8|8,8"])
+    empires_server.sell_road_response(["5,5|5,6", "8,8|8,8"])
+    empires_server.buy_road_response(["5,5|5,6", "8,8|8,8"])
+    assert world["resources"]["coins"] == 1000

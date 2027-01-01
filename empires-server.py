@@ -1002,7 +1002,7 @@ def handle_gateway():
         elif reqq.functionName == 'UserService.setWorldName':
             resps.append(world_name_response(reqq.params[0]))
         elif reqq.functionName == 'WorldService.updateRoads':
-            resps.append(update_roads_response(reqq.params[0]))
+            resps.append(buy_road_response(reqq.params[0]))
         elif reqq.functionName == 'UserService.streamPublish':
             resps.append(stream_publish_response(reqq.params))
         elif reqq.functionName == 'WorldService.stopMayhemEvent':
@@ -1292,7 +1292,7 @@ def handle_gateway():
         elif reqq.functionName == 'WorldService.moveRoad':
             resps.append(update_roads_response(reqq.params[0]))
         elif reqq.functionName == 'WorldService.sellRoad':
-            resps.append(update_roads_response(reqq.params[0]))
+            resps.append(sell_road_response(reqq.params[0]))
         elif reqq.functionName == 'PVPService.seenPrisonCampNotification':
             resps.append(dummy_response())
         elif reqq.functionName == 'PVPService.seenStrikeTeamComment':
@@ -2532,6 +2532,31 @@ def titan_name_response(name):
     titan_name_response = {"errorType": 0, "userId": 1, "metadata": {"newPVE": 0},
                            "data": {"name": name, "result": 0 if name else 4}}
     return titan_name_response
+
+
+def road_cells(roads):
+    """The tiles of the saved roads, e.g. "46,43|46,45" is a road over three tiles."""
+    cells = set()
+    for road in roads or []:
+        (x1, y1), (x2, y2) = [[int(v) for v in end.split(",")] for end in road.split("|")]
+        cells |= {(x, y) for x in range(min(x1, x2), max(x1, x2) + 1) for y in range(min(y1, y2), max(y1, y2) + 1)}
+    return cells
+
+
+# The client builds and sells one road tile at a time and only sends the new road layout (RoadTileSetManager).
+def buy_road_response(roads):
+    if len(road_cells(roads)) > len(road_cells(session["user_object"]["userInfo"]["world"]["roadData"])):
+        do_costs(lookup_item_by_name("Road")["cost"])
+    return update_roads_response(roads)
+
+
+def sell_road_response(roads):
+    world = session["user_object"]["userInfo"]["world"]
+    if len(road_cells(roads)) < len(road_cells(world["roadData"])):
+        price = sell_price(lookup_item_by_name("Road"))
+        world["resources"]["coins"] += price
+        print("Road sold for", price, "coins")
+    return update_roads_response(roads)
 
 
 def update_roads_response(roads):
