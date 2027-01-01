@@ -432,7 +432,15 @@ def new_quest_with_sequels(name, new_quests, meta, force=False):
             print("Deferring sequel", name, "due to requirements")
 
 
+# Started even when there are more open quests than the limit: this one gives the World Embassy (from level 7), which can't
+# be bought and would never appear in a save whose open quests are all stuck.
+QUESTS_WITHOUT_LIMIT = ["Q1093"]
+
+
 def activate_unlocked_quests(new_quests, meta):
+    for name in QUESTS_WITHOUT_LIMIT:
+        if name not in [e["name"] for e in session["quests"] + new_quests] and matches_requirement(lookup_quest(name)):
+            new_quest_with_sequels(name, new_quests, meta)
     open_quests = [e["name"] for e in session["quests"] if e["complete"] == False]
     if len(open_quests) <= 20:
         completed_quests = [e["name"] for e in session["quests"] if e["complete"] == True]

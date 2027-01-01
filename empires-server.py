@@ -58,6 +58,8 @@ import json
 import xml.etree.ElementTree as ET
 from quest_engine import *
 from state_machine import *
+from immunity import immunity_end, update_immunity, start_immunity, extend_immunity, cancel_immunity, \
+    STATUS_OCCUPIED, VISIT_MODE_ATTACK, ERR_CANT_INVADE_IMMUNITY_ON
 from depots import DEPOT_EXPERIMENTS, is_depot, depot_by_id, store_unit, take_depot_unit
 from logger import socketio, report_tutorial_step, report_world_log, report_other_log
 import copy
@@ -299,6 +301,8 @@ def get_sessions_info(saves):
             "pvpNumOccupiers": len([k for k, v in save['user_object']["pvp"]["invaders"].items() if k != "pve"]),
             "pvpNumOccupiersNotDefended": len([k for k, v in save['user_object']["pvp"]["invaders"].items() if k != "pve"]),
             "pvpInfo": next((v for k, v in save['user_object']["pvp"]["invaders"].items() if k == "u" + str(get_zid())), None),
+            "pvpImmunityTimestamp": immunity_end(save['user_object']) or None,  # the client only looks whether it is set
+            "PVPIsImmune": bool(immunity_end(save['user_object'])),
             "tending": {
                 "actions": 3
             }
@@ -1236,9 +1240,9 @@ def handle_gateway():
         elif reqq.functionName == 'PVPService.slotMachineSpinBuy':
             resps.append(dummy_response())
         elif reqq.functionName == 'PVPService.immunityExtend':
-            resps.append(dummy_response())
+            resps.append(immunity_extend_response())
         elif reqq.functionName == 'PVPService.immunityStart':
-            resps.append(dummy_response())
+            resps.append(immunity_start_response())
         elif reqq.functionName == 'PVPService.occupationPlace':
             resps.append(occupation_place_response(reqq.params))
         elif reqq.functionName == 'PVPService.pillage':
@@ -1746,6 +1750,7 @@ def user_response():
     session['user_object']["experiments"]["empire_tier_8"] = 4
     # Bombing Run mini-game: PromoMenuItemContainer shows its HUD button when this is exactly 1 (and level >= 8)
     session['user_object']["experiments"]["empire_bombingrun_master"] = 1
+    update_immunity(session['user_object'])
     session['user_object']["experiments"].update(DEPOT_EXPERIMENTS)  # army, naval and air depots
     bomber_player()  # older saves get the mini-game fields and the prize-code key before initUser is sent
     session.pop("bomber_double_clicks", None)
@@ -1821,10 +1826,10 @@ def user_response():
 
     # for e in session['user_object']["userInfo"]["world"]["objects"]:
     #     e['lastUpdated'] = 1308211628  #1 minute earlier to test
-    user["completedQuests"] = [e["name"] for e in session['quests'] if e["complete"] == True]
-
     merge_quest_progress(new_quests, meta['QuestComponent'], "output quest")
     merge_quest_progress(new_quests, session['quests'], "session quest")
+    meta['QuestComponent'] = [q for q in meta['QuestComponent'] if not is_completed_hidden_quest(q)]
+    user["completedQuests"] = [e["name"] for e in session['quests'] if e["complete"] == True]
     user_response = {"errorType": 0, "userId": get_zid(), "metadata": meta,
                      # {"name": "Q0531", "complete":False, "expired":False,"progress":[0],"completedTasks":0},{"name": "QW120", "complete":False, "expired":False,"progress":[0],"completedTasks":0}
                      "data": user}
@@ -2440,6 +2445,9 @@ def occupation_place_response(params):
     cancel_unstarted_invasions()
 
     [save] = [save for save in get_saves() if str(save['user_object']["userInfo"]["player"]["uid"]) == str(params[0])]
+    if immunity_end(save['user_object']):
+        print("Can't invade", params[0], "- immune")
+        return {"errorType": 0, "userId": 1, "metadata": {"newPVE": 0}, "data": ERR_CANT_INVADE_IMMUNITY_ON}
     occupied_objects = lookup_objects_save_by_position(save, params[1], params[2], 5)
     # todo defenders from larger area?
     # occupied_objects_double = lookup_objects_save_by_position(save, params[1] - 3, params[2] - 3, 11)
@@ -2474,6 +2482,24 @@ def occupation_place_response(params):
     occupation_place_response = {"errorType": 0, "userId": 1, "metadata": {"newPVE": 0},
                       "data": []}
     return occupation_place_response
+
+
+def immunity_start_response():
+    meta = {"newPVE": 0}
+    if start_immunity(session['user_object']):
+        print("Immunity started until", immunity_end(session['user_object']))
+        for save in get_saves():  # the client also gives up the islands the player occupies
+            if save['user_object']["pvp"]["invaders"].get("u" + str(get_zid()), {}).get("status") == STATUS_OCCUPIED:
+                del save['user_object']["pvp"]["invaders"]["u" + str(get_zid())]
+                store_session(save)
+        handle_quest_progress(meta, progress_action("startImmunity"))
+    return {"errorType": 0, "userId": 1, "metadata": meta, "data": []}
+
+
+def immunity_extend_response():
+    if extend_immunity(session['user_object']):
+        print("Immunity extended until", immunity_end(session['user_object']))
+    return {"errorType": 0, "userId": 1, "metadata": {"newPVE": 0}, "data": []}
 
 
 def pillage_response(params):
@@ -2605,6 +2631,7 @@ def view_zoom_response(zoom):
 
 def load_world_response(params):
     meta = {"newPVE": 0}
+    immune_until, cooldown = None, None
     handle_quest_progress(meta, progress_action("visit"))
 
     print("world response. requested uid=", int(params[0]), session['user_object']["userInfo"]["player"]["uid"])
@@ -2613,6 +2640,8 @@ def load_world_response(params):
         # qc = session['quests']
         print("reloading user from save")
     else:
+        if params[2] == VISIT_MODE_ATTACK:
+            cooldown = cancel_immunity(session['user_object'])
         ally = copy.deepcopy(init_user()["userInfo"])
         if int(params[0]) == STEELE_ID:
             ally["world"]["sizeX"] = 100
@@ -2632,6 +2661,7 @@ def load_world_response(params):
                 ally["titanName"] = allies[str(params[0])]["titanName"]
         else:
             [save] = [save for save in get_saves() if str(save['user_object']["userInfo"]["player"]["uid"]) == str(params[0])]
+            immune_until = immunity_end(save['user_object']) or None
             ally["world"]["objects"] = save['user_object']["userInfo"]["world"]["objects"]
             ally["world"]["roadData"] = save['user_object']["userInfo"]["world"]["roadData"]
             ally["expansions"] = save['user_object']["userInfo"]["player"]["expansions"]
@@ -2648,7 +2678,9 @@ def load_world_response(params):
 
         # ally["world"]["yimf"] = ""
     ally["pvpMode"] = params[2]
-    ally["pvpImmunity"] = {"expTS": None}
+    ally["pvpImmunity"] = {"expTS": immune_until}
+    if cooldown:
+        ally["pvpImmunityCooldown"] = cooldown
     ally["visitorEnergy"] = 5
 
     load_world_response = {"errorType": 0, "userId": 1, "metadata": meta,
@@ -2838,6 +2870,12 @@ def purchase_mana_refill_response():
     mana["value"] = max(mana["value"], mana_cap())
     print("Element Z refilled:", mana["value"])
     return {"errorType": 0, "userId": 1, "metadata": {"newPVE": 0}, "data": []}
+
+
+def is_completed_hidden_quest(quest):
+    """Hidden quests only give a reward, e.g. a building. When one completes while the page loads, the save that is sent
+    already has the reward, and the client would add it once more if it was told about the quest."""
+    return quest["complete"] and lookup_quest(quest["name"]).get("_visible") == "false"
 
 
 def buy_quest_task_response(param):
