@@ -1,0 +1,103 @@
+"""Buildings, units and decorations on the island: selling, moving and placing must not leave copies behind."""
+import json
+from pathlib import Path
+
+import pytest
+from flask import Flask, session
+
+empires_server = __import__('empires-server')
+from game_settings import sell_price
+
+app = Flask(__name__)
+app.secret_key = 'test'
+
+TEST_DIR = Path(__file__).parent
+
+
+class WorldObject:
+    """The object part of a performAction call."""
+
+    def __init__(self, id, item_name, position):
+        self.id, self.itemName, self.position = id, item_name, position
+
+
+def saved_object(id, item_name, position, state='0'):
+    return {"id": id, "itemName": item_name, "position": position, "referenceItem": None, "state": state}
+
+
+@pytest.fixture
+def world():
+    with app.test_request_context():
+        with open(TEST_DIR / 'init_user.json', 'r') as f:
+            session['user_object'] = json.load(f)
+        session['quests'] = []
+        world = session['user_object']["userInfo"]["world"]
+        world["objects"] = []
+        world["resources"]["coins"] = 1000
+        yield world
+
+
+def action(step, id, item_name, position, *params):
+    return empires_server.perform_world_response([step, WorldObject(id, item_name, position), list(params)])
+
+
+def ids(world):
+    return [e["id"] for e in world["objects"]]
+
+
+@pytest.mark.parametrize("hidden,state", [('tree51', '3'), ('rock02', '3'), ('bush 01', '3'), ('Tarmack', '0')])
+def test_selling_removes_the_sold_object_not_another_one_on_the_same_tile(world, hidden, state):
+    world["objects"] = [saved_object(3001, hidden, '50,64,0', state), saved_object(10170, 'Brick House', '50,64,0', '8')]
+
+    action('sell', 10170, 'Brick House', '50,64,0')
+
+    assert ids(world) == [3001]
+
+
+def test_selling_one_of_two_equal_objects_on_a_tile_removes_the_right_one(world):
+    world["objects"] = [saved_object(10001, 'Hedge 01', '5,5,0'), saved_object(10002, 'Hedge 01', '5,5,0')]
+
+    action('sell', 10002, 'Hedge 01', '5,5,0')
+
+    assert ids(world) == [10001]
+
+
+def test_selling_with_an_id_of_another_item_uses_the_position(world):
+    world["objects"] = [saved_object(10001, 'Brick House', '1,1,0', '8'), saved_object(10002, 'Hedge 01', '5,5,0')]
+
+    action('sell', 10001, 'Hedge 01', '5,5,0')
+
+    assert ids(world) == [10001]
+
+
+def test_selling_something_that_is_gone_changes_nothing(world):
+    world["objects"] = [saved_object(3001, 'tree51', '50,64,0', '3')]
+
+    action('sell', 10170, 'Brick House', '50,64,0')
+
+    assert ids(world) == [3001]
+    assert world["resources"]["coins"] == 1000
+
+
+@pytest.mark.parametrize("item_name,price", [('Hedge 01', 1), ('Brick House', 175)])
+def test_selling_pays_what_the_client_shows(world, item_name, price):
+    world["objects"] = [saved_object(10001, item_name, '5,5,0', '8')]
+
+    action('sell', 10001, item_name, '5,5,0')
+
+    assert world["resources"]["coins"] == 1000 + price
+
+
+def test_sell_price_of_an_item_bought_with_empire_points():
+    assert sell_price({"cost": {"-cash": "15"}}) == 22  # cashCoinsBackRatio 1.5, rounded down
+    assert sell_price({}) == 0
+
+
+def test_moved_object_is_sold_at_its_new_place(world):
+    world["objects"] = [saved_object(3001, 'tree51', '60,54,0', '3'), saved_object(10001, 'Hedge 01', '5,5,0')]
+
+    action('move', 10001, 'Hedge 01', '60,54,0', {"x": 60, "y": 54, "direction": 0})
+    assert world["objects"][1]["position"] == '60,54,0'
+    action('sell', 10001, 'Hedge 01', '60,54,0')
+
+    assert ids(world) == [3001]

@@ -1,5 +1,6 @@
 import copy
 import json
+import math
 import os
 import random
 
@@ -45,6 +46,16 @@ for key in allies.keys():
     except KeyError as e:
         wName = "<no world Name>"
     print(" * ", key, ":", wName, " --> ", str(len(ally["objects"]) if ally["objects"] else 0), "objects, ", str(len(ally["roads"]) if ally["roads"] else 0), "roads")
+
+
+def sell_price(item):
+    """Coins for selling an object, as the client works it out (GameItem.sellPrice)."""
+    cost = item.get("cost") or {}
+    settings = game_settings['settings']['gamesettings']
+    coins, cash = int(float(cost.get("-coins", 0))), int(float(cost.get("-cash", 0)))
+    if coins > 0:
+        return math.floor(coins * float(settings["-sellBackRatio"]))
+    return math.floor(cash * float(settings["-cashCoinsBackRatio"])) if cash > 0 else 0
 
 
 def lookup_item_by_name(item_name):

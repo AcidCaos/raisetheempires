@@ -32,7 +32,7 @@ from builtins import print
 from time import sleep
 from datetime import timedelta
 
-from flask import Flask, render_template, send_from_directory, request, Response, make_response, redirect
+from flask import Flask, render_template, send_from_directory, request, Response, make_response, redirect, g
 try:
     from flask import safe_join # flask 2.1.0 : safe_join is removed, use werkzeug.utils.safe_join instead."
 except ImportError:
@@ -50,7 +50,7 @@ from battle_engine import battle_complete_response, spawn_fleet, next_campaign_r
     resume_paused_battle, finish_battle, current_battle_context, remember_fleet_info, release_fleet_units, record_fleet_sources, \
     prepare_paused_battles_for_page_load, load_survival_mode, fleet_number, \
     COMBAT_DAMAGE_VARIANT
-from game_settings import get_zid, initial_island, random_image, randomReward, get_sessions_id, unlock_expansion, \
+from game_settings import sell_price, get_zid, initial_island, random_image, randomReward, get_sessions_id, unlock_expansion, \
     lookup_wave, lookup_crew_template
 import threading #, webbrowaser
 import pyamf.amf0
@@ -130,7 +130,8 @@ class AssetSkippingSessionInterface(SessionInterface):
         if is_asset_request(request.path):
             return
         try:
-            self.inner.save_session(app, session, response)
+            if not g.get("discard_changes"):  # the game request failed halfway: keep the save as it was before it
+                self.inner.save_session(app, session, response)
         finally:
             self.release_save_lock()
 
@@ -867,6 +868,59 @@ def normalize_ruffle_amf(value):
 @app.route('/files/empire-s.assets.zgncdn.com/assets/109338/127.0.0.1flashservices/gateway.php', methods=['POST'])
 @app.route('/127.0.0.1flashservices/gateway.php', methods=['POST'])  # Ruffle: app_url flashvar is set to an absolute URL
 def post_gateway():
+    try:
+        return handle_gateway()
+    except Exception:
+        # The client sends a failed batch again (up to 4 times). Saving the half that worked would do it twice, e.g.
+        # place the same building two times.
+        g.discard_changes = True
+        raise
+
+
+# The answer to each player's last batch, by session id: (batch key, answer). When the client didn't get an answer (e.g.
+# the connection dropped) it sends the same batch again, which must not be carried out a second time.
+last_answers = {}
+
+
+def batch_key(calls):
+    return [(call.sequence, call.stamp, call.functionName) for call in calls]
+
+
+def resent_batch_answer(body):
+    """The saved answer if this batch is a resend (retry count > 0) of one that was already carried out, else None."""
+    if len(body) < 3 or not body[2]:
+        return None
+    key, answer = last_answers.get(getattr(session, "sid", None), (None, None))
+    return answer if key == batch_key(body[1]) else None
+
+
+def remember_batch_answer(body, answer):
+    sid = getattr(session, "sid", None)
+    if any(call.functionName == 'UserService.initUser' for call in body[1]):
+        last_answers.pop(sid, None)  # loading the save twice does no harm, and the answer is the whole save
+    else:
+        last_answers[sid] = (batch_key(body[1]), answer)
+
+
+def encode_gateway_answer(target, answer):
+    emsg = {
+        "serverTime": datetime.now().timestamp(),
+        "errorType": 0,
+        "data": answer
+    }
+
+    req = remoting.Response(emsg)
+    ev = remoting.Envelope(pyamf.AMF0)
+    ev[target] = req
+    #  print(ev.headers)
+    # print(ev.bodies)
+
+    ret_body = remoting.encode(ev, strict=True, logger=True).getvalue()  # .read()
+    # print(ret_body)
+    return Response(ret_body, mimetype='application/x-amf')
+
+
+def handle_gateway():
     print("Gateway:")
     print(repr(request))
     # print("Data:")
@@ -877,6 +931,11 @@ def post_gateway():
     # print(resp_msg.headers)
     print(resp_msg.bodies)
     # print(resp_msg.bodies[0])
+
+    resent_answer = resent_batch_answer(resp_msg.bodies[0][1].body)
+    if resent_answer is not None:
+        print("Batch was already carried out, sending the same answer again")
+        return encode_gateway_answer(resp_msg.bodies[0][0], resent_answer)
 
     resps = []
     for reqq in resp_msg.bodies[0][1].body[1]:
@@ -1300,21 +1359,9 @@ def post_gateway():
     if 'user_object' in session:
         keep_save_values_in_range()
 
-    emsg = {
-        "serverTime": datetime.now().timestamp(),
-        "errorType": 0,
-        "data": resps
-    }
-
-    req = remoting.Response(emsg)
-    ev = remoting.Envelope(pyamf.AMF0)
-    ev[resp_msg.bodies[0][0]] = req
-    #  print(ev.headers)
-    # print(ev.bodies)
-
-    ret_body = remoting.encode(ev, strict=True, logger=True).getvalue()  # .read()
-    # print(ret_body)
-    return Response(ret_body, mimetype='application/x-amf')
+    response = encode_gateway_answer(resp_msg.bodies[0][0], resps)
+    remember_batch_answer(resp_msg.bodies[0][1].body, resps)
+    return response
 
     # return ('', 204)
 
@@ -1623,6 +1670,9 @@ def user_response():
             raise InvalidSaveException
         user = session['user_object']
         user["userInfo"]["player"]["uid"] = get_zid()
+        # The client numbers new objects itself from here on: never hand out an id that is already taken
+        world = user["userInfo"]["world"]
+        world["globalObjectId"] = max([world.get("globalObjectId", 0)] + [int(e["id"]) for e in world["objects"]])
         if session.get('save_version') != version:
             print("WARNING: Save game was saved with version", session.get('save_version'), "while game is version",
                   version)
@@ -2061,13 +2111,7 @@ def perform_world_response(params):
         refund_market_order(market)
 
     if step == "sell":
-        for i in range(len(session['user_object']["userInfo"]["world"]["objects"])):
-            if session['user_object']["userInfo"]["world"]["objects"][i]['position'] == position:
-                del session['user_object']["userInfo"]["world"]["objects"][i]
-                break
-        #TODO cost for selling
-        # list1 = session['user_object']["userInfo"]["world"]["objects"]
-        # session['user_object']["userInfo"]["world"]["objects"] = list(filter(lambda i: i['position'] != position), list1)
+        sell_object(id, position, item_name)
 
     if step == "staffPosition":
         crewTemplate = lookup_crew_template(item_name)
@@ -2113,6 +2157,22 @@ def perform_world_response(params):
 
     print("perform_world_response", repr(perform_world_response))
     return perform_world_response
+
+
+def sell_object(id, position, item_name):
+    """Removes the sold object from the island and pays for it. Several objects can share a position: cleared trees and
+    rocks stay in the save (invisible, state 3), so the position alone could remove one of those instead."""
+    world = session['user_object']["userInfo"]["world"]
+    same_item = [e for e in world["objects"] if e["itemName"] == item_name]
+    sold = next((e for e in same_item if e["id"] == id), None) or \
+        next((e for e in same_item if e["position"] == position), None)
+    if sold is None:
+        print("WARNING: Object", id, item_name, "at", position, "not found for sell. Ignoring.")
+        return
+    world["objects"] = [e for e in world["objects"] if e is not sold]
+    price = sell_price(lookup_item_by_name(item_name))
+    world["resources"]["coins"] += price
+    print("Object", sold["id"], item_name, "sold for", price, "coins")
 
 
 def refund_market_order(market):

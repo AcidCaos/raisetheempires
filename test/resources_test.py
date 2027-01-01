@@ -299,3 +299,93 @@ def test_get_empire_points_during_a_game_request_is_not_lost(game_server, monkey
 
     assert player.saved()[0]["cash"] == 15 - 1 + 10000
     assert player.saved()[1]["coins"] == 5000 + 100
+
+
+# -- a batch the client sends again must not be carried out twice ------------------------------------------------------
+
+def send_batch(player, retry, sequence, *calls):
+    """Sends (function name, params...) calls in one batch, like the client's TransactionManager does."""
+    envelope = remoting.Envelope(3)
+    envelope.bodies = [('/%d' % (sequence + retry), remoting.Request('BaseService.dispatchBatch', body=[
+        {'flashRevision': None},
+        [{'transaction': None, 'sequence': sequence + i, 'stamp': 1798797581160.5 + sequence, 'params': list(params),
+          'functionName': name} for i, (name, *params) in enumerate(calls)], retry], envelope=envelope))]
+    request = urllib.request.Request(f"http://127.0.0.1:{player.port}/127.0.0.1flashservices/gateway.php",
+                                     data=remoting.encode(envelope).getvalue(),
+                                     headers={'Content-Type': 'application/x-amf'})
+    target, body = remoting.decode(player.opener.open(request).read()).bodies[0]
+    return target, body.body['data']
+
+
+def saved_world(player):
+    [sid] = [c.value for c in player.cookies if c.name == "session"]
+    [(data,)] = sqlite3.connect(player.db_path).execute("select data from sessions where session_id = ?",
+                                                         ("session:" + sid,)).fetchall()
+    save = empires_server.decode_objects(msgspec.msgpack.Decoder().decode(data))
+    return save['user_object']["userInfo"]["world"]
+
+
+def place_house(position):
+    return 'WorldService.performAction', 'place', {'id': 0, 'itemName': 'Brick House', 'position': position}, \
+        [{'isGift': True, 'referenceItem': None}]
+
+
+def houses(world):
+    return [(e["id"], e["position"]) for e in world["objects"] if e["itemName"] == 'Brick House']
+
+
+def test_resent_batch_is_carried_out_once(game_server):
+    player = Player(*game_server).start()
+    first_id = saved_world(player)["globalObjectId"] + 1
+
+    target, answer = send_batch(player, 0, 20, place_house('90,90,0'))
+    resent_target, resent_answer = send_batch(player, 1, 20, place_house('90,90,0'))  # the answer got lost
+
+    assert houses(saved_world(player)) == [(first_id, '90,90,0')]
+    assert resent_answer[0]["data"]["id"] == answer[0]["data"]["id"] == first_id
+    assert target != resent_target  # answers the new request
+
+
+def test_next_batch_after_a_resend_is_carried_out(game_server):
+    player = Player(*game_server).start()
+    first_id = saved_world(player)["globalObjectId"] + 1
+
+    send_batch(player, 0, 20, place_house('90,90,0'))
+    send_batch(player, 1, 20, place_house('90,90,0'))
+    send_batch(player, 0, 21, place_house('95,95,0'))
+
+    assert houses(saved_world(player)) == [(first_id, '90,90,0'), (first_id + 1, '95,95,0')]
+
+
+@pytest.mark.parametrize("crash_at", [1, 2])
+def test_failed_batch_leaves_the_save_alone_and_works_when_resent(game_server, monkeypatch, crash_at):
+    player = Player(*game_server).start()
+    before = saved_world(player)
+    click_next_state, calls = empires_server.click_next_state, []
+
+    def crash_once(*args, **kwargs):
+        calls.append(1)
+        if len(calls) == crash_at:
+            raise RuntimeError("test crash")
+        return click_next_state(*args, **kwargs)
+
+    monkeypatch.setattr(empires_server, "click_next_state", crash_once)
+    batch = place_house('90,90,0'), place_house('95,95,0')
+
+    with pytest.raises(Exception):
+        send_batch(player, 0, 20, *batch)
+    assert saved_world(player) == before  # not even the first house or the id counter
+
+    send_batch(player, 1, 20, *batch)
+    first_id = before["globalObjectId"] + 1
+    assert houses(saved_world(player)) == [(first_id, '90,90,0'), (first_id + 1, '95,95,0')]
+
+
+def test_id_counter_is_never_behind_the_objects_after_loading(game_server):
+    player = Player(*game_server).start()
+    highest = max(e["id"] for e in saved_world(player)["objects"])
+    player.get('/patch/user_object/userInfo/world/globalObjectId/int/%d' % (highest - 1))
+
+    data = player.call('UserService.initUser')[0]["data"]
+
+    assert data["userInfo"]["world"]["globalObjectId"] == highest
