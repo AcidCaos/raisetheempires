@@ -326,9 +326,19 @@ def get_next_fleet(fleet_name):
     return session['fleets'][get_next_fleet_name(fleet_name)]
 
 
+def save_unit_code(code):
+    """The code a battle unit has in the save. The parts of the player's Titan fight under a code for the side they are
+    on (left arm PT10, right arm PT20) and are both the same part in the inventory and the research (PT60), which the
+    settings call their template (MegaUnitUtils.getMegaUnitTemplateCode)."""
+    return (lookup_item_by_code(code).get("unit") or {}).get("template", code)
+
+
+def unit_research(code):
+    return session['user_object']["userInfo"]["world"]["research"].get(save_unit_code(code)) or []
+
+
 def handle_damage_upgrades(damage, friendlies, player_unit_id):
-    research = session['user_object']["userInfo"]["world"]["research"]
-    upgrades = research.get(friendlies[player_unit_id]["-code"], [])
+    upgrades = unit_research(friendlies[player_unit_id]["-code"])
     for upgrade in upgrades:
         upgrade_item = lookup_item_by_code(upgrade)
         mod_damage = upgrade_item["modifier"].get("-damage")
@@ -343,8 +353,7 @@ def handle_damage_upgrades(damage, friendlies, player_unit_id):
 
 
 def handle_accurancy_upgrades(crit, direct, friendlies, player_unit_id):
-    research = session['user_object']["userInfo"]["world"]["research"]
-    upgrades = research.get(friendlies[player_unit_id]["-code"], [])
+    upgrades = unit_research(friendlies[player_unit_id]["-code"])
     for upgrade in upgrades:
         upgrade_item = lookup_item_by_code(upgrade)
         mod_accuracy = upgrade_item["modifier"].get("-accuracy")
@@ -357,8 +366,7 @@ def handle_accurancy_upgrades(crit, direct, friendlies, player_unit_id):
 
 
 def handle_strength_upgrades(strength, unit):
-    research = session['user_object']["userInfo"]["world"]["research"]
-    upgrades = research.get(unit["-code"], [])
+    upgrades = unit_research(unit["-code"])
     for upgrade in upgrades:
         upgrade_item = lookup_item_by_code(upgrade)
         mod_damage = upgrade_item["modifier"].get("-strength")
@@ -373,8 +381,7 @@ def handle_strength_upgrades(strength, unit):
 
 
 def handle_shield_upgrades(friendlies, player_unit_id):
-    research = session['user_object']["userInfo"]["world"]["research"]
-    upgrades = research.get(friendlies[player_unit_id]["-code"], [])
+    upgrades = unit_research(friendlies[player_unit_id]["-code"])
     for upgrade in upgrades:
         upgrade_item = lookup_item_by_code(upgrade)
         mod_shield = upgrade_item["modifier"].get("-shields")
@@ -1582,8 +1589,7 @@ def client_fleet_consumables(side, active_consumables, indexes):
 
 
 def research_upgrades(codes, indexes):
-    research = session['user_object']["userInfo"]["world"]["research"]
-    return {codes[i]: ",".join(research.get(codes[i])) for i in indexes if research.get(codes[i])} or None
+    return {codes[i]: ",".join(unit_research(codes[i])) for i in indexes if unit_research(codes[i])} or None
 
 
 def unit_sources(player_fleet, codes, indexes):
@@ -1592,6 +1598,7 @@ def unit_sources(player_fleet, codes, indexes):
     holds = session.get("fleet_holds", {}).get(player_fleet)
     if holds:
         return [holds["store"].get(str(i), FLEET_UNIT_IN_WORLD) for i in indexes]
+    codes = [save_unit_code(code) for code in codes]
     inventory = dict(session['user_object']["userInfo"]["player"]["inventory"]["items"])
     in_depots = free_depot_units()
     on_island = {code: len(free_world_units(code)) for code in {codes[i] for i in indexes} if in_depots.get(code)}
@@ -1630,6 +1637,7 @@ def hold_fleet_units(player_fleet, codes, strengths):
     """Takes the fleet's live units out of the inventory or marks them busy on the island, like the client did when it
     deployed the fleet, so a page load shows them greyed out instead of free. release_fleet_units undoes it."""
     release_fleet_units(player_fleet)
+    codes = [save_unit_code(code) for code in codes]
     inventory = session['user_object']["userInfo"]["player"]["inventory"]["items"]
     objects = session['user_object']["userInfo"]["world"]["objects"]
     holds = {"inventory": [], "objects": [], "depot": [], "store": {}}
@@ -1679,11 +1687,6 @@ FLEET_STATUS_FREE = 1 << 7
 FLEET_STATUS_NOT_PLAYER_UNITS = FLEET_STATUS_QUEST | FLEET_STATUS_CAMPAIGN | FLEET_STATUS_FREE  # Fleet.modifyInventory
 
 
-def is_mega_unit(code):
-    item = lookup_item_by_code(code)
-    return item is not None and "mega" in item.get("unit", {}).get("-type", "").split(',')
-
-
 def fleet_uses_player_units(fleet_name):
     """Whether the fleet's units are the player's own (taken from the inventory or the island), not a quest's units."""
     info = session.get("fleet_info", {}).get(fleet_name) if fleet_name else None
@@ -1722,18 +1725,20 @@ def take_world_unit(code, object_ids=None):
 
 
 def remove_killed_player_units(strengths_before, strengths_after):
-    """After a battle turn: the player's units that died this turn leave the save (init_battle set g.friendly_fleet)."""
+    """After a battle turn: the player's units that died this turn leave the save (init_battle set g.friendly_fleet).
+    The head of a Titan stays in the client's fleet when it dies, and so it is given back when the battle ends, unless the
+    whole fleet died (Battle.killUnit, Fleet.modifyInventory)."""
     fleet_name = g.get("friendly_fleet")
     killed = [i for i, (before, after) in enumerate(zip(strengths_before, strengths_after)) if before > 0 >= after]
     if not killed or not fleet_uses_player_units(fleet_name) or fleet_name not in session["fleets"]:
         return
     codes = [u.split(',')[0] for u in session["fleets"][fleet_name]]
+    heads = [i for i, code in enumerate(codes) if is_mega_controller(code)]
+    killed = [i for i in killed if i not in heads] + (heads if not any(s > 0 for s in strengths_after) else [])
     inventory = session['user_object']["userInfo"]["player"]["inventory"]["items"]
     holds = session.get("fleet_holds", {}).get(fleet_name)
     for i in killed:
-        code = codes[i]
-        if is_mega_unit(code):
-            continue  # mega units are kept as their template unit; not handled
+        code = save_unit_code(codes[i])
         lost = {"index": i, "code": code, "inventory": False, "object": None, "depot": None}
         if holds and str(i) in holds["store"]:  # held since the battle was paused: the hold is used up
             source = holds["store"].pop(str(i))
