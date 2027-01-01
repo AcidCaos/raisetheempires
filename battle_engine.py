@@ -9,6 +9,7 @@ from quest_engine import lookup_quest, get_tasks, simple_list, get_seed_w, get_s
     handle_quest_progress, progress_action, roll_random_float, all_lambda, progress_parameter_equals, do_rewards, \
     roll_reward_random_float, progress_battle_damage_count, progress_useAOA_consumable, progress_useGeneral_consumable, \
     progress_parameter_implies
+from depots import depot_units, depot_by_id, take_depot_unit, add_depot_unit
 from save_engine import get_saves, store_session
 
 
@@ -1526,6 +1527,7 @@ FLEET_STATUS_IS_ATTACKING = 1 << 6
 FLEET_STATUS_SURVIVAL_PLAYER = 1 << 11
 FLEET_UNIT_IN_WORLD = 0  # Fleet.as unit sources ("store")
 FLEET_UNIT_IN_INVENTORY = 1
+FLEET_UNIT_IN_DEPOT = 2  # stays in the depot's "items" during the battle, like in the client
 WORLD_UNIT_IN_FLEET = 1  # world object data.unit (WorldUnitManager.UNIT_IN_FLEET): greyed out on the island
 PAUSED_FLEET_NUMBER = 9000  # a page load restarts the client's fleet numbering at 0, paused fleets move out of its way
 SURVIVAL_SET = "set3"
@@ -1586,19 +1588,42 @@ def research_upgrades(codes, indexes):
 
 def unit_sources(player_fleet, codes, indexes):
     """Where the client took each unit from: what hold_fleet_units recorded, else the client's own order (inventory
-    first, then the island; Fleet.modifyUnitInventory)."""
+    first, then the island, then the depots; Fleet.modifyUnitInventory)."""
     holds = session.get("fleet_holds", {}).get(player_fleet)
     if holds:
         return [holds["store"].get(str(i), FLEET_UNIT_IN_WORLD) for i in indexes]
     inventory = dict(session['user_object']["userInfo"]["player"]["inventory"]["items"])
+    in_depots = free_depot_units()
+    on_island = {code: len(free_world_units(code)) for code in {codes[i] for i in indexes} if in_depots.get(code)}
     sources = []
     for i in indexes:
-        if inventory.get(codes[i], 0) > 0:
-            inventory[codes[i]] -= 1
+        code = codes[i]
+        if inventory.get(code, 0) > 0:
+            inventory[code] -= 1
             sources.append(FLEET_UNIT_IN_INVENTORY)
+        elif in_depots.get(code, 0) > 0 and not on_island[code]:
+            in_depots[code] -= 1
+            sources.append(FLEET_UNIT_IN_DEPOT)
         else:
+            if on_island.get(code):
+                on_island[code] -= 1
             sources.append(FLEET_UNIT_IN_WORLD)
     return sources
+
+
+def free_world_units(code):
+    item = lookup_item_by_code(code)
+    return [o for o in session['user_object']["userInfo"]["world"]["objects"] if item and
+            o.get("itemName") == item["-name"] and not (o.get("data") or {}).get("unit")]
+
+
+def free_depot_units():
+    """The units in the depots that no paused battle holds: {code: count}."""
+    units = depot_units()
+    for holds in session.get("fleet_holds", {}).values():
+        for code in holds.get("depot", []):
+            units[code] = units.get(code, 0) - 1
+    return units
 
 
 def hold_fleet_units(player_fleet, codes, strengths):
@@ -1607,9 +1632,13 @@ def hold_fleet_units(player_fleet, codes, strengths):
     release_fleet_units(player_fleet)
     inventory = session['user_object']["userInfo"]["player"]["inventory"]["items"]
     objects = session['user_object']["userInfo"]["world"]["objects"]
-    holds = {"inventory": [], "objects": [], "store": {}}
+    holds = {"inventory": [], "objects": [], "depot": [], "store": {}}
     sources = session.get("fleet_info", {}).get(player_fleet, {}).get("sources")
     for i in alive_unit_indexes(codes, strengths):
+        if sources is not None and i < len(sources) and sources[i] == FLEET_UNIT_IN_DEPOT:
+            holds["store"][str(i)] = FLEET_UNIT_IN_DEPOT
+            holds["depot"].append(codes[i])
+            continue
         from_world = sources is not None and i < len(sources) and sources[i] == FLEET_UNIT_IN_WORLD
         if not from_world and inventory.get(codes[i], 0) > 0:
             inventory[codes[i]] -= 1
@@ -1705,9 +1734,13 @@ def remove_killed_player_units(strengths_before, strengths_after):
         code = codes[i]
         if is_mega_unit(code):
             continue  # mega units are kept as their template unit; not handled
-        lost = {"index": i, "code": code, "inventory": False, "object": None}
+        lost = {"index": i, "code": code, "inventory": False, "object": None, "depot": None}
         if holds and str(i) in holds["store"]:  # held since the battle was paused: the hold is used up
-            if holds["store"].pop(str(i)) == FLEET_UNIT_IN_INVENTORY:
+            source = holds["store"].pop(str(i))
+            if source == FLEET_UNIT_IN_DEPOT:
+                holds["depot"].remove(code)
+                lost["depot"] = (take_depot_unit(code) or {}).get("id")
+            elif source == FLEET_UNIT_IN_INVENTORY:
                 if code in holds["inventory"]:
                     holds["inventory"].remove(code)
                     lost["inventory"] = True
@@ -1718,10 +1751,12 @@ def remove_killed_player_units(strengths_before, strengths_after):
         elif fleet_unit_source(fleet_name, codes, i) == FLEET_UNIT_IN_INVENTORY and inventory.get(code, 0) > 0:
             inventory[code] -= 1
             lost["inventory"] = True
+        elif fleet_unit_source(fleet_name, codes, i) == FLEET_UNIT_IN_DEPOT:
+            lost["depot"] = (take_depot_unit(code) or {}).get("id")
         else:
             lost["object"] = take_world_unit(code)
         print("Player unit", i, code, "killed: removed from the",
-              "inventory" if lost["inventory"] else "island" if lost["object"] is not None else "save (not found)")
+              "depot" if lost["depot"] is not None else "inventory" if lost["inventory"] else "island" if lost["object"] is not None else "save (not found)")
         session.setdefault("lost_units", {}).setdefault(fleet_name, []).append(lost)
 
 
@@ -1732,6 +1767,9 @@ def restore_lost_units(fleet_name):
     for lost in session.get("lost_units", {}).pop(fleet_name, []):
         if lost["inventory"]:
             inventory[lost["code"]] = inventory.get(lost["code"], 0) + 1
+        elif lost.get("depot") is not None:
+            if depot_by_id(lost["depot"]) is not None:
+                add_depot_unit(depot_by_id(lost["depot"]), lost["code"])
         elif lost["object"] is not None and not any(o.get("id") == lost["object"]["id"] for o in objects):
             world_unit = dict(lost["object"])
             data = {k: v for k, v in (world_unit.pop("data", None) or {}).items() if k != "unit"}

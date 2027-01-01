@@ -1,9 +1,11 @@
 from quest_engine import handle_world_state_change, roll_reward_random_float, handle_quest_progress, \
-    progress_upgrades_count, progress_resource_added_count, activate_unlocked_quests, merge_quest_progress
+    progress_upgrades_count, progress_resource_added_count, activate_unlocked_quests, merge_quest_progress, \
+    progress_upgraded_depots
 from datetime import datetime
 from flask import session
 from game_settings import game_settings, lookup_item_by_name, lookup_state_machine, lookup_reference_item, \
     lookup_item_by_code, lookup_visitor_reward
+from depots import is_depot, upgrade_depot, give_depot_bonus
 from save_engine import lookup_object, create_backup, lookup_object_save
 
 
@@ -67,6 +69,10 @@ def click_next_state(do_click, id, meta, step, reference_item, speed_up=False, t
             print("next_click_state:", repr(next_click_state))
             if '-storeLevel' in state and not tending and not cancel:
                 store_player_level(cur_object)
+            if not tending and not cancel:
+                upgrading = next_click_state.get('-warehouseUpgrade') == "1" and is_depot(cur_object)
+                if upgrade_depot(cur_object, reference_item) if upgrading else give_depot_bonus(state):
+                    handle_quest_progress(meta, progress_upgraded_depots())
             if cancel:
                 print("canceled state")
             if not tending:

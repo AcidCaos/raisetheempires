@@ -7,6 +7,7 @@ from game_settings import game_settings, lookup_item_by_code, lookup_state_machi
     allies, get_sessions_friends, lookup_items_by_unit_class
 from quest_settings import quest_settings, prequels
 from save_engine import lookup_objects_by_item_name, create_backup, get_saves
+from depots import depots, count_upgraded_depots, count_stored_units
 
 
 def merge_quest_progress(qc, output_list, label):
@@ -104,6 +105,14 @@ def prepopulate_task(task):
         return min(total, int(task["_total"])), total >= int(task["_total"])
     elif task["_action"] == 'autoComplete':
         return 1, True
+    elif task["_action"] == 'countDepotsUpgraded':
+        total = upgraded_depots_total(task)
+        return total, total >= int(task["_total"])
+    elif task["_action"] == 'countUnitsPlacedInDepot':
+        total = min(count_stored_units(task["_item"]), int(task["_total"]))
+        return total, total >= int(task["_total"])
+    elif task["_action"] == 'countState' and depots(task.get("_item", "")):  # a depot that was placed before the quest
+        return int(task["_total"]), True
     else:
         return 0, False
 
@@ -197,6 +206,22 @@ def progress_upgrades(unit, maximum_total, extra, progress):
 
     extra["total"] = min(total, int(maximum_total))
     return total != progress
+
+
+def upgraded_depots_total(task):
+    return min(count_upgraded_depots(task["_item"], task.get("_warehouseMinTier", 2)), int(task["_total"]))
+
+
+def progress_upgraded_depots():
+    return lambda task, progress, i, extra, *args: \
+        task["_action"] == "countDepotsUpgraded" and progress < int(task["_total"]) and \
+        progress_total_amount(upgraded_depots_total(task), task["_total"], extra, progress)
+
+
+def progress_stored_units(depot_item):
+    return lambda task, progress, i, *args: \
+        task["_action"] == "countUnitsPlacedInDepot" and progress < int(task["_total"]) and \
+        progress_match_filters(depot_item)(task, progress, i, *args)
 
 
 def progress_battle_damage_count(action, damage, ally_unit, baddy_unit):

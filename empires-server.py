@@ -58,6 +58,7 @@ import json
 import xml.etree.ElementTree as ET
 from quest_engine import *
 from state_machine import *
+from depots import DEPOT_EXPERIMENTS, is_depot, depot_by_id, store_unit, take_depot_unit
 from logger import socketio, report_tutorial_step, report_world_log, report_other_log
 import copy
 import random
@@ -1615,7 +1616,8 @@ def init_user():
                         "empire_mech_lab_master": 3, "empire_titanresearch_master": 2, "empire_tier_8": 4,
                         "empire_campv2_enabled": 2, "empire_campaign_mastery": 2,
                         "empire_campaign_2_5": 3,  # Molten Terror part II (islands D016-D031)
-                        "empire_bombingrun_master": 1},  # Bombing Run mini-game (HUD button from level 8)
+                        "empire_bombingrun_master": 1,  # Bombing Run mini-game (HUD button from level 8)
+                        **DEPOT_EXPERIMENTS},
         "completedQuests": [],
         "decorationsInfo": None,
         "treasureVaultHighlights": None,
@@ -1744,6 +1746,7 @@ def user_response():
     session['user_object']["experiments"]["empire_tier_8"] = 4
     # Bombing Run mini-game: PromoMenuItemContainer shows its HUD button when this is exactly 1 (and level >= 8)
     session['user_object']["experiments"]["empire_bombingrun_master"] = 1
+    session['user_object']["experiments"].update(DEPOT_EXPERIMENTS)  # army, naval and air depots
     bomber_player()  # older saves get the mini-game fields and the prize-code key before initUser is sent
     session.pop("bomber_double_clicks", None)
     unlock_expansion(156)
@@ -2059,6 +2062,8 @@ def perform_world_response(params):
     # print("next_click_state:", repr(next_click_state))
     meta = {"newPVE": 0}
     print(step)
+    if step == "placeFromWarehouse":
+        id = place_unit_from_depot(item_name, position, req2.get('warehouseIdNum'), meta)
     if step in ["setState", "clear", "move", "speedUp", "add", "list", "remove", "staffPosition"] and \
             not any(e['id'] == id for e in session['user_object']["userInfo"]["world"]["objects"]):
         # client can refer to an object that is already gone (e.g. double click); don't crash the request
@@ -2073,9 +2078,9 @@ def perform_world_response(params):
             if item_name == "Mastery Factory 01" and int(ref_item.get("masteryTokenCost","0"))> 0:
                 session['user_object']["userInfo"]["player"]["inventory"]["items"]["VTK"] -= int(ref_item["masteryTokenCost"])
             else:
-                costs = ref_item.get("cost")
+                costs = ref_item.get("cost", {})  # depot upgrades have no cost, only parts
                 do_costs({k: v for k, v in costs.items() if k != "-cash"})
-        lookup_object(id)["referenceItem"] = reference_item
+        lookup_object(id)["referenceItem"] = reference_item if not is_depot(lookup_object(id)) else None
 
     if step == "clear":
         session['user_object']["userInfo"]["world"]["objects"].remove(lookup_object(id))
@@ -2110,7 +2115,10 @@ def perform_world_response(params):
         click_next_state(False, id, meta, step, reference_item, speed_up=True)
     # TODO: cost of speedup?
 
-    if step == "add":
+    if step == "add" and is_depot(lookup_object(id)):
+        if store_unit(lookup_object(id), req2, do_costs):
+            handle_quest_progress(meta, progress_stored_units(lookup_item_by_name(item_name)))
+    elif step == "add":
         market = lookup_object(id)
         refund_market_order(market)
         place_market_order(market, req2, meta)
@@ -2175,6 +2183,20 @@ def perform_world_response(params):
 
     print("perform_world_response", repr(perform_world_response))
     return perform_world_response
+
+
+def place_unit_from_depot(item_name, position, depot_id, meta):
+    """Takes a unit out of a depot and puts it on the island. The client numbered it like any newly placed object."""
+    world = session['user_object']["userInfo"]["world"]
+    world["globalObjectId"] += 1
+    id = world["globalObjectId"]
+    unit = lookup_item_by_name(item_name)
+    if depot_by_id(depot_id) is None or take_depot_unit(unit["-code"], depot_by_id(depot_id)) is None:
+        print("WARNING:", item_name, "is not in depot", depot_id)
+        return id
+    world["objects"].append({"id": id, "itemName": item_name, "position": position, "referenceItem": None, "state": 0})
+    click_next_state(True, id, meta, "placeFromWarehouse", None, cancel=None)
+    return id
 
 
 def sell_object(id, position, item_name):
@@ -2406,6 +2428,9 @@ def load_challenge_response(param):
                                "data": {"eFID": "pve", "state": 1}}  # CHALLENGE_STATE_IN_PROGRESS
 
     session["fleets"][param['challengeeFleet']['name']] = param['challengeeFleet']['units']
+    session.get("fleet_info", {}).pop(param['challengeeFleet']['name'], None)
+    session.get("lost_units", {}).pop(param['challengeeFleet']['name'], None)
+    remember_fleet_info(param['challengeeFleet']['name'], param['challengeeFleet'])  # its dead units leave the save
     print("Challenge Player fleet:", param['challengeeFleet']['units'])
 
     return load_challenge_response
