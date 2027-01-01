@@ -29012,11 +29012,11 @@
         },
         {
           "-name": "Unit_Air_LD_Ezulik_Bmb_Tarmac_Anim_SW",
-          "-numFrames": "61",
-          "-frameWidth": "158.0",
-          "-frameHeight": "119.0",
-          "-fps": "25.0",
-          "root": { "-position": "32.0,109.0" },
+          "-numFrames": "60",
+          "-frameWidth": "151.0",
+          "-frameHeight": "168.0",
+          "-fps": "30.0",
+          "root": { "-position": "21.0,166.0" },
           "asset": { "-url": "assets/game/units/Units_Air_02.swf/Unit_Air_LD_Ezulik_Bmb_Tarmac_Anim_SW_Anim.png" }
         },
         {
@@ -29507,11 +29507,11 @@
         },
         {
           "-name": "Unit_Air_LD_Draco_Fgt_Tarmac_Anim_SW",
-          "-numFrames": "61",
-          "-frameWidth": "139.0",
-          "-frameHeight": "128.0",
-          "-fps": "25.0",
-          "root": { "-position": "18.0,124.0" },
+          "-numFrames": "60",
+          "-frameWidth": "151.0",
+          "-frameHeight": "168.0",
+          "-fps": "30.0",
+          "root": { "-position": "21.0,166.0" },
           "asset": { "-url": "assets/game/units/Units_Air_02.swf/Unit_Air_LD_Draco_Fgt_Tarmac_Anim_SW_Anim.png" }
         },
         {
@@ -29846,6 +29846,15 @@
           "-fps": "25.0",
           "root": { "-position": "96.0,77.0" },
           "asset": { "-url": "assets/game/units/Units_Sea_LD_05.swf/Unit_Sea_LD_VaporX5_BS_Drydock_Anim_SW_Anim.png" }
+        },
+        {
+          "-name": "Unit_Sea_LD_VaporX5_BS_Anim_NW",
+          "-numFrames": "31",
+          "-frameWidth": "174.0",
+          "-frameHeight": "99.0",
+          "-fps": "15.0",
+          "root": { "-position": "82.0,51.0" },
+          "asset": { "-url": "assets/game/units/Units_Sea_LD_05.swf/Unit_Sea_LD_VaporX5_BS_Anim_NW_Anim.png" }
         },
         {
           "-name": "MS69_Entry_Point_Lights_Anim_SW",
@@ -431719,11 +431728,11 @@
             },
             {
               "-name": "nw_run",
-              "-offset": "8,-3",
-              "-url": "assets/game/units/Units_Sea_LD_05.swf/Unit_Sea_LD_VaporX5_BS_NW.png",
-              "wake": {
-                "-name": "Wake_NW",
-                "-anchorPoint": "20.0,25.0"
+              "-offset": "-50,-18",
+              "-url": "assets/game/characters/CombatRootCharacter_SW.png",
+              "animation": {
+                "-name": "Unit_Sea_LD_VaporX5_BS_Anim_NW",
+                "-anchorPoint": "88.0,45.0"
               },
               "weapon": [
                 {

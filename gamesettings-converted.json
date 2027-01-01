@@ -24261,6 +24261,24 @@
           "asset": { "-url": "assets/game/units/Units_Air_01.swf/Unit_Air_LD_Venom_Fgt_Tarmac_Anim_SW_Anim.png" }
         },
         {
+          "-name": "Unit_Air_LD_Draco_Fgt_Tarmac_Anim_SW",
+          "-numFrames": "60",
+          "-frameWidth": "151.0",
+          "-frameHeight": "168.0",
+          "-fps": "30.0",
+          "root": { "-position": "21.0,166.0" },
+          "asset": { "-url": "assets/game/units/Units_Air_02.swf/Unit_Air_LD_Draco_Fgt_Tarmac_Anim_SW_Anim.png" }
+        },
+        {
+          "-name": "Unit_Air_LD_Ezulik_Bmb_Tarmac_Anim_SW",
+          "-numFrames": "60",
+          "-frameWidth": "151.0",
+          "-frameHeight": "168.0",
+          "-fps": "30.0",
+          "root": { "-position": "21.0,166.0" },
+          "asset": { "-url": "assets/game/units/Units_Air_02.swf/Unit_Air_LD_Ezulik_Bmb_Tarmac_Anim_SW_Anim.png" }
+        },
+        {
           "-name": "Unit_Land_SF_LincolnT100Artillery_01_BluD_Anim_NE",
           "-numFrames": "5",
           "-frameWidth": "101.0",
@@ -28078,6 +28096,105 @@
           "-fps": "25.0",
           "root": { "-position": "51.0,50.0" },
           "asset": { "-url": "assets/game/units/Units_Land_03.swf/Unit_Land_T8_RAM3_Inf_01_Black_Anim_SW_Anim.png" }
+        },
+        {
+          "-name": "Unit_Sea_LD_Crixus_AC_Anim_SE",
+          "-numFrames": "30",
+          "-frameWidth": "229.0",
+          "-frameHeight": "117.0",
+          "-fps": "30.0",
+          "root": { "-position": "127.0,58.0" },
+          "asset": { "-url": "assets/game/units/Units_Sea_LD_04.swf/Unit_Sea_LD_Crixus_AC_Anim_SE_Anim.png" }
+        },
+        {
+          "-name": "Unit_Sea_LD_Crixus_AC_Anim_NW",
+          "-numFrames": "30",
+          "-frameWidth": "224.0",
+          "-frameHeight": "136.0",
+          "-fps": "30.0",
+          "root": { "-position": "97.0,78.0" },
+          "asset": { "-url": "assets/game/units/Units_Sea_LD_04.swf/Unit_Sea_LD_Crixus_AC_Anim_NW_Anim.png" }
+        },
+        {
+          "-name": "Unit_Sea_LD_Crixus_AC_DryDock_Anim_SW",
+          "-numFrames": "60",
+          "-frameWidth": "232.0",
+          "-frameHeight": "92.0",
+          "-fps": "15.0",
+          "root": { "-position": "129.0,76.0" },
+          "asset": { "-url": "assets/game/units/Units_Sea_LD_04.swf/Unit_Sea_LD_Crixus_AC_DryDock_Anim_SW_Anim.png" }
+        },
+        {
+          "-name": "Unit_Sea_LD_VaporX5_BS_Drydock_Anim_SW",
+          "-numFrames": "61",
+          "-frameWidth": "218.0",
+          "-frameHeight": "111.0",
+          "-fps": "25.0",
+          "root": { "-position": "96.0,77.0" },
+          "asset": { "-url": "assets/game/units/Units_Sea_LD_05.swf/Unit_Sea_LD_VaporX5_BS_Drydock_Anim_SW_Anim.png" }
+        },
+        {
+          "-name": "Unit_Sea_LD_VaporX5_BS_Anim_NW",
+          "-numFrames": "31",
+          "-frameWidth": "174.0",
+          "-frameHeight": "99.0",
+          "-fps": "15.0",
+          "root": { "-position": "82.0,51.0" },
+          "asset": { "-url": "assets/game/units/Units_Sea_LD_05.swf/Unit_Sea_LD_VaporX5_BS_Anim_NW_Anim.png" }
+        },
+        {
+          "-name": "Unit_Sea_LD_Raeth_Pat_Tarmac_Anim_SW",
+          "-numFrames": "60",
+          "-frameWidth": "99.0",
+          "-frameHeight": "98.0",
+          "-fps": "30.0",
+          "root": { "-position": "7.0,103.0" },
+          "asset": { "-url": "assets/game/units/Units_Sea_LD_05.swf/Unit_Sea_LD_Raeth_Pat_Tarmac_Anim_SW_Anim.png" }
+        },
+        {
+          "-name": "Unit_Sea_LD_Raeth_Pat_SE",
+          "-numFrames": "30",
+          "-frameWidth": "246.0",
+          "-frameHeight": "118.0",
+          "-fps": "30.0",
+          "root": { "-position": "165.0,81.0" },
+          "asset": { "-url": "assets/game/units/Units_Sea_LD_05.swf/Unit_Sea_LD_Raeth_Pat_SE_Anim.png" }
+        },
+        {
+          "-name": "Unit_Sea_LD_Raeth_Pat_NW",
+          "-numFrames": "30",
+          "-frameWidth": "240.0",
+          "-frameHeight": "128.0",
+          "-fps": "30.0",
+          "root": { "-position": "75.0,47.0" },
+          "asset": { "-url": "assets/game/units/Units_Sea_LD_05.swf/Unit_Sea_LD_Raeth_Pat_NW_Anim.png" }
+        },
+        {
+          "-name": "Unit_Land_LD_Helios_Art_Tarmac_Anim_SW",
+          "-numFrames": "31",
+          "-frameWidth": "64.0",
+          "-frameHeight": "103.0",
+          "-fps": "15.0",
+          "root": { "-position": "-13.0,105.0" },
+          "asset": { "-url": "assets/game/units/Units_Land_LD_02.swf/Unit_Land_LD_Helios_Art_Tarmac_Anim_SW_Anim.png" }
+        },
+        {
+          "-name": "Unit_Land_LD_Helios_Art_Anim_NE",
+          "-numFrames": "45",
+          "-frameWidth": "184.0",
+          "-frameHeight": "152.0",
+          "-fps": "60.0",
+          "root": { "-position": "47.0,126.0" },
+          "asset": { "-url": "assets/game/units/Units_Land_LD_02.swf/Unit_Land_LD_Helios_Art_Anim_NE_Anim.png" }
+        },
+        {
+          "-name": "Unit_Land_LD_Helios_Art_Anim_SW",
+          "-numFrames": "45",
+          "-frameWidth": "188.0",
+          "-frameHeight": "153.0",
+          "-fps": "60.0",
+          "root": { "-position": "82.0,123.0" },
+          "asset": { "-url": "assets/game/units/Units_Land_LD_02.swf/Unit_Land_LD_Helios_Art_Anim_SW_Anim.png" }
         }
       ]
     },
@@ -280023,6 +280140,373 @@
           "masteryTokenCost": "0"
         },
         {
+          "-name": "LD_Draco_Fgt",
+          "-setName": "LightningDeal29",
+          "-type": "Buildable",
+          "-subtype": "air",
+          "-unitClass": "fighter",
+          "-storable": "true",
+          "-placeable": "true",
+          "-newItem": "true",
+          "-buyable": "false",
+          "-marketSellable": "false",
+          "-sortFirst": "true",
+          "-researchDialogBehavior": "onlyIfOwned",
+          "-code": "UD31",
+          "components": "WorldUnitComponent",
+          "unit": {
+            "-type": "fighter,aircraft,villain",
+            "-strength": "1650",
+            "-energy": "-1",
+            "-tier": "9",
+            "FX": {
+              "-death": "Air_Death",
+              "-sel": "Sel_Jet"
+            }
+          },
+          "tooltip": {
+            "-type": "unit",
+            "-key": "plane03_Tooltip"
+          },
+          "canBuildOn": "LPRA",
+          "researchTemplate": "T07",
+          "sizeX": "2",
+          "sizeY": "2",
+          "sizeZ": "1",
+          "loc": { "-sentenceName": "true" },
+          "referenceValues": {
+            "-stateMachineName": "DefaultContractStateMachine",
+            "-referenceName": "Hangar 04",
+            "define": [
+              {
+                "-name": "$ProducesBuildable",
+                "-value": "1",
+                "-produces": "1"
+              },
+              {
+                "-name": "$HarvestTooltip",
+                "-value": "unit_harvesting"
+              },
+              {
+                "-name": "$HarvestableTooltip",
+                "-value": "unit_harvestable"
+              },
+              {
+                "-name": "$MaturingDuration",
+                "-value": "10h",
+                "-maturingDuration": "1"
+              },
+              {
+                "-name": "$HarvestXp",
+                "-value": "0"
+              }
+            ]
+          },
+          "referenceImage": {
+            "define": [
+              {
+                "-name": "$Icon",
+                "-value": "assets/game/units/Units_Air_Icons.swf/Unit_Air_LD_Draco_Fgt_SW_icon.png"
+              },
+              {
+                "-name": "$IconOffset",
+                "-value": "3,2"
+              }
+            ]
+          },
+          "image": [
+            {
+              "-name": "sw",
+              "-offset": "28,-7",
+              "-url": "assets/game/units/Units_Air_02.swf/Unit_Air_LD_Draco_Fgt_Tarmac_SW.png",
+              "animation": {
+                "-name": "Unit_Air_LD_Draco_Fgt_Tarmac_Anim_SW",
+                "-anchorPoint": "120.0,168.0"
+              }
+            },
+            {
+              "-name": "ne_run",
+              "-offset": "-3,-4",
+              "-url": "assets/game/units/Units_Air_02.swf/Unit_Air_LD_Draco_Fgt_NE.png",
+              "weapon": [
+                {
+                  "-id": "RailGun_Air_NE",
+                  "-anchorPoint": "149.0,81.0",
+                  "-delay": "0.0s"
+                },
+                {
+                  "-id": "RailGun_Air_NE",
+                  "-anchorPoint": "149.0,81.0",
+                  "-delay": "0.20s"
+                },
+                {
+                  "-id": "RailGun_Air_NE",
+                  "-anchorPoint": "62.0,37.0",
+                  "-delay": "0.0s"
+                },
+                {
+                  "-id": "RailGun_Air_NE",
+                  "-anchorPoint": "62.0,37.0",
+                  "-delay": "0.20s"
+                }
+              ]
+            },
+            {
+              "-name": "sw_run",
+              "-offset": "14,-17",
+              "-url": "assets/game/units/Units_Air_02.swf/Unit_Air_LD_Draco_Fgt_SW.png",
+              "weapon": [
+                {
+                  "-id": "RailGun_Air_SW",
+                  "-anchorPoint": "49.0,47.0",
+                  "-delay": "0.0s"
+                },
+                {
+                  "-id": "RailGun_Air_SW",
+                  "-anchorPoint": "49.0,47.0",
+                  "-delay": "0.20s"
+                },
+                {
+                  "-id": "RailGun_Air_SW",
+                  "-anchorPoint": "136.0,90.0",
+                  "-delay": "0.0s"
+                },
+                {
+                  "-id": "RailGun_Air_SW",
+                  "-anchorPoint": "136.0,90.0",
+                  "-delay": "0.20s"
+                }
+              ]
+            },
+            {
+              "-name": "icon",
+              "-url": "assets/game/units/Units_Air_Icons.swf/Unit_Air_LD_Draco_Fgt_SW_icon.png"
+            }
+          ],
+          "requiredLevel": "1",
+          "cost": {
+            "-coins": "396000",
+            "-oil": "19800",
+            "-rare": "1980",
+            "-cash": "1000"
+          },
+          "marketPrice": "1485000",
+          "defenseRangeX": "4",
+          "defenseRangeY": "4",
+          "masteryTokenCost": "0"
+        },
+        {
+          "-name": "LD_Ezulik_Bomber",
+          "-setName": "LightningDeal28",
+          "-type": "Buildable",
+          "-subtype": "air",
+          "-unitClass": "bomber",
+          "-storable": "true",
+          "-placeable": "true",
+          "-newItem": "true",
+          "-buyable": "false",
+          "-marketSellable": "false",
+          "-sortFirst": "true",
+          "-researchDialogBehavior": "onlyIfOwned",
+          "-code": "UD20",
+          "components": "WorldUnitComponent",
+          "unit": {
+            "-type": "bomber,aircraft,villain",
+            "-driftMult": "2.0",
+            "-strength": "1650",
+            "-energy": "-1",
+            "-tier": "9",
+            "against": [
+              {
+                "-type": "tank",
+                "-mod": "1.5"
+              },
+              {
+                "-type": "battleship",
+                "-mod": "1.5"
+              }
+            ],
+            "FX": { "-death": "Air_Death" }
+          },
+          "tooltip": {
+            "-type": "unit",
+            "-key": "plane26_Tooltip"
+          },
+          "researchTemplate": "T07",
+          "canBuildOn": "LPRA",
+          "sizeX": "2",
+          "sizeY": "2",
+          "sizeZ": "1",
+          "loc": { "-sentenceName": "true" },
+          "referenceValues": {
+            "-stateMachineName": "DefaultContractStateMachine",
+            "define": [
+              {
+                "-name": "$ProducesBuildable",
+                "-value": "1",
+                "-produces": "1"
+              },
+              {
+                "-name": "$HarvestTooltip",
+                "-value": "unit_harvesting"
+              },
+              {
+                "-name": "$HarvestableTooltip",
+                "-value": "unit_harvestable"
+              },
+              {
+                "-name": "$MaturingDuration",
+                "-value": "10h",
+                "-maturingDuration": "1"
+              },
+              {
+                "-name": "$HarvestXp",
+                "-value": "0"
+              }
+            ]
+          },
+          "referenceImage": {
+            "define": [
+              {
+                "-name": "$Icon",
+                "-value": "assets/game/units/Units_Air_Icons.swf/Unit_Air_LD_Ezulik_Bmb_SW_icon.png"
+              },
+              {
+                "-name": "$IconOffset",
+                "-value": "10,1"
+              }
+            ]
+          },
+          "image": [
+            {
+              "-name": "sw",
+              "-offset": "28,-9",
+              "-url": "assets/game/units/Units_Air_02.swf/Unit_Air_LD_Ezulik_Bmb_Tarmac_SW.png",
+              "animation": {
+                "-name": "Unit_Air_LD_Ezulik_Bmb_Tarmac_Anim_SW",
+                "-anchorPoint": "119.0,170.0"
+              }
+            },
+            {
+              "-name": "ne_run",
+              "-offset": "-4,-1",
+              "-url": "assets/game/units/Units_Air_02.swf/Unit_Air_LD_Ezulik_Bmb_NE.png",
+              "weapon": [
+                {
+                  "-id": "RailGun_Air_NE",
+                  "-anchorPoint": "82,13",
+                  "-delay": "0.0s",
+                  "-target": "air"
+                },
+                {
+                  "-id": "RailGun_Air_NE",
+                  "-anchorPoint": "82,13",
+                  "-delay": "0.20s",
+                  "-target": "air"
+                },
+                {
+                  "-id": "RailGun_Air_NE",
+                  "-anchorPoint": "132,36",
+                  "-delay": "0.0s",
+                  "-target": "air"
+                },
+                {
+                  "-id": "RailGun_Air_NE",
+                  "-anchorPoint": "132,36",
+                  "-delay": "0.20s",
+                  "-target": "air"
+                },
+                {
+                  "-id": "Bomb_NE",
+                  "-anchorPoint": "98,37",
+                  "-delay": "0.0s"
+                },
+                {
+                  "-id": "Bomb_NE",
+                  "-anchorPoint": "98,37",
+                  "-delay": "0.20s"
+                },
+                {
+                  "-id": "Bomb_NE",
+                  "-anchorPoint": "98,37",
+                  "-delay": "0.30s"
+                },
+                {
+                  "-id": "Bomb_NE",
+                  "-anchorPoint": "98,37",
+                  "-delay": "0.40s"
+                }
+              ]
+            },
+            {
+              "-name": "sw_run",
+              "-offset": "-2,2",
+              "-url": "assets/game/units/Units_Air_02.swf/Unit_Air_LD_Ezulik_Bmb_SW.png",
+              "weapon": [
+                {
+                  "-id": "RailGun_Air_SW",
+                  "-anchorPoint": "27,41",
+                  "-delay": "0.0s",
+                  "-target": "air"
+                },
+                {
+                  "-id": "RailGun_Air_SW",
+                  "-anchorPoint": "27,41",
+                  "-delay": "0.20s",
+                  "-target": "air"
+                },
+                {
+                  "-id": "RailGun_Air_SW",
+                  "-anchorPoint": "68,66",
+                  "-delay": "0.0s",
+                  "-target": "air"
+                },
+                {
+                  "-id": "RailGun_Air_SW",
+                  "-anchorPoint": "68,66",
+                  "-delay": "0.20s",
+                  "-target": "air"
+                },
+                {
+                  "-id": "Bomb_SW",
+                  "-anchorPoint": "64,67",
+                  "-delay": "0.0s"
+                },
+                {
+                  "-id": "Bomb_SW",
+                  "-anchorPoint": "64,67",
+                  "-delay": "0.20s"
+                },
+                {
+                  "-id": "Bomb_SW",
+                  "-anchorPoint": "64,67",
+                  "-delay": "0.30s"
+                },
+                {
+                  "-id": "Bomb_SW",
+                  "-anchorPoint": "64,67",
+                  "-delay": "0.40s"
+                }
+              ]
+            },
+            {
+              "-name": "icon",
+              "-url": "assets/game/units/Units_Air_Icons.swf/Unit_Air_LD_Ezulik_Bmb_SW_icon.png"
+            }
+          ],
+          "requiredLevel": "1",
+          "cost": {
+            "-coins": "396000",
+            "-oil": "19800",
+            "-rare": "1980",
+            "-cash": "1000"
+          },
+          "marketPrice": "1485000",
+          "defenseRangeX": "4",
+          "defenseRangeY": "4",
+          "masteryTokenCost": "0"
+        },
+        {
           "-name": "Spec_Ops_Ghost_Bat_Fighter",
           "-type": "Buildable",
           "-subtype": "air",
@@ -335738,6 +336222,674 @@
           "marketPrice": "911250",
           "defenseRangeX": "8",
           "defenseRangeY": "9",
+          "masteryTokenCost": "0"
+        },
+        {
+          "-name": "LD_Crixus_Carrier",
+          "-setName": "LightningDeal25",
+          "-type": "Buildable",
+          "-subtype": "navy",
+          "-unitClass": "carrier",
+          "-storable": "true",
+          "-placeable": "true",
+          "-buyable": "false",
+          "-marketSellable": "false",
+          "-newItem": "true",
+          "-sortFirst": "true",
+          "-researchDialogBehavior": "onlyIfOwned",
+          "-code": "UU77",
+          "unit": {
+            "-type": "carrier,ship,villain",
+            "-broadside": "1",
+            "-strength": "1600",
+            "-energy": "-1",
+            "-tier": "9",
+            "FX": { "-death": "Sea_Death" }
+          },
+          "tooltip": {
+            "-type": "unit",
+            "-key": "Ship11_tooltip"
+          },
+          "components": "WorldUnitComponent",
+          "canBuildOn": "WV",
+          "researchTemplate": "T07",
+          "sizeX": "2",
+          "sizeY": "3",
+          "#text": "`",
+          "sizeZ": "1",
+          "loc": { "-sentenceName": "true" },
+          "referenceValues": {
+            "-stateMachineName": "DefaultContractStateMachine",
+            "define": [
+              {
+                "-name": "$ProducesBuildable",
+                "-value": "1",
+                "-produces": "1"
+              },
+              {
+                "-name": "$HarvestTooltip",
+                "-value": "unit_harvesting"
+              },
+              {
+                "-name": "$HarvestableTooltip",
+                "-value": "unit_harvestable"
+              },
+              {
+                "-name": "$MaturingDuration",
+                "-value": "32h",
+                "-maturingDuration": "1"
+              },
+              {
+                "-name": "$HarvestXp",
+                "-value": "0"
+              }
+            ]
+          },
+          "referenceImage": {
+            "define": [
+              {
+                "-name": "$Icon",
+                "-value": "assets/game/units/Units_Sea_Icons.swf/Unit_Sea_LD_Crixus_AC_SW_icon.png"
+              },
+              {
+                "-name": "$IconOffset",
+                "-value": "5,0"
+              }
+            ]
+          },
+          "image": [
+            {
+              "-name": "sw",
+              "-offset": "-28,-37",
+              "-url": "assets/game/units/Units_Sea_LD_04.swf/Unit_Sea_LD_Crixus_AC_DryDock_SW.png",
+              "animation": {
+                "-name": "Unit_Sea_LD_Crixus_AC_DryDock_Anim_SW",
+                "-anchorPoint": "126.0,136.0"
+              }
+            },
+            {
+              "-name": "se_run",
+              "-offset": "-68,-30",
+              "-url": "assets/game/characters/CombatRootCharacter_SW.png",
+              "animation": {
+                "-name": "Unit_Sea_LD_Crixus_AC_Anim_SE",
+                "-anchorPoint": "107.0,57.0"
+              },
+              "weapon": [
+                {
+                  "-id": "CarrierB_SW",
+                  "-anchorPoint": "147.0,53.0",
+                  "-delay": "0.0s"
+                },
+                {
+                  "-id": "CarrierB_SW",
+                  "-anchorPoint": "147.0,53.0",
+                  "-delay": "0.45s"
+                },
+                {
+                  "-id": "CarrierB_SW",
+                  "-anchorPoint": "131.0,62.0",
+                  "-delay": "0.15s"
+                },
+                {
+                  "-id": "CarrierB_SW",
+                  "-anchorPoint": "117.0,48.0",
+                  "-delay": "0.3s"
+                }
+              ]
+            },
+            {
+              "-name": "nw_run",
+              "-offset": "-62,-38",
+              "-url": "assets/game/characters/CombatRootCharacter_SW.png",
+              "animation": {
+                "-name": "Unit_Sea_LD_Crixus_AC_Anim_NW",
+                "-anchorPoint": "97.0,78.0"
+              },
+              "weapon": [
+                {
+                  "-id": "CarrierB_NE",
+                  "-anchorPoint": "56.0,53.0",
+                  "-delay": "0.0s"
+                },
+                {
+                  "-id": "CarrierB_NE",
+                  "-anchorPoint": "56.0,53.0",
+                  "-delay": "0.45s"
+                },
+                {
+                  "-id": "CarrierB_NE",
+                  "-anchorPoint": "72.0,45.0",
+                  "-delay": "0.15s"
+                },
+                {
+                  "-id": "CarrierB_NE",
+                  "-anchorPoint": "86.0,59.0",
+                  "-delay": "0.3s"
+                }
+              ]
+            },
+            {
+              "-name": "icon",
+              "-url": "assets/game/units/Units_Sea_Icons.swf/Unit_Sea_LD_Crixus_AC_SW_icon.png"
+            }
+          ],
+          "requiredLevel": "1",
+          "cost": {
+            "-coins": "384000",
+            "-oil": "19200",
+            "-rare": "1920",
+            "-cash": "1000"
+          },
+          "marketPrice": "1440000",
+          "defenseRangeX": "8",
+          "defenseRangeY": "9",
+          "masteryTokenCost": "0"
+        },
+        {
+          "-name": "LD_VaporX5",
+          "-setName": "LightningDeal30",
+          "-type": "Buildable",
+          "-subtype": "navy",
+          "-unitClass": "battleship",
+          "-storable": "true",
+          "-placeable": "true",
+          "-buyable": "false",
+          "-marketSellable": "false",
+          "-newItem": "true",
+          "-sortFirst": "true",
+          "-researchDialogBehavior": "onlyIfOwned",
+          "-code": "UW20",
+          "unit": {
+            "-type": "battleship,ship,villain",
+            "-broadside": "1",
+            "-strength": "1700",
+            "-energy": "-1",
+            "-tier": "9",
+            "FX": { "-death": "Sea_Death" }
+          },
+          "tooltip": {
+            "-type": "unit",
+            "-key": "Ship11_tooltip"
+          },
+          "components": "WorldUnitComponent",
+          "canBuildOn": "WV",
+          "researchTemplate": "T07",
+          "sizeX": "2",
+          "sizeY": "3",
+          "#text": "`",
+          "sizeZ": "1",
+          "loc": { "-sentenceName": "true" },
+          "referenceValues": {
+            "-stateMachineName": "DefaultContractStateMachine",
+            "-referenceName": "Drydocks 02",
+            "define": [
+              {
+                "-name": "$ProducesBuildable",
+                "-value": "1",
+                "-produces": "1"
+              },
+              {
+                "-name": "$HarvestTooltip",
+                "-value": "unit_harvesting"
+              },
+              {
+                "-name": "$HarvestableTooltip",
+                "-value": "unit_harvestable"
+              },
+              {
+                "-name": "$MaturingDuration",
+                "-value": "30h",
+                "-maturingDuration": "1"
+              },
+              {
+                "-name": "$HarvestXp",
+                "-value": "0"
+              }
+            ]
+          },
+          "referenceImage": {
+            "define": [
+              {
+                "-name": "$Icon",
+                "-value": "assets/game/units/Units_Sea_Icons.swf/Unit_Sea_LD_VaporX5_BS_icon.png"
+              },
+              {
+                "-name": "$IconOffset",
+                "-value": "5,1"
+              }
+            ]
+          },
+          "image": [
+            {
+              "-name": "sw",
+              "-offset": "-27,-42",
+              "-url": "assets/game/units/Units_Sea_LD_05.swf/Unit_Sea_LD_VaporX5_BS_Drydock_SW.png",
+              "animation": {
+                "-name": "Unit_Sea_LD_VaporX5_BS_Drydock_Anim_SW",
+                "-anchorPoint": "126.0,136.0"
+              }
+            },
+            {
+              "-name": "se_run",
+              "-offset": "3,-6",
+              "-url": "assets/game/units/Units_Sea_LD_05.swf/Unit_Sea_LD_VaporX5_BS_SE.png",
+              "wake": {
+                "-name": "Wake_SE",
+                "-anchorPoint": "144.0,79.0"
+              },
+              "weapon": [
+                {
+                  "-id": "RailGun_SW",
+                  "-anchorPoint": "102.0,57.0",
+                  "-delay": "0.0s"
+                },
+                {
+                  "-id": "RailGun_SW",
+                  "-anchorPoint": "117.0,50.0",
+                  "-delay": "0.0s"
+                },
+                {
+                  "-id": "RailGun_SW",
+                  "-anchorPoint": "46.0,18.0",
+                  "-delay": "0.2s"
+                },
+                {
+                  "-id": "RailGun_SW",
+                  "-anchorPoint": "42.0,16.0",
+                  "-delay": "0.2s"
+                }
+              ]
+            },
+            {
+              "-name": "nw_run",
+              "-offset": "-50,-18",
+              "-url": "assets/game/characters/CombatRootCharacter_SW.png",
+              "animation": {
+                "-name": "Unit_Sea_LD_VaporX5_BS_Anim_NW",
+                "-anchorPoint": "88.0,45.0"
+              },
+              "weapon": [
+                {
+                  "-id": "RailGun_NE",
+                  "-anchorPoint": "62.0,8.0",
+                  "-delay": "0.0s"
+                },
+                {
+                  "-id": "RailGun_NE",
+                  "-anchorPoint": "47.0,16.0",
+                  "-delay": "0.0s"
+                },
+                {
+                  "-id": "RailGun_NE",
+                  "-anchorPoint": "118.0,49.0",
+                  "-delay": "0.2s"
+                },
+                {
+                  "-id": "RailGun_NE",
+                  "-anchorPoint": "122.0,51.0",
+                  "-delay": "0.2s"
+                }
+              ]
+            },
+            {
+              "-name": "icon",
+              "-url": "assets/game/units/Units_Sea_Icons.swf/Unit_Sea_LD_VaporX5_BS_icon.png"
+            }
+          ],
+          "requiredLevel": "1",
+          "cost": {
+            "-coins": "408000",
+            "-oil": "20400",
+            "-rare": "2040",
+            "-cash": "1000"
+          },
+          "marketPrice": "1530000",
+          "defenseRangeX": "8",
+          "defenseRangeY": "9",
+          "masteryTokenCost": "0"
+        },
+        {
+          "-name": "LD_Raeth_Pat",
+          "-setName": "LightningDeal27",
+          "-type": "Buildable",
+          "-subtype": "navy",
+          "-unitClass": "attackship",
+          "-storable": "true",
+          "-placeable": "true",
+          "-buyable": "false",
+          "-marketSellable": "false",
+          "-newItem": "true",
+          "-sortFirst": "true",
+          "-researchDialogBehavior": "onlyIfOwned",
+          "-code": "UW01",
+          "unit": {
+            "-type": "attackship,ship,villain",
+            "-broadside": "1",
+            "-strength": "1650",
+            "-energy": "-1",
+            "-tier": "9",
+            "FX": { "-death": "Sea_Death" }
+          },
+          "tooltip": {
+            "-type": "unit",
+            "-key": "Ship19_tooltip"
+          },
+          "components": "WorldUnitComponent",
+          "canBuildOn": "WV",
+          "researchTemplate": "T07",
+          "sizeX": "2",
+          "sizeY": "3",
+          "sizeZ": "1",
+          "loc": { "-sentenceName": "true" },
+          "referenceValues": {
+            "-stateMachineName": "DefaultContractStateMachine",
+            "define": [
+              {
+                "-name": "$ProducesBuildable",
+                "-value": "1",
+                "-produces": "1"
+              },
+              {
+                "-name": "$HarvestTooltip",
+                "-value": "unit_harvesting"
+              },
+              {
+                "-name": "$HarvestableTooltip",
+                "-value": "unit_harvestable"
+              },
+              {
+                "-name": "$MaturingDuration",
+                "-value": "24h",
+                "-maturingDuration": "1"
+              },
+              {
+                "-name": "$HarvestXp",
+                "-value": "0"
+              }
+            ]
+          },
+          "referenceImage": {
+            "define": [
+              {
+                "-name": "$Icon",
+                "-value": "assets/game/units/Units_Sea_Icons.swf/Unit_Sea_LD_Raeth_Pat_SW_icon.png"
+              },
+              {
+                "-name": "$IconOffset",
+                "-value": "5,0"
+              }
+            ]
+          },
+          "image": [
+            {
+              "-name": "sw",
+              "-offset": "0,-50",
+              "-url": "assets/game/units/Units_Sea_LD_05.swf/Unit_Sea_LD_Raeth_Pat_Tarmac_SW.png",
+              "animation": {
+                "-name": "Unit_Sea_LD_Raeth_Pat_Tarmac_Anim_SW",
+                "-anchorPoint": "120.0,152.0"
+              }
+            },
+            {
+              "-name": "se_run",
+              "-offset": "-48,-45",
+              "-url": "assets/game/characters/CombatRootCharacter_SW.png",
+              "animation": {
+                "-name": "Unit_Sea_LD_Raeth_Pat_SE",
+                "-anchorPoint": "80.0,70.0"
+              },
+              "weapon": [
+                {
+                  "-id": "Torpedo_SW",
+                  "-anchorPoint": "134.0,69.0",
+                  "-delay": "0.0s",
+                  "-target": "navy"
+                },
+                {
+                  "-id": "Torpedo_SW",
+                  "-anchorPoint": "99.0,86.0",
+                  "-delay": "0.20s",
+                  "-target": "navy"
+                },
+                {
+                  "-id": "RailGun_SW",
+                  "-anchorPoint": "16.0,8.0",
+                  "-delay": "0.0s"
+                },
+                {
+                  "-id": "RailGun_SW",
+                  "-anchorPoint": "16.0,8.0",
+                  "-delay": "0.15s"
+                },
+                {
+                  "-id": "RailGun_SW",
+                  "-anchorPoint": "16.0,8.0",
+                  "-delay": "0.30s"
+                }
+              ]
+            },
+            {
+              "-name": "nw_run",
+              "-offset": "-62,-13",
+              "-url": "assets/game/characters/CombatRootCharacter_SW.png",
+              "animation": {
+                "-name": "Unit_Sea_LD_Raeth_Pat_NW",
+                "-anchorPoint": "75.0,47.0"
+              },
+              "weapon": [
+                {
+                  "-id": "Torpedo_NE",
+                  "-anchorPoint": "17.0,40.0",
+                  "-delay": "0.0s",
+                  "-target": "navy"
+                },
+                {
+                  "-id": "Torpedo_NE",
+                  "-anchorPoint": "55.0,20.0",
+                  "-delay": "0.20s",
+                  "-target": "navy"
+                },
+                {
+                  "-id": "RailGun_NE",
+                  "-anchorPoint": "155.0,10.0",
+                  "-delay": "0.0s"
+                },
+                {
+                  "-id": "RailGun_NE",
+                  "-anchorPoint": "155.0,10.0",
+                  "-delay": "0.15s"
+                },
+                {
+                  "-id": "RailGun_NE",
+                  "-anchorPoint": "155.0,10.0",
+                  "-delay": "0.30s"
+                }
+              ]
+            },
+            {
+              "-name": "icon",
+              "-url": "assets/game/units/Units_Sea_Icons.swf/Unit_Sea_LD_Raeth_Pat_SW_icon.png"
+            }
+          ],
+          "requiredLevel": "1",
+          "cost": {
+            "-coins": "396000",
+            "-oil": "19800",
+            "-rare": "1980",
+            "-cash": "1000"
+          },
+          "marketPrice": "1485000",
+          "defenseRangeX": "8",
+          "defenseRangeY": "9",
+          "masteryTokenCost": "0"
+        },
+        {
+          "-name": "LD_Helios_Artillery",
+          "-setName": "LightningDeal31",
+          "-type": "Buildable",
+          "-subtype": "army",
+          "-unitClass": "artillery",
+          "-placeable": "true",
+          "-storable": "true",
+          "-buyable": "false",
+          "-marketSellable": "false",
+          "-code": "UO66",
+          "-newItem": "true",
+          "-sortFirst": "true",
+          "-researchDialogBehavior": "onlyIfOwned",
+          "unit": {
+            "-type": "artillery,land,villain",
+            "-strength": "1700",
+            "-energy": "-1",
+            "-tier": "9",
+            "against": [
+              {
+                "-type": "tank",
+                "-mod": "1.01"
+              },
+              {
+                "-type": "battleship",
+                "-mod": "1.01"
+              },
+              {
+                "-type": "bomber",
+                "-mod": "1.01"
+              }
+            ],
+            "FX": {
+              "-death": "Land_Death_Infantry",
+              "-sel": "Sel_Vehicle"
+            }
+          },
+          "components": "WorldUnitComponent",
+          "tooltip": {
+            "-type": "unit",
+            "-key": "vehicle11_Tooltip"
+          },
+          "researchTemplate": "T07",
+          "canBuildOn": "LPRM",
+          "sizeX": "2",
+          "sizeY": "2",
+          "sizeZ": "1",
+          "loc": { "-sentenceName": "true" },
+          "referenceValues": {
+            "-stateMachineName": "DefaultContractStateMachine",
+            "-referenceName": "Barracks 03",
+            "define": [
+              {
+                "-name": "$ProducesBuildable",
+                "-value": "1",
+                "-produces": "1"
+              },
+              {
+                "-name": "$HarvestTooltip",
+                "-value": "unit_harvesting"
+              },
+              {
+                "-name": "$HarvestableTooltip",
+                "-value": "unit_harvestable"
+              },
+              {
+                "-name": "$MaturingDuration",
+                "-value": "30h",
+                "-maturingDuration": "1"
+              },
+              {
+                "-name": "$HarvestXp",
+                "-value": "0"
+              }
+            ]
+          },
+          "referenceImage": {
+            "define": [
+              {
+                "-name": "$Icon",
+                "-value": "assets/game/units/Units_Land_LD_02.swf/Unit_Land_LD_Helios_Art_SW_icon.png"
+              },
+              {
+                "-name": "$IconOffset",
+                "-value": "4,1"
+              }
+            ]
+          },
+          "image": [
+            {
+              "-name": "sw",
+              "-offset": "-1,-5",
+              "-url": "assets/game/units/Units_Land_LD_02.swf/Unit_Land_LD_Helios_Art_Tarmac_SW.png",
+              "animation": {
+                "-name": "Unit_Land_LD_Helios_Art_Tarmac_Anim_SW",
+                "-anchorPoint": "118.0,169.0"
+              }
+            },
+            {
+              "-name": "ne_run",
+              "-offset": "-27,-75",
+              "-url": "assets/game/characters/CombatRootCharacter_SW.png",
+              "animation": {
+                "-name": "Unit_Land_LD_Helios_Art_Anim_NE",
+                "-anchorPoint": "42.0,105.0"
+              },
+              "weapon": [
+                {
+                  "-id": "Cannon_Air_NE",
+                  "-anchorPoint": "133.0,-15.0",
+                  "-delay": "0.0s"
+                },
+                {
+                  "-id": "Cannon_Air_NE",
+                  "-anchorPoint": "133.0,-15.0",
+                  "-delay": "0.20s"
+                },
+                {
+                  "-id": "Cannon_Air_NE",
+                  "-anchorPoint": "133.0,-15.0",
+                  "-delay": "0.40s"
+                }
+              ]
+            },
+            {
+              "-name": "sw_run",
+              "-offset": "-45,-93",
+              "-url": "assets/game/characters/CombatRootCharacter_SW.png",
+              "animation": {
+                "-name": "Unit_Land_LD_Helios_Art_Anim_SW",
+                "-anchorPoint": "88.0,113.0"
+              },
+              "weapon": [
+                {
+                  "-id": "Cannon_Air_SW",
+                  "-anchorPoint": "1.0,75.0",
+                  "-delay": "0.0s"
+                },
+                {
+                  "-id": "Cannon_Air_SW",
+                  "-anchorPoint": "1.0,75.0",
+                  "-delay": "0.20s"
+                },
+                {
+                  "-id": "Cannon_Air_SW",
+                  "-anchorPoint": "1.0,75.0",
+                  "-delay": "0.40s"
+                }
+              ]
+            },
+            {
+              "-name": "icon",
+              "-url": "assets/game/units/Units_Land_LD_02.swf/Unit_Land_LD_Helios_Art_SW_icon.png"
+            }
+          ],
+          "requiredLevel": "1",
+          "cost": {
+            "-coins": "408000",
+            "-oil": "20400",
+            "-rare": "2040",
+            "-cash": "1000"
+          },
+          "marketPrice": "1530000",
+          "defenseRangeX": "3",
+          "defenseRangeY": "3",
           "masteryTokenCost": "0"
         },
         {
