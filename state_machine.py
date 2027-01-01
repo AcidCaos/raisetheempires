@@ -65,6 +65,8 @@ def click_next_state(do_click, id, meta, step, reference_item, speed_up=False, t
             next_click_state = lookup_state(state_machine, next_state_id, cur_object, True)
             check_state(state_machine, next_click_state, cur_object, tending)
             print("next_click_state:", repr(next_click_state))
+            if '-storeLevel' in state and not tending and not cancel:
+                store_player_level(cur_object)
             if cancel:
                 print("canceled state")
             if not tending:
@@ -104,6 +106,21 @@ def click_next_state(do_click, id, meta, step, reference_item, speed_up=False, t
         cur_object['lastUpdated'] = timestamp * 1000
         if not tending:
             handle_world_state_change(meta, {}, None, game_item, step, {}, reference_item, reference_item)
+
+
+def store_player_level(world_object):
+    """The Titan Lab's activation costs depend on the level the player had when the lab was finished. The client reads it
+    from the object's data and hangs on a dark screen without it."""
+    data = dict(world_object.get("data") or {})
+    data.setdefault("playerLevel", session['user_object']["userInfo"]["player"]["level"])
+    world_object["data"] = data
+
+
+def store_missing_titan_lab_levels():
+    """For saves with a Titan Lab that was finished (state 12 and up) before the level was stored."""
+    for world_object in session['user_object']["userInfo"]["world"]["objects"]:
+        if world_object["itemName"] == "MechLab" and int(world_object.get("state") or 0) >= 12:
+            store_player_level(world_object)
 
 
 def lookup_state(state_machine, i, cur_object, check_state):

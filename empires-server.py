@@ -1253,7 +1253,7 @@ def handle_gateway():
         elif reqq.functionName == 'WorldService.removeExtraWorldBuildings':
             resps.append(dummy_response())
         elif reqq.functionName == 'UserService.setTitanName':
-            resps.append(dummy_response())
+            resps.append(titan_name_response(reqq.params[0]))
         elif reqq.functionName == 'RequestService.allianceInviteRequest':
             resps.append(dummy_response())
         elif reqq.functionName == 'RequestService.allianceJoinRequest':
@@ -1673,6 +1673,7 @@ def user_response():
         # The client numbers new objects itself from here on: never hand out an id that is already taken
         world = user["userInfo"]["world"]
         world["globalObjectId"] = max([world.get("globalObjectId", 0)] + [int(e["id"]) for e in world["objects"]])
+        store_missing_titan_lab_levels()
         if session.get('save_version') != version:
             print("WARNING: Save game was saved with version", session.get('save_version'), "while game is version",
                   version)
@@ -2479,6 +2480,16 @@ def world_name_response(name):
     session['user_object']["userInfo"]["worldName"] = name
 
     return world_name_response
+
+
+def titan_name_response(name):
+    """Saves the name from the "Name your Titan!" popup. The client shows that popup again for result 4 (invalid)."""
+    name = (name or "").strip()
+    if name:
+        session['user_object']["userInfo"]["titanName"] = name
+    titan_name_response = {"errorType": 0, "userId": 1, "metadata": {"newPVE": 0},
+                           "data": {"name": name, "result": 0 if name else 4}}
+    return titan_name_response
 
 
 def update_roads_response(roads):

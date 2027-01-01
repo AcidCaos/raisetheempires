@@ -101,3 +101,56 @@ def test_moved_object_is_sold_at_its_new_place(world):
     action('sell', 10001, 'Hedge 01', '60,54,0')
 
     assert ids(world) == [3001]
+
+
+# -- Titan Lab --------------------------------------------------------------------------------------------------------
+
+def test_titan_lab_can_be_built_up_to_the_active_titan(world):
+    session['user_object']["userInfo"]["player"]["level"] = 42
+    world["objects"] = [saved_object(10001, 'MechLab', '50,57,0', '1')]
+    lab = world["objects"][0]
+
+    for _ in range(5):  # clearing, foundation and three construction steps
+        action('setState', 10001, 'MechLab', '50,57,0', {"cancel": False})
+    assert lab["state"] == '11'  # needs the eight Titan parts
+    assert "data" not in lab
+
+    action('setState', 10001, 'MechLab', '50,57,0', {"cancel": False})
+    assert lab["state"] == '14'
+    assert lab["data"]["playerLevel"] == 42
+
+    session['user_object']["userInfo"]["player"]["level"] = 43
+    action('setState', 10001, 'MechLab', '50,57,0', {"cancel": False})
+    action('setState', 10001, 'MechLab', '50,57,0', {"cancel": False})
+    assert lab["state"] == '20'
+    assert lab["data"]["playerLevel"] == 42
+
+
+def test_titan_lab_built_before_the_level_was_stored_gets_it_on_loading(world):
+    session['user_object']["userInfo"]["player"]["level"] = 42
+    world["objects"] = [saved_object(10001, 'MechLab', '50,57,0', '17'), saved_object(10002, 'Brick House', '1,1,0', '14'),
+                        saved_object(10003, 'MechLab', '60,57,0', '11')]
+
+    empires_server.store_missing_titan_lab_levels()
+
+    assert [e.get("data") for e in world["objects"]] == [{"playerLevel": 42}, None, None]
+
+
+def test_titan_name_is_saved_and_returned(world):
+    answer = empires_server.titan_name_response(' Iron Duke ')
+
+    assert answer["data"] == {"name": 'Iron Duke', "result": 0}
+    assert session['user_object']["userInfo"]["titanName"] == 'Iron Duke'
+
+
+def test_empty_titan_name_is_refused(world):
+    session['user_object']["userInfo"]["titanName"] = 'Titan'
+
+    assert empires_server.titan_name_response('  ')["data"]["result"] == 4  # the client asks again
+    assert session['user_object']["userInfo"]["titanName"] == 'Titan'
+
+
+@pytest.mark.parametrize("popup", ['PU_NameNation.swf', 'MechLabName.swf'])
+def test_naming_popups_exist(popup):
+    dialogs = TEST_DIR.parent / 'assets' / 'sol_assets_octdict' / 'assets' / 'displays' / 'dialogs'
+    assert (dialogs / popup).read_bytes()[:3] in (b'CWS', b'FWS', b'ZWS')
