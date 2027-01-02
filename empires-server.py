@@ -73,8 +73,8 @@ except ImportError as error:
 
 # import logging.config
 
-version = "0.08a.2027_01_01"
-release_date = 'Friday, 1 January 2027'
+version = "0.08a.2027_01_02"
+release_date = 'Saturday, 2 January 2027'
 
 COMPRESS_MIMETYPES = ['text/html', 'text/css', 'text/xml', 'application/json', 'application/javascript',
                       'application/x-amf']
