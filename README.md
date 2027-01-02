@@ -28,6 +28,17 @@ This project is dedicated to preserving this Flash game so that it's not lost to
 | :exclamation: For *0.07a* and older versions, check the [Flash Continuation](FLASH.md) documentation |
 | :---: |
 
+## Mobile Android port
+The Old Empires and Allies preservation is now ported on mobile Android. There are two versions of Android ports:
+
+|  Port  | Compatibility | Release date |  Source  | Download |
+| ------ | ------------- | ------------ | ------ | -------- |
+| Flash  | Any `arm64` that supports arm-32bit<br>backwards compatibility or arm-32bit phone | January 2, 2027   | :label: [tag](../../releases/tag/android-flash-v1) | :tickets: [APK App](../../releases/download/android-flash-v1/EmpiresAllies-Flash-v1-release.apk) |
+| Ruffle | Any `arm64` or arm-32bit phone<br>with Android System WebView 96 or newer | January 2, 2027   | :label: [tag](../../releases/tag/android-ruffle-v1) | :tickets: [APK App](../../releases/download/android-ruffle-v1/EmpiresAllies-Ruffle-v1-release.apk) |
+
+| :exclamation: Non-commercial use only. This is a fan-made preservation project for personal and educational use. The game, its name, logos, artwork, music, sounds and texts belong to Zynga Inc. and their respective owners. Do not sell it, put ads in it or use it commercially in any other way. It is provided as is, without any warranty. |
+| :--- |
+
 ## Reporting Bugs and Contacting
 :speech_balloon: Check our [Discord group](https://discord.gg/xrNE6Hg)  [![Discord Channel](https://img.shields.io/discord/536575691563466772?label=)](https://discord.gg/xrNE6Hg)
 
