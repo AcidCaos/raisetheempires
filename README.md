@@ -15,7 +15,7 @@ This project is dedicated to preserving this Flash game so that it's not lost to
 
 | Version | Update | Release date |  Source  | Download |
 | ------- | ------ | ------------ | ------ | -------- |
-| **alpha 0.08a-nightly** | **Long-live Support Update** | January 1, 2027 <!-- nightly-date --> | :label: [tag](../../releases/tag/nightly) | :tickets: [**Installer**](../../releases/download/nightly/empires-setup.exe) |
+| **alpha 0.08a-nightly** | **Long-live Support Update** | January 2, 2027 <!-- nightly-date --> | :label: [tag](../../releases/tag/nightly) | :tickets: [**Installer**](../../releases/download/nightly/empires-setup.exe) |
 | **alpha 0.08a-preview1** | **Titan-test Update** | August 27, 2021 | :label: [tag](../../releases/tag/0.08a-preview1) | :tickets: [**Installer**](../../releases/download/0.08a-preview1/empires-setup_0.08a-preview1.exe) |
 | alpha 0.07a   | Return of the Flash       | January 13, 2021   | :label: [tag](../../releases/tag/0.07a) | :tickets: [Installer](../../releases/download/0.07a/empires-setup_0.07a.exe) |
 | alpha 0.06a   | Invasion Update       | July 11, 2020   | :label: [tag](../../releases/tag/0.06a) | :tickets: [Installer](../../releases/download/0.06a/empires-setup_0.06a.exe) |
