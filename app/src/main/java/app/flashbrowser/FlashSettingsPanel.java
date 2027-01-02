@@ -5,23 +5,60 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import com.rte.server.py.Json;
+import com.rte.server.py.Py;
+import com.rte.shell.AvatarGrid;
 import com.rte.shell.GamePanel;
 import com.rte.shell.GameUi;
 
-/** Settings of Empires &amp; Allies Flash: how touches reach Flash Player, the UI size and the game's language. */
+/** Settings of Empires &amp; Allies Flash: the player's avatar, how touches reach Flash Player, the UI size and
+ * the game's language. */
 final class FlashSettingsPanel extends GamePanel {
     private final MainActivity a;
     private boolean needsReload;
+    private String avatar;
 
     FlashSettingsPanel(MainActivity a) {
         super(a, "Settings", 0.78f, 0.9f, true);
         this.a = a;
         render();
+        new Thread(() -> {
+            try {
+                Object current = Py.get(Json.parse(a.callServer("GET", "/rte/profile")), "avatar", null);
+                a.runOnUiThread(() -> {
+                    avatar = current != null ? Py.str(current) : null;
+                    render();
+                });
+            } catch (Exception e) {
+                android.util.Log.w("EmpiresApp", "no avatar: " + e);
+            }
+        }, "rte-avatar").start();
         setOnClosed(() -> { if (needsReload) a.reloadGame(); });
+    }
+
+    private void pickAvatar(String name) {
+        if (name.equals(avatar)) return;
+        new Thread(() -> {
+            try {
+                a.callServer("POST", "/rte/avatar?name=" + name);
+                a.runOnUiThread(() -> {
+                    avatar = name;
+                    needsReload = true;
+                    render();
+                });
+            } catch (Exception e) {
+                a.runOnUiThread(() -> GamePanel.message(a, "Avatar", "Could not change the avatar: " + e.getMessage()));
+            }
+        }, "rte-avatar").start();
     }
 
     private void render() {
         content.removeAllViews();
+        LinearLayout avatars = GameUi.card(c, true);
+        avatars.addView(GameUi.label(c, "Avatar"));
+        avatars.addView(AvatarGrid.create(a, avatar, this::pickAvatar));
+        avatars.addView(GameUi.text(c, "Your picture, also for the players you play with.", 12, GameUi.TEXT_DIM, false));
+        content.addView(avatars, GameUi.margins(GameUi.lp(-1, -2), 0, GameUi.dp(c, 4), 0, GameUi.dp(c, 4)));
         String touch = BrowserPrefs.get(a).getString(BrowserPrefs.KEY_TOUCH, "desktop");
         group("Touch controls", new String[][]{{"desktop", "Tap first"}, {"touch", "Touch"}, {"mouse", "Mouse"}}, touch,
                 v -> BrowserPrefs.get(a).edit().putString(BrowserPrefs.KEY_TOUCH, v).apply(), false,

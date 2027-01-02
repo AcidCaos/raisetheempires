@@ -121,6 +121,14 @@ public abstract class GameActivity extends Activity {
 
     public String joinedHost() { return joinedHost; }
 
+    /** Calls the game server this device plays on (its own, or the joined host's) as the player. Not on the UI thread. */
+    public String callServer(String method, String path) throws Exception {
+        String url = serverUrl();
+        String sid = cookieValue(CookieManager.getInstance().getCookie(url + "/"), HttpServer.COOKIE_NAME);
+        return MultiplayerPanel.http(method, url + path, "POST".equals(method) ? "" : null,
+                sid != null ? HttpServer.COOKIE_NAME + "=" + sid : null);
+    }
+
     /** Joined a host whose game files are the same build as ours (its static files can be read from our APK). */
     public boolean joinedSameBuild() { return joinedHost != null && sameVersionAsHost; }
 

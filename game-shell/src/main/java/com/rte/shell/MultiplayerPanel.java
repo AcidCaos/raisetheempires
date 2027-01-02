@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Multiplayer like Minecraft's LAN games. Host: this phone's game server is opened to the local network (off by
+ * Multiplayer on the local network. Host: this phone's game server is opened to the local network (off by
  * default: only this phone can reach it), other phones with the same app join it and each plays their own save on
  * this phone, next to each other as neighbors. Join: pick a game found on the network (or type its address).
  */
@@ -207,7 +207,7 @@ final class MultiplayerPanel extends GamePanel {
         });
         joinCard.addView(bring, GameUi.margins(GameUi.lp(-2, -2), 0, GameUi.dp(c, 8), 0, 0));
         joinCard.addView(GameUi.text(c, bringSave ? "Your empire from this phone is copied to the host and you play it there "
-                + "(your copy here stays as it is)." : "You start or continue an empire on the host.", 12, GameUi.TEXT_DIM, false));
+                + "(your copy here stays as it is)." : "You create a new empire on the host, or continue the one you have there.", 12, GameUi.TEXT_DIM, false));
     }
 
     private void join(String hostAndPort) {
@@ -215,6 +215,7 @@ final class MultiplayerPanel extends GamePanel {
         new Thread(() -> {
             String error = null;
             boolean sameBuild = false;
+            Object profile = null;
             try {
                 Object status = Json.parse(http("GET", "http://" + hostAndPort + "/rte/status", null, null));
                 String app = Py.str(Py.get(status, "app", ""));
@@ -224,22 +225,88 @@ final class MultiplayerPanel extends GamePanel {
                 } else {
                     sameBuild = HttpServer.BUILD.equals(Py.str(Py.get(status, "build", "")));
                     if (bringSave) bring(hostAndPort);
+                    else profile = profileOn(hostAndPort);
                 }
             } catch (Exception e) {
                 error = "Could not reach " + hostAndPort + ". Check that both phones are on the same Wi-Fi and the host has hosting on.";
             }
             final String err = error;
             final boolean same = sameBuild;
+            final Object mine = profile;
             activity.ui.post(() -> {
                 if (waiting != null) waiting.close();
                 if (err != null) {
                     GamePanel.message(activity, "Multiplayer", err);
                     return;
                 }
-                close();
-                activity.setJoinedHost(hostAndPort, same);
+                if (mine == null) activity.setJoinedHost(hostAndPort, same);
+                else if (Py.truthy(Py.get(mine, "exists", null))) askWhichEmpire(hostAndPort, same, mine);
+                else createEmpire(hostAndPort, same);
             });
         }, "rte-join").start();
+    }
+
+    /** This phone's empire on the host, or null if the host's app is too old to tell. */
+    private static Object profileOn(String hostAndPort) {
+        String url = "http://" + hostAndPort + "/";
+        String sid = GameActivity.cookieValue(android.webkit.CookieManager.getInstance().getCookie(url), HttpServer.COOKIE_NAME);
+        try {
+            return Json.parse(http("GET", url + "rte/profile", null, sid != null ? HttpServer.COOKIE_NAME + "=" + sid : null));
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private void askWhichEmpire(String hostAndPort, boolean same, Object profile) {
+        GamePanel p = new GamePanel(activity, "Your empire", 0.6f, -1, false);
+        TextView t = GameUi.body(c, "You already have an empire on this host: " + Py.str(Py.get(profile, "name", ""))
+                + ", level " + Py.str(Py.get(profile, "level", 1L)) + ".");
+        t.setGravity(Gravity.CENTER);
+        t.setPadding(0, GameUi.dp(c, 6), 0, GameUi.dp(c, 12));
+        p.content.addView(t);
+        LinearLayout r = GameUi.row(c);
+        r.setGravity(Gravity.CENTER);
+        r.addView(GameUi.button(c, "Create New Empire", GameUi.Kind.BLUE, v -> { p.close(); createEmpire(hostAndPort, same); }),
+                GameUi.margins(GameUi.lp(-2, -2), 0, 0, GameUi.dp(c, 12), 0));
+        r.addView(GameUi.button(c, "Continue", GameUi.Kind.GREEN, v -> activity.setJoinedHost(hostAndPort, same)));
+        p.content.addView(r);
+        p.show();
+    }
+
+    /** "Create New Empire" of the desktop version: pick an avatar, and the host makes a new save for this phone. */
+    private void createEmpire(String hostAndPort, boolean same) {
+        GamePanel p = new GamePanel(activity, "Create New Empire", 0.8f, -1, false);
+        p.content.addView(GameUi.label(c, "Choose your avatar"));
+        boolean[] busy = new boolean[1];
+        p.content.addView(AvatarGrid.create(activity, null, avatar -> {
+            if (busy[0]) return;
+            busy[0] = true;
+            new Thread(() -> {
+                String error = null;
+                try {
+                    Object result = Json.parse(http("POST", "http://" + hostAndPort + "/rte/new-empire?avatar=" + avatar, "", null));
+                    Object sid = Py.get(result, "sid", null);
+                    if (sid == null) throw new IllegalStateException(Py.str(Py.get(result, "error", "the host refused")));
+                    setHostSid(hostAndPort, Py.str(sid));
+                } catch (Exception e) {
+                    error = e.getMessage() != null ? e.getMessage() : e.toString();
+                }
+                final String err = error;
+                activity.ui.post(() -> {
+                    busy[0] = false;
+                    if (err != null) GamePanel.message(activity, "Multiplayer", "Could not create your empire: " + err);
+                    else activity.setJoinedHost(hostAndPort, same);
+                });
+            }, "rte-new-empire").start();
+        }));
+        p.show();
+    }
+
+    /** Which save this phone plays on the host. */
+    private static void setHostSid(String hostAndPort, String sid) {
+        android.webkit.CookieManager cm = android.webkit.CookieManager.getInstance();
+        cm.setCookie("http://" + hostAndPort + "/", HttpServer.COOKIE_NAME + "=" + sid + "; Path=/; Max-Age=314496000");
+        cm.flush();
     }
 
     /** Copies this phone's save to the host as this player's save there (the host keeps the session cookie). */
@@ -254,8 +321,7 @@ final class MultiplayerPanel extends GamePanel {
                 cookie != null ? HttpServer.COOKIE_NAME + "=" + cookie : null));
         Object newSid = Py.get(result, "sid", null);
         if (newSid == null) throw new IllegalStateException(Py.str(Py.get(result, "error", "the host refused the save")));
-        cm.setCookie(url, HttpServer.COOKIE_NAME + "=" + newSid + "; Path=/; Max-Age=314496000");
-        cm.flush();
+        setHostSid(hostAndPort, Py.str(newSid));
     }
 
     static String http(String method, String url, String body, String cookie) throws Exception {
