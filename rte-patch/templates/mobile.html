@@ -140,6 +140,9 @@
 			padding: 7px 12px; font-size: 14px; }
 		#settings button.opt.on { background: #c9a24a; color: #222; border-color: #ffd36b; font-weight: bold; }
 		#settings .note { font-size: 12px; color: #aab; margin-top: 2px; }
+		#avatars { display: flex; gap: 6px; flex-wrap: wrap; }
+		#avatars img { width: 50px; height: 50px; padding: 3px; border-radius: 6px; background: #3c5f8f; }
+		#avatars img.on { background: #ffd36b; }
 		#settings .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
 		#settings .actions button { border: 0; border-radius: 8px; padding: 8px 14px; font-size: 14px; }
 		#apply { background: #6bbf3b; color: #fff; display: none; }
@@ -192,6 +195,11 @@
 	<div id="settings">
 		<div class="card">
 			<h3>Settings</h3>
+			<div class="row">
+				<div class="label">Avatar</div>
+				<div id="avatars"></div>
+				<div class="note" id="avatarNote">Your picture, also for the players you play with.</div>
+			</div>
 			<div class="row">
 				<div class="label">Language</div>
 				<div class="opts" data-key="lang" data-restart="1">
@@ -259,12 +267,34 @@
 				});
 				applyBtn.style.display = needsRestart ? "inline-block" : "none";
 			}
-			document.getElementById("gear").addEventListener("click", () => { refresh(); panel.style.display = "flex"; });
+			document.getElementById("gear").addEventListener("click", () => window.rteOpenSettings());
 			// the app's menu opens the settings; its menu button replaces the gear
-			window.rteOpenSettings = () => { refresh(); panel.style.display = "flex"; };
+			window.rteOpenSettings = () => { refresh(); showAvatars(); panel.style.display = "flex"; };
 			if (window.RteApp) document.getElementById("gear").style.display = "none";
 			document.getElementById("closeSettings").addEventListener("click", () => { panel.style.display = "none"; });
 			applyBtn.addEventListener("click", () => location.reload());
+			// Avatars: the pictures of the desktop version's "Create New Empire" page, stored in the player's save.
+			const avatars = document.getElementById("avatars");
+			async function showAvatars() {
+				try {
+					const p = await (await fetch("/rte/profile", { credentials: "same-origin" })).json();
+					avatars.replaceChildren(...p.avatars.map((name) => {
+						const i = new Image();
+						i.src = "/img/avatars/" + name; i.dataset.name = name; i.className = name === p.avatar ? "on" : "";
+						return i;
+					}));
+				} catch (e) { document.getElementById("avatarNote").textContent = "Could not load the avatars: " + e.message; }
+			}
+			avatars.addEventListener("click", async (e) => {
+				const name = e.target.dataset.name;
+				if (!name || e.target.className === "on") return;
+				try {
+					const r = await fetch("/rte/avatar?name=" + encodeURIComponent(name), { method: "POST", credentials: "same-origin" });
+					if (!r.ok) throw new Error("HTTP " + r.status);
+					avatars.querySelectorAll("img").forEach((i) => { i.className = i === e.target ? "on" : ""; });
+					needsRestart = true; refresh();
+				} catch (err) { document.getElementById("avatarNote").textContent = "Could not change the avatar: " + err.message; }
+			});
 			panel.querySelectorAll(".opts").forEach((g) => {
 				g.addEventListener("click", (e) => {
 					const b = e.target.closest("button.opt");

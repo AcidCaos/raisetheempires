@@ -2,6 +2,7 @@ package com.rte.server.http;
 
 import com.rte.server.Ctx;
 import com.rte.server.game.SaveEditor;
+import com.rte.server.game.SaveEngine;
 import com.rte.server.py.*;
 import com.rte.server.store.SessionStore;
 
@@ -77,6 +78,8 @@ public final class HttpServer {
             return t;
         }, new ThreadPoolExecutor.CallerRunsPolicy());
         running = true;
+        SaveEngine.savesProvider = gameSaves;
+        SaveEngine.saveStorer = gameSaveStorer;
         bind(hosting);
     }
 
@@ -94,10 +97,41 @@ public final class HttpServer {
 
     public synchronized void stop() {
         running = false;
+        if (SaveEngine.savesProvider == gameSaves) SaveEngine.savesProvider = null;
+        if (SaveEngine.saveStorer == gameSaveStorer) SaveEngine.saveStorer = null;
         try { if (server != null) server.close(); } catch (IOException ignored) { }
         if (pool != null) pool.shutdownNow();
         for (Socket s : openSockets) try { s.close(); } catch (IOException ignored) { }
     }
+
+    // py: save_engine.py get_all_sessions / decode_save: every player's save on this server, for neighbors, visits and
+    // invasions. Only user_object is used and changed there, so only that is copied (a save can hold big backups).
+    private final java.util.function.Supplier<Object> gameSaves = () -> {
+        PyList out = new PyList();
+        for (Object[] row : store().all()) {
+            PyDict session = (PyDict) row[1];
+            if (!session.containsKey("user_object")) continue;
+            PyDict save = new PyDict(session);
+            save.put("user_object", Py.deepCopy(session.get("user_object")));
+            save.put("session_id", row[0]);
+            out.add(save);
+        }
+        return out;
+    };
+
+    // py: save_engine.py store_session. The current player's own save is written at the end of their request.
+    private final java.util.function.Consumer<Object> gameSaveStorer = save -> {
+        String sid = Py.str(Py.get(save, "session_id"));
+        if (sid.equals(Ctx.sid())) return;
+        PyDict session = store().load(sid);
+        if (session == null) return;
+        session.put("user_object", Py.get(save, "user_object"));
+        try {
+            store().save(sid, session);
+        } catch (IOException e) {
+            System.err.println("session save failed: " + e);
+        }
+    };
 
     public boolean isHosting() { return hosting; }
 
@@ -413,6 +447,14 @@ public final class HttpServer {
                 return Response.text(200, "application/json", Json.dump(Py.dict("hosting", hosting, "app", appKind,
                         "players", (long) connectedPlayers().size(), "version", com.rte.server.game.Server.version,
                         "build", BUILD)));
+            case "/rte/profile":
+                return profile(req);
+            case "/rte/new-empire":
+                if (!post) return Response.text(405, "text/plain", "POST only");
+                return newEmpire(req);
+            case "/rte/avatar":
+                if (!post) return Response.text(405, "text/plain", "POST only");
+                return chooseAvatar(req);
             case "/rte/bring-save":
                 if (!post) return Response.text(405, "text/plain", "POST only");
                 return bringSave(req);
@@ -632,6 +674,45 @@ public final class HttpServer {
                 .header("Set-Cookie", COOKIE_NAME + "=" + sid + "; Expires=" + HTTP_DATE.format(exp) + "; Path=/");
     }
 
+    /** The player's empire on this server (by cookie), for the join screen and the avatar setting. */
+    private Response profile(Request req) throws Exception {
+        return withSession(req, (sid, session) -> {
+            Object userInfo = Py.get(Py.get(session, "user_object", new PyDict()), "userInfo", new PyDict());
+            return json(200, Py.dict("exists", session.containsKey("user_object"), "name", Py.get(userInfo, "worldName", null),
+                    "level", Py.get(Py.get(userInfo, "player", new PyDict()), "level", null),
+                    "avatar", Py.get(session, "profilePic", null), "avatars", new PyList(Avatars.LIST)));
+        });
+    }
+
+    // py: empires-server.py new_player_page + choose_avatar ("Create New Empire"): a new save with the chosen avatar.
+    // The game itself fills it when it loads. The player's earlier empire, if any, stays on this server.
+    private Response newEmpire(Request req) throws Exception {
+        String avatar = req.query.get("avatar");
+        if (!Avatars.LIST.contains(avatar)) return json(400, Py.dict("ok", Boolean.FALSE, "error", "no such avatar"));
+        GAME_LOCK.lock();
+        try {
+            String sid = store.newSid();
+            PyDict session = SessionStore.blankSession();
+            session.put("profilePic", avatar);
+            store.saveNow(sid, session);
+            ZonedDateTime exp = ZonedDateTime.now(ZoneOffset.UTC).plusSeconds(COOKIE_LIFETIME_SECONDS);
+            return json(200, Py.dict("ok", Boolean.TRUE, "sid", sid))
+                    .header("Set-Cookie", COOKIE_NAME + "=" + sid + "; Expires=" + HTTP_DATE.format(exp) + "; Path=/");
+        } finally {
+            GAME_LOCK.unlock();
+        }
+    }
+
+    // py: empires-server.py choose_avatar, for the player's own save
+    private Response chooseAvatar(Request req) throws Exception {
+        String avatar = req.query.get("name");
+        if (!Avatars.LIST.contains(avatar)) return json(400, Py.dict("ok", Boolean.FALSE, "error", "no such avatar"));
+        return withSession(req, (sid, session) -> {
+            session.put("profilePic", avatar);
+            return json(200, Py.dict("ok", Boolean.TRUE));
+        });
+    }
+
     /** Opened when the game page finds an invalid save: the app shows its own save-editor screen. */
     private static final String SAVE_EDITOR_PAGE = "<!doctype html><html><head><meta charset=\"utf-8\">"
             + "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Save editor</title></head>"
@@ -675,6 +756,9 @@ public final class HttpServer {
         return withSession(req, (sid, session) -> {
             String host = req.headers.get("host");
             if (host == null) host = "127.0.0.1:" + port();
+            // A new player gets their session (and cookie) with the page, not with the first game call: the page already
+            // tells the game the player's id, which is worked out from the session.
+            if (!SessionStore.isNonEmpty(session)) session.put("profilePic", null);
             String html = MobilePage.render(gameDir, store, sid, session, "http://" + host + "/", template);
             if (html == null) return Response.redirect("/save-editor");
             return Response.text(200, "text/html; charset=utf-8", html);
