@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- The game server runs inside the app on plain http://127.0.0.1, and multiplayer games are plain http on the
+         local network (another phone's in-app server). -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

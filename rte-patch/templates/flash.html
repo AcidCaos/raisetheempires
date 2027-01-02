@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+	<title>Empires &amp; Allies</title>
+	<!--
+		The game page of Empires & Allies Flash: the original game SWF in Adobe Flash Player (the app's NPAPI plugin
+		host draws the <embed>). Same ExternalInterface contract as Raise The Empires' home.html. The app shows this
+		page in a 16:9 box; the Flash stage is a fixed CSS size (like the 1000x750 of home.html, but 16:9) scaled to
+		fill it, so the game's HUD has the room it was made for.
+	-->
+	<script src="/js/session.js"></script>
+	<script src="/js/empires.js"></script>
+	<script>
+		// Settings chosen in the app (Menu -> Settings)
+		const APP = window.RteApp;
+		const UI = (APP && APP.setting("ui")) || "normal";
+		const LANG = (APP && APP.setting("lang")) || "en";
+		// The server picks the game text file (en_US.xml) by this cookie: "en" = original English.
+		document.cookie = "rte_lang=" + LANG + "; Path=/; Max-Age=31536000";
+
+		// Called by the game through ExternalInterface (same contract as home.html)
+		function getUserInfo() {
+			inner_getUserInfo();
+			return {
+				'zid': {{ zid | default(-1000) }},
+				'uid': {{ zid | default(-1000) }},
+				'first_name': {{ worldname | tojson }},
+				'name': {{ worldname | tojson }},
+				"sex": 'F',
+				'pic_square': '{{ picture }}'
+			};
+		}
+		function getFriendData() { inner_getFriendData(); return {{ allies | safe | default([]) }}; }
+		function getAppFriendIds() { inner_getAppFriendIds(); return {{ app_friends | safe | default([]) }}; }
+		function onGameLoaded(seen, popp, canvas) {
+			window.__gameLoaded = true;
+			inner_onGameLoaded();
+			if (APP) APP.gameLoaded();   // the app's loading screen goes away
+		}
+	</script>
+	<style>
+		html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden;
+			overscroll-behavior: none; touch-action: none; -webkit-user-select: none; user-select: none;
+			-webkit-tap-highlight-color: transparent; }
+		#stage { position: fixed; inset: 0; overflow: hidden; background: #000; }
+		#game { position: absolute; left: 0; top: 0; width: 1333px; height: 750px; transform-origin: 0 0; }
+		#game embed { display: block; width: 100%; height: 100%; }
+		/* empires.js updates these while the game loads; the app shows its own loading screen */
+		#loading_game { display: none; }
+	</style>
+</head>
+<body>
+	<div id="stage">
+		<div id="game">
+			<embed id="game_embed" name="ea" type="application/x-shockwave-flash"
+				src="/files/empire-s.assets.zgncdn.com/assets/109338/ZGame.109338.swf"
+				width="100%" height="100%" quality="high" bgcolor="#000000"
+				allowFullScreen="true" allowScriptAccess="always"
+				FlashVars="serverTime={{ time | default(1308211688) }}&is_staging=true&debugMode=true&generateSchema=1&sn_app_url=&stats=1">
+		</div>
+	</div>
+	<div id="loading_game">
+		<p id="loading_message">Loading game...</p>
+		<div id="progress_bar"><div id="inner_progress_bar" style="width: 10%"></div></div>
+		<div id="flash_enabler"></div><!-- empires.js hides it in getUserInfo -->
+	</div>
+	<script>
+		// UI size = how tall the game's stage is. A smaller stage is drawn bigger on screen.
+		const STAGE_HEIGHT = { normal: 750, large: 660, xlarge: 590 }[UI] || 750;
+		function fitStage() {
+			const h = STAGE_HEIGHT;
+			const w = Math.max(Math.round(h * 4 / 3), Math.round(h * window.innerWidth / window.innerHeight));
+			const game = document.getElementById("game");
+			game.style.width = w + "px";
+			game.style.height = h + "px";
+			game.style.transform = "scale(" + (window.innerHeight / h) + ")";
+		}
+		fitStage();
+		window.addEventListener("resize", fitStage);
+
+		// Loading progress goes to the app's own loading screen.
+		if (APP) (function () {
+			let last = "";
+			const timer = setInterval(function () {
+				if (window.__gameLoaded) { clearInterval(timer); return; }
+				const bar = document.getElementById("inner_progress_bar"), msg = document.getElementById("loading_message");
+				const pct = parseInt(bar.style.width || "10", 10) || 10, text = msg.textContent || "";
+				if (pct + text === last) return;
+				last = pct + text;
+				APP.progress(pct, text);
+			}, 400);
+		})();
+	</script>
+</body>
+</html>
