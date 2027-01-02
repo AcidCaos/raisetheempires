@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
+	<meta name="mobile-web-app-capable" content="yes"/>
+	<meta name="apple-mobile-web-app-capable" content="yes"/>
+	<meta name="theme-color" content="#000000"/>
+	<title>Empires &amp; Allies</title>
+	<link rel="manifest" href="/manifest.webmanifest"/>
+	<link rel="icon" type="image/png" href="/img/app-icon-192.png"/>
+	<link rel="apple-touch-icon" href="/img/app-icon-192.png"/>
+	<script>
+		// Inside the Android app the game is already fullscreen, and Android's WebView ignores
+		// fullscreen requests. The game's own "full screen" button (also a quest step) would do
+		// nothing, so fullscreen is simulated: the request succeeds and the game is told it's on.
+		if (/EmpiresApp|; wv\)/.test(navigator.userAgent) || /[?&]fakefs=1/.test(location.search)) (function () {
+			let fsEl = null;
+			const get = () => fsEl;
+			try {
+				Object.defineProperty(Document.prototype, "fullscreenElement", { configurable: true, get });
+				Object.defineProperty(Document.prototype, "webkitFullscreenElement", { configurable: true, get });
+				Object.defineProperty(Document.prototype, "fullscreenEnabled", { configurable: true, get: () => true });
+			} catch (e) {}
+			function changed(el) {
+				if (!el) return;
+				el.dispatchEvent(new Event("fullscreenchange", { bubbles: true, composed: true }));
+				el.dispatchEvent(new Event("webkitfullscreenchange", { bubbles: true, composed: true }));
+			}
+			Element.prototype.requestFullscreen = Element.prototype.webkitRequestFullscreen = function () {
+				const prev = fsEl; fsEl = this;
+				if (prev !== this) setTimeout(() => changed(this), 0);
+				return Promise.resolve();
+			};
+			Document.prototype.exitFullscreen = Document.prototype.webkitExitFullscreen = function () {
+				const prev = fsEl; fsEl = null;
+				if (prev) setTimeout(() => changed(prev), 0);
+				return Promise.resolve();
+			};
+		})();
+	</script>
+	<script>
+		// The stage is 750 px tall and gets enlarged to the screen (1.44x on a 1080p phone). Ruffle enlarges
+		// every bitmap the game didn't mark as smoothed without filtering, which gives jagged edges; Flash
+		// enlarges the finished picture smoothly. Turn "nearest" texture filtering into "linear".
+		(function () {
+			const MAG = 0x2800, MIN = 0x2801, NEAREST = 0x2600, LINEAR = 0x2601, NEAREST_MIPMAP_NEAREST = 0x2700;
+			function smooth(ctx, name) {
+				const orig = ctx && ctx.prototype[name];
+				if (!orig) return;
+				ctx.prototype[name] = function (target, key, value) {
+					if ((key === MAG || key === MIN) && (value === NEAREST || value === NEAREST_MIPMAP_NEAREST)) value = LINEAR;
+					return orig.call(this, target, key, value);
+				};
+			}
+			smooth(window.WebGL2RenderingContext, "samplerParameteri");
+			smooth(window.WebGL2RenderingContext, "texParameteri");
+			smooth(window.WebGLRenderingContext, "texParameteri");
+		})();
+	</script>
+	<script src="/js/ruffle/ruffle.js"></script>
+	<script src="/js/empires.js"></script>
+	<script src="/js/session.js"></script>
+	<script>
+		// Called by the game through ExternalInterface (same contract as home.html / ruffle.html)
+		function getUserInfo() {
+			inner_getUserInfo();
+			return {
+				'zid': {{ zid | default(-1000) }},
+				'uid': {{ zid | default(-1000) }},
+				'first_name': {{ worldname | tojson }},
+				'name': {{ worldname | tojson }},
+				"sex": 'F',
+				'pic_square': '{{ picture }}'
+			};
+		}
+		function getFriendData() { inner_getFriendData(); return {{ allies | safe | default([]) }}; }
+		function getAppFriendIds() { inner_getAppFriendIds(); return {{ app_friends | safe | default([]) }}; }
+		function onGameLoaded(seen, popp, canvas) {
+			window.__gameLoaded = true;
+			inner_onGameLoaded();
+			if (window.RteApp) RteApp.gameLoaded();   // the app's loading screen goes away
+		}
+		// Inside the app: loading progress goes to the app's own loading screen.
+		if (window.RteApp) (function () {
+			let last = "";
+			const timer = setInterval(function () {
+				if (window.__gameLoaded) { clearInterval(timer); return; }
+				const bar = document.getElementById("inner_progress_bar"), msg = document.getElementById("loading_message");
+				if (!bar || !msg) return;
+				const pct = parseInt(bar.style.width || "5", 10) || 5, text = msg.textContent || "";
+				if (pct + text === last) return;
+				last = pct + text;
+				RteApp.progress(pct, text);
+			}, 400);
+		})();
+	</script>
+	<style>
+		html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden;
+			overscroll-behavior: none; touch-action: none; -webkit-user-select: none; user-select: none;
+			-webkit-tap-highlight-color: transparent; font-family: sans-serif; }
+		#stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+		#ruffle { width: 1000px; height: 750px; flex: none; transform-origin: center center; }
+		ruffle-player { width: 1000px; height: 750px; display: block; }
+		#loading_game { position: fixed; inset: 0; background: #000 url('{{ motd | safe }}') center/cover no-repeat;
+			display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 12vh; z-index: 10; }
+		#loading_message { color: #fff; font-size: 5vmin; text-shadow: 0 0 6px #000; margin: 0 0 2vmin; text-align: center; }
+		#progress_bar { width: 50vmin; height: 2.6vmin; border-radius: 2vmin; overflow: hidden; background: #6d5554; }
+		#inner_progress_bar { width: 5%; height: 100%; background: #e6b104; transition: width 1s linear; }
+		#flash_enabler { display: none; }
+		#rotate { display: none; position: fixed; inset: 0; z-index: 20; background: #000; color: #fff;
+			font-size: 6vmin; align-items: center; justify-content: center; text-align: center; padding: 8vmin; }
+		@media (orientation: portrait) { #rotate { display: flex; } }
+		#fs { position: fixed; right: 1.5vmin; bottom: 1.5vmin; z-index: 15; opacity: .35; background: #222; color: #fff;
+			border: 0; border-radius: 1vmin; font-size: 3.4vmin; padding: 1vmin 1.6vmin; }
+	</style>
+</head>
+<body>
+	<div id="stage"><div id="ruffle"></div></div>
+
+	<div id="loading_game">
+		<p id="loading_message">Loading game...</p>
+		<div id="progress_bar"><div id="inner_progress_bar"></div></div>
+		<div id="flash_enabler"></div>
+	</div>
+	<style>
+		#gear { position: fixed; left: 6px; bottom: 6px; z-index: 40; width: 38px; height: 38px; border-radius: 50%;
+			border: 2px solid #c9a24a; background: rgba(20,20,40,.55); color: #ffd36b; font-size: 22px; line-height: 32px;
+			text-align: center; padding: 0; opacity: .75; }
+		#settings { display: none; position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.55);
+			align-items: center; justify-content: center; font-family: sans-serif; }
+		#settings .card { background: linear-gradient(#2c4f80, #132645); border: 3px solid #d9a93e; border-radius: 14px; padding: 14px 18px;
+			box-shadow: 0 0 0 2px #05101f, 0 6px 24px rgba(0,0,0,.6);
+			color: #fff; min-width: 320px; max-width: 92vw; max-height: 92vh; overflow: auto; }
+		#settings h3 { margin: 0 0 10px; color: #ffd36b; font-size: 18px; }
+		#settings .row { margin: 8px 0; }
+		#settings .label { font-size: 13px; color: #ccd; margin-bottom: 4px; }
+		#settings .opts { display: flex; gap: 6px; flex-wrap: wrap; }
+		#settings button.opt { background: #3d3d7a; color: #fff; border: 1px solid #6b6bb0; border-radius: 8px;
+			padding: 7px 12px; font-size: 14px; }
+		#settings button.opt.on { background: #c9a24a; color: #222; border-color: #ffd36b; font-weight: bold; }
+		#settings .note { font-size: 12px; color: #aab; margin-top: 2px; }
+		#settings .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+		#settings .actions button { border: 0; border-radius: 8px; padding: 8px 14px; font-size: 14px; }
+		#apply { background: #6bbf3b; color: #fff; display: none; }
+		#closeSettings { background: #555; color: #fff; }
+		/* Medal menu (the game's "+" next to the medals opens it) -- same look as the settings card */
+		#medals { display: none; position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.55);
+			align-items: center; justify-content: center; font-family: sans-serif; }
+		#medals .card { background: #2b2b55; border: 3px solid #c9a24a; border-radius: 12px; padding: 14px 18px; color: #fff; min-width: 300px; }
+		#medals h3 { margin: 0 0 10px; color: #ffd36b; font-size: 18px; }
+		#medals .opts { display: flex; gap: 8px; flex-wrap: wrap; }
+		#medals .opts button { background: #3d3d7a; color: #fff; border: 1px solid #6b6bb0; border-radius: 8px; padding: 10px 16px; font-size: 16px; }
+		#medalsNote { font-size: 13px; color: #ccd; margin-top: 10px; min-height: 18px; }
+		#medals .actions { display: flex; justify-content: flex-end; margin-top: 10px; }
+		#closeMedals { border: 0; border-radius: 8px; padding: 8px 14px; font-size: 14px; background: #555; color: #fff; }
+	</style>
+	<div id="medals">
+		<div class="card">
+			<h3>Add medals</h3>
+			<div class="opts">
+				<button data-n="10">+10</button>
+				<button data-n="100">+100</button>
+				<button data-n="1000">+1,000</button>
+				<button data-n="10000">+10,000</button>
+			</div>
+			<div id="medalsNote"></div>
+			<div class="actions"><button id="closeMedals">Close</button></div>
+		</div>
+	</div>
+	<script>
+		// The game's "+" next to the medals calls ZYFrameManager.switchToTab("money") (Facebook's payment tab
+		// originally). Here it opens the medal menu: the server adds the medals to the save, then the game is told.
+		(function () {
+			const panel = document.getElementById("medals"), note = document.getElementById("medalsNote");
+			const show = () => { note.textContent = ""; panel.style.display = "flex"; };
+			ZYFrameManager.switchToTab = function (tab) { if (tab === "money") show(); };
+			document.getElementById("closeMedals").addEventListener("click", () => { panel.style.display = "none"; });
+			panel.querySelectorAll("button[data-n]").forEach((b) => b.addEventListener("click", async () => {
+				const n = Number(b.dataset.n);
+				try {
+					const r = await fetch("/rte/add_cash?n=" + n, { method: "POST", credentials: "same-origin" });
+					if (!r.ok) throw new Error(await r.text());
+					const p = document.querySelector("ruffle-player, ruffle-object, ruffle-embed");
+					const now = p && p.rteAddCash ? p.rteAddCash(n) : -1;
+					note.textContent = "+" + n.toLocaleString() + " medals" + (now >= 0 ? " (now " + now.toLocaleString() + ")" : " - restart the game to see them");
+				} catch (e) { note.textContent = "Could not add medals: " + e.message; }
+			}));
+		})();
+	</script>
+	<button id="gear" aria-label="Settings">&#9881;</button>
+	<div id="settings">
+		<div class="card">
+			<h3>Settings</h3>
+			<div class="row">
+				<div class="label">Language</div>
+				<div class="opts" data-key="lang" data-restart="1">
+					<button class="opt" data-v="en">English</button>
+					<button class="opt" data-v="id">Bahasa Indonesia</button>
+					<button class="opt" data-v="es">Español</button>
+					<button class="opt" data-v="it">Italiano</button>
+					<button class="opt" data-v="pt">Português</button>
+					<button class="opt" data-v="nl">Nederlands</button>
+					<button class="opt" data-v="de">Deutsch</button>
+					<button class="opt" data-v="fr">Français</button>
+					<button class="opt" data-v="tr">Türkçe</button>
+				</div>
+				<div class="note">English is the game's original text.</div>
+			</div>
+			<div class="row">
+				<div class="label">UI size</div>
+				<div class="opts" data-key="ui">
+					<button class="opt" data-v="normal">Normal</button>
+					<button class="opt" data-v="large">Large</button>
+					<button class="opt" data-v="xlarge">Extra large</button>
+				</div>
+				<div class="note">Bigger buttons and text, a bit less map on screen.</div>
+			</div>
+			<div class="row">
+				<div class="label">Graphics</div>
+				<div class="opts" data-key="gfx" data-restart="1">
+					<button class="opt" data-v="smooth">Smooth</button>
+					<button class="opt" data-v="balanced">Balanced</button>
+					<button class="opt" data-v="sharp">Sharp</button>
+				</div>
+				<div class="note">Smooth = fastest (no anti-aliasing). Sharp = clearest text, slowest.</div>
+			</div>
+			<div class="row">
+				<div class="label">Touch controls</div>
+				<div class="opts" data-key="touch" data-restart="1">
+					<button class="opt" data-v="simple">Simple</button>
+					<button class="opt" data-v="advanced">Advanced</button>
+				</div>
+				<div class="note">Simple: tap, drag, pinch. Advanced: also hold ~0.4 s then slide to move the cursor without clicking.</div>
+			</div>
+			<div class="row">
+				<div class="label">Renderer (advanced)</div>
+				<div class="opts" data-key="renderer" data-restart="1">
+					<button class="opt" data-v="auto">Auto</button>
+					<button class="opt" data-v="wgpu-webgl">WGPU-WebGL</button>
+					<button class="opt" data-v="webgl">WebGL</button>
+				</div>
+				<div class="note">Try another one if the game is choppy. Auto uses the first that works.</div>
+			</div>
+			<div class="actions">
+				<button id="apply">Restart game to apply</button>
+				<button id="closeSettings">Close</button>
+			</div>
+		</div>
+	</div>
+	<script>
+		(function () {
+			const panel = document.getElementById("settings");
+			const applyBtn = document.getElementById("apply");
+			let needsRestart = false;
+			function refresh() {
+				panel.querySelectorAll(".opts").forEach((g) => {
+					g.querySelectorAll("button.opt").forEach((b) => b.classList.toggle("on", settings[g.dataset.key] === b.dataset.v));
+				});
+				applyBtn.style.display = needsRestart ? "inline-block" : "none";
+			}
+			document.getElementById("gear").addEventListener("click", () => { refresh(); panel.style.display = "flex"; });
+			// the app's menu opens the settings; its menu button replaces the gear
+			window.rteOpenSettings = () => { refresh(); panel.style.display = "flex"; };
+			if (window.RteApp) document.getElementById("gear").style.display = "none";
+			document.getElementById("closeSettings").addEventListener("click", () => { panel.style.display = "none"; });
+			applyBtn.addEventListener("click", () => location.reload());
+			panel.querySelectorAll(".opts").forEach((g) => {
+				g.addEventListener("click", (e) => {
+					const b = e.target.closest("button.opt");
+					if (!b || settings[g.dataset.key] === b.dataset.v) return;
+					settings[g.dataset.key] = b.dataset.v;
+					saveSettings();
+					if (g.dataset.restart) needsRestart = true; else fitStage();
+					refresh();
+				});
+			});
+		})();
+	</script>
+	<div id="perf" style="display:none;position:fixed;left:4px;top:4px;z-index:30;font:11px/1.35 monospace;color:#7CFC00;background:rgba(0,0,0,.6);padding:2px 6px;border-radius:4px;pointer-events:none;white-space:pre"></div>
+	<script>
+		// Performance readout, shown when the page is opened with ?perf=1.
+		// Line 1: how smoothly the page is drawing. Line 2: how long the game server takes per call.
+		if (/[?&]perf=1/.test(location.search)) (function () {
+			const el = document.getElementById("perf");
+			el.style.display = "block";
+			try { performance.setResourceTimingBufferSize(10000); } catch (e) {}
+			let frames = 0, windowStart = performance.now(), prev = performance.now();
+			let worstFrame = 0, freezes = 0;
+			function tick(t) {
+				frames++;
+				const d = t - prev; prev = t;
+				if (d > worstFrame) worstFrame = d;
+				if (d > 250) freezes++;
+				requestAnimationFrame(tick);
+			}
+			requestAnimationFrame(tick);
+			const calls = [];
+			let slowFile = 0;
+			try {
+				new PerformanceObserver((list) => {
+					for (const e of list.getEntries()) {
+						if (e.name.indexOf("gateway.php") >= 0) calls.push(e.duration);
+						else if (e.duration > slowFile) slowFile = e.duration;
+					}
+				}).observe({ type: "resource", buffered: true });
+			} catch (e) {}
+			setInterval(() => {
+				const now = performance.now();
+				const fps = Math.round(frames * 1000 / (now - windowStart));
+				frames = 0; windowStart = now;
+				const recent = calls.slice(-20);
+				const avg = recent.length ? Math.round(recent.reduce((a, b) => a + b, 0) / recent.length) : 0;
+				const max = recent.length ? Math.round(Math.max.apply(null, recent)) : 0;
+				const last = calls.length ? Math.round(calls[calls.length - 1]) : 0;
+				el.textContent = "FPS " + fps + "  worst frame " + Math.round(worstFrame) + " ms  freezes " + freezes + "\n" +
+					"server last " + last + " ms  avg " + avg + "  max " + max + "  (" + calls.length + " calls)  slowest file " + Math.round(slowFile) + " ms";
+				worstFrame = 0;
+			}, 1000);
+		})();
+	</script>
+	<div id="rotate">Rotate your phone to landscape to play</div>
+	<button id="fs" onclick="goFullscreen()">&#x26F6;</button>
+	<script>/* inside the Android app (WebView) the app is already fullscreen */
+		if (/; wv\)/.test(navigator.userAgent) || /EmpiresApp/.test(navigator.userAgent)) document.getElementById("fs").style.display = "none";</script>
+
+	<script>
+
+		// --- Touch controls -------------------------------------------------------
+		// Empires & Allies was made for a mouse. Touches on the game are turned into mouse
+		// input here, so the game behaves as if a mouse were used:
+		//   tap                 -> cursor jumps to the finger, then click
+		//   drag                -> click-and-drag (scroll the map, move things)
+		//   hold ~0.4 s, slide  -> move the cursor WITHOUT clicking (hover / aim);
+		//                          lift to stop, then tap to act
+		//   two-finger pinch    -> zoom the island in / out (presses the game's zoom buttons)
+		(function () {
+			const HOLD_MS = 400, SLOP = 10, PINCH_STEP = 1.35;
+			// "simple" (default): touches go to the game as they are (Ruffle's own touch support),
+			// plus a mouse-over right before each touch and two-finger pinch zoom.
+			// "advanced": touches are fully converted to mouse input (drag = click-drag,
+			// hold + slide = move the cursor without clicking).
+			let ADV = false;
+			try { ADV = (JSON.parse(localStorage.getItem("rte_mobile_settings") || "{}").touch === "advanced"); } catch (e) {}
+			const simple = { touches: new Map(), pinching: false, base: 0, first: null };
+			function sdist() { const p = [...simple.touches.values()]; return Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); }
+			let canvas = null;
+			function getCanvas() {
+				if (canvas && canvas.isConnected) return canvas;
+				const rp = document.querySelector("ruffle-player");
+				canvas = rp && rp.shadowRoot && rp.shadowRoot.querySelector("canvas");
+				return canvas;
+			}
+			// Ruffle's own windows (notices, menus, dialogs) live inside the player too; touches on
+			// them must stay normal taps so their buttons (e.g. the X) work.
+			const RUFFLE_UI = ["hardware-acceleration-modal", "message-overlay", "context-menu-overlay",
+				"context-menu", "clipboard-modal", "volume-controls-modal", "video-modal", "save-manager",
+				"unmute-overlay", "play-button", "splash-screen", "virtual-keyboard"];
+			function inGame(e) {
+				const rp = document.querySelector("ruffle-player");
+				const path = e.composedPath();
+				if (!rp || path.indexOf(rp) < 0) return false;
+				for (const el of path) {
+					if (el === rp) break;
+					if (el.id && RUFFLE_UI.indexOf(el.id) >= 0) return false;
+					const tag = el.tagName;
+					if (tag === "BUTTON" || tag === "INPUT" || tag === "A" || tag === "SELECT" || tag === "DIALOG") return false;
+				}
+				return true;
+			}
+			// The "hardware acceleration" notice only warns about speed; close it automatically.
+			setInterval(() => {
+				const rp = document.querySelector("ruffle-player");
+				const m = rp && rp.shadowRoot && rp.shadowRoot.getElementById("hardware-acceleration-modal");
+				if (m && m.style.display !== "none" && getComputedStyle(m).display !== "none") m.style.display = "none";
+			}, 1000);
+			// Debug builds (?perf=1) log every converted touch to Logcat (tag EmpiresApp-js).
+			const TLOG = /[?&]perf=1/.test(location.search);
+			function tlog() { if (TLOG) console.log("[touch] " + Array.prototype.join.call(arguments, " ")); }
+			if (TLOG) setTimeout(function watch() {
+				const c = getCanvas();
+				if (!c) return setTimeout(watch, 2000);
+				for (const t of ["pointerdown", "pointerup", "pointerenter", "pointerleave", "pointercancel"])
+					c.addEventListener(t, (e) => tlog("canvas got", t, e.pointerType, "id" + e.pointerId,
+						"trusted=" + e.isTrusted, "off=" + Math.round(e.offsetX) + "," + Math.round(e.offsetY)), true);
+				tlog("watching canvas; pe=" + getComputedStyle(c).pointerEvents + " dpr=" + window.devicePixelRatio +
+					" coarse=" + matchMedia("(pointer: coarse)").matches);
+			}, 2000);
+			function send(type, x, y, id, buttons, button) {
+				const c = getCanvas();
+				if (!c) { tlog("no canvas"); return; }
+				const ev = new PointerEvent(type, {
+					bubbles: true, cancelable: true, composed: true, clientX: x, clientY: y,
+					screenX: x, screenY: y, pointerId: 1, pointerType: "mouse", isPrimary: true,   // one virtual mouse
+					button: button, buttons: buttons, pressure: buttons ? 0.5 : 0,
+				});
+				// Position inside the (CSS-scaled) canvas. Android WebView computes offsetX/Y of
+				// script-made events wrongly when the game is scaled, so set them explicitly.
+				const r = c.getBoundingClientRect();
+				const ox = (x - r.left) * c.offsetWidth / r.width, oy = (y - r.top) * c.offsetHeight / r.height;
+				try {
+					Object.defineProperty(ev, "offsetX", { value: ox });
+					Object.defineProperty(ev, "offsetY", { value: oy });
+				} catch (err) {}
+				c.dispatchEvent(ev);
+			}
+			let curX = null, curY = null;   // where the virtual mouse cursor is now
+			const hover = (x, y, id) => { curX = x; curY = y; send("pointermove", x, y, id, 0, -1); };
+			const down = (x, y, id) => send("pointerdown", x, y, id, 1, 0);
+			const drag = (x, y, id) => send("pointermove", x, y, id, 1, -1);
+			const up = (x, y, id) => send("pointerup", x, y, id, 0, 0);
+
+			// Cursor ring shown in hover mode.
+			const ring = document.createElement("div");
+			ring.style.cssText = "position:fixed;z-index:35;width:34px;height:34px;margin:-17px 0 0 -17px;" +
+				"border:3px solid #ffd36b;border-radius:50%;box-shadow:0 0 6px #000;pointer-events:none;display:none";
+			document.addEventListener("DOMContentLoaded", () => document.body.appendChild(ring));
+			function showRing(x, y) { ring.style.left = x + "px"; ring.style.top = y + "px"; ring.style.display = "block"; }
+			function hideRing() { ring.style.display = "none"; }
+
+			// Game zoom buttons: top-right column, in game-stage coordinates from the right edge.
+			function pressZoom(zoomIn) {
+				const box = document.getElementById("ruffle");
+				const rect = box.getBoundingClientRect();
+				const w = parseFloat(box.style.width) || 1000;
+				const s = rect.width / w;
+				const x = rect.left + (w - 22) * s, y = rect.top + (zoomIn ? 196 : 173) * s;
+				hover(x, y, 1); down(x, y, 1); up(x, y, 1);
+			}
+
+			const touches = new Map();
+			let mode = "idle";      // idle | pending | drag | hover | pinch
+			let primary = null, holdTimer = null, pinchBase = 0;
+			function dist() {
+				const p = [...touches.values()];
+				return Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+			}
+			function swallow(e) { e.stopImmediatePropagation(); e.preventDefault(); }
+
+			// Real touches must not reach Ruffle's canvas at all (their enter/leave events can't be
+			// intercepted and make the game lose the cursor). The canvas ignores touches; our
+			// converted mouse events are dispatched to it directly, which still works.
+			function shieldCanvas() {
+				const c = getCanvas();
+				if (c && c.style.pointerEvents !== "none") c.style.pointerEvents = "none";
+			}
+			window.addEventListener("touchstart", shieldCanvas, { capture: true, passive: true });
+			setInterval(() => { if (matchMedia("(pointer: coarse)").matches) shieldCanvas(); }, 1000);
+
+			window.addEventListener("pointerdown", (e) => {
+				if (e.pointerType === "touch") tlog("touch down", Math.round(e.clientX), Math.round(e.clientY),
+					"inGame=" + inGame(e), "target=" + (e.composedPath()[0].id || e.composedPath()[0].tagName));
+				if (e.pointerType !== "touch" || !inGame(e)) return;
+				swallow(e);
+				clearTimeout(parkTimer);
+				if (parked) { parked = false; send("pointerenter", e.clientX, e.clientY, e.pointerId, 0, -1); }   // Ruffle ignores input until the cursor re-enters
+				touches.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY });
+				if (touches.size === 1) {
+					primary = e.pointerId; mode = "pending";
+					hover(e.clientX, e.clientY, primary);   // cursor jumps under the finger right away
+					clearTimeout(holdTimer);
+					if (ADV) holdTimer = setTimeout(() => {
+						if (mode !== "pending") return;
+						const t = touches.get(primary);
+						mode = "hover"; showRing(t.x, t.y);
+						try { navigator.vibrate && navigator.vibrate(15); } catch (err) {}
+					}, HOLD_MS);
+				} else if (touches.size === 2) {
+					clearTimeout(holdTimer);
+					const t = touches.get(primary);
+					if (mode === "drag" && t) up(t.x, t.y, primary);   // end the drag, no click
+					hideRing(); mode = "pinch"; pinchBase = dist();
+				}
+			}, true);
+
+			window.addEventListener("pointermove", (e) => {
+				if (e.pointerType !== "touch" || !touches.has(e.pointerId)) return;
+				swallow(e);
+				const t = touches.get(e.pointerId);
+				t.x = e.clientX; t.y = e.clientY;
+				if (mode === "pinch") {
+					if (touches.size < 2) return;
+					const r = dist() / pinchBase;
+					if (r >= PINCH_STEP) { pressZoom(true); pinchBase = dist(); }
+					else if (r <= 1 / PINCH_STEP) { pressZoom(false); pinchBase = dist(); }
+					return;
+				}
+				if (e.pointerId !== primary) return;
+				if (mode === "pending" && Math.hypot(t.x - t.sx, t.y - t.sy) > SLOP) {
+					clearTimeout(holdTimer);
+					mode = "drag"; hover(t.sx, t.sy, primary); down(t.sx, t.sy, primary);   // (hover was sent at touch start)
+				}
+				if (mode === "drag") drag(t.x, t.y, primary);
+				else if (mode === "hover") { hover(t.x, t.y, primary); showRing(t.x, t.y); }
+			}, true);
+
+			function end(e) {
+				if (e.pointerType !== "touch" || !touches.has(e.pointerId)) return;
+				swallow(e);
+				const t = touches.get(e.pointerId);
+				touches.delete(e.pointerId);
+				if (mode === "pinch") { if (touches.size === 0) mode = "idle"; return; }
+				if (e.pointerId !== primary) return;
+				clearTimeout(holdTimer);
+				if (e.type === "pointercancel") { if (mode === "drag") up(t.x, t.y, primary); }
+				else if (mode === "pending") {   // tap: cursor is already there (moved at touch start), click now
+					const x = t.x, y = t.y, id = primary;
+					tlog("tap ->", Math.round(x), Math.round(y));
+					// Move again first: the hover at touch start can change what is under the finger
+					// (highlights, tooltips), and Ruffle aims the press at the last-hovered object.
+					hover(x, y, id);
+					down(x, y, id);
+					requestAnimationFrame(() => up(x, y, id));
+				}
+				else if (mode === "drag") { tlog("drag end"); up(t.x, t.y, primary); }
+				// hover mode: lifting the finger just leaves the cursor there (no click)
+				if (mode !== "hover") park();
+				hideRing(); mode = "idle"; primary = null;
+			}
+			// Ruffle hit-tests the whole display tree under the cursor every frame (a quarter of the
+			// island's CPU on a built-up island). Once no finger has touched for a while, take the
+			// cursor off the stage so that stops; the next touch moves it back in. Hover popups
+			// close at that moment, like a mouse leaving the window.
+			const PARK_MS = 5000;
+			let parkTimer = null, parked = false;
+			function park() {
+				clearTimeout(parkTimer);
+				parkTimer = setTimeout(() => {
+					const c = getCanvas();
+					if (touches.size || mode !== "idle" || !c) return;
+					c.dispatchEvent(new PointerEvent("pointerleave", { composed: true, pointerId: 1, pointerType: "mouse", isPrimary: true }));
+					parked = true;
+					tlog("cursor parked");
+				}, PARK_MS);
+			}
+			window.addEventListener("pointerup", end, true);
+			window.addEventListener("pointercancel", end, true);
+			// Keep the virtual cursor "inside" the game when a finger lifts.
+			for (const t of ["pointerleave", "pointerout", "pointerover", "pointerenter"])
+				window.addEventListener(t, (e) => { if (e.pointerType === "touch") e.stopImmediatePropagation(); }, true);
+			// No long-press menus / text selection on the game.
+			window.addEventListener("contextmenu", (e) => { if (inGame(e)) e.preventDefault(); }, true);
+		})();
+		// Ruffle sizes its canvas as (CSS size x devicePixelRatio). The stage is laid out at
+		// 1000x750 CSS px and shrunk with a CSS transform, so on a phone it would render ~4x
+		// more pixels than are shown. Report the effective ratio instead.
+		const REAL_DPR = window.devicePixelRatio || 1;
+		let renderScale = 1;
+		try {
+			Object.defineProperty(window, "devicePixelRatio", {
+				configurable: true,
+				get: () => Math.max(0.5, REAL_DPR * renderScale),
+			});
+		} catch (e) {}
+		// ---- Player settings (saved on this device) ----
+		const SETTINGS_KEY = "rte_mobile_settings";
+		const DEFAULTS = { lang: "en", ui: "normal", gfx: "balanced", renderer: "auto", touch: "simple" };
+		let settings = Object.assign({}, DEFAULTS);
+		try { Object.assign(settings, JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}")); } catch (e) {}
+		if (settings.renderer === "webgpu") settings.renderer = "auto";   // removed option (could hang)
+		function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {} }
+		// The server picks the game text file (en_US.xml) by this cookie: "en" = original English, else that translation.
+		document.cookie = "rte_lang=" + settings.lang + "; Path=/; Max-Age=31536000";
+		// UI size = how tall the game's stage is. A smaller stage is drawn bigger on screen,
+		// so buttons and text get larger (and you see a bit less of the map).
+		const UI_STAGE_HEIGHT = { normal: 750, large: 660, xlarge: 590 };
+		// Anti-aliasing: "medium" asks for 2 samples, which some phone GPUs don't have (Ruffle then uses none and
+		// text gets jagged); 4 samples ("high") always exist in WebGL 2.
+		const GFX_QUALITY = { smooth: "low", balanced: "high", sharp: "high" };
+
+		function fitStage() {
+			// The stage is as wide as the screen (the game lays out its HUD to the stage size)
+			// and never narrower than 4:3; it is then scaled to fill the screen.
+			const h = UI_STAGE_HEIGHT[settings.ui] || 750;
+			const w = Math.max(Math.round(h * 4 / 3), Math.round(h * window.innerWidth / window.innerHeight));
+			const box = document.getElementById("ruffle");
+			box.style.width = w + "px";
+			box.style.height = h + "px";
+			const rp = box.querySelector("ruffle-player");
+			if (rp) { rp.style.width = w + "px"; rp.style.height = h + "px"; }
+			const s = Math.min(window.innerWidth / w, window.innerHeight / h);
+			// Sharp: draw at twice the stage size and let the browser shrink it to the screen.
+			renderScale = settings.gfx === "sharp" ? Math.max(s, 2 / REAL_DPR) : s;
+			box.style.transform = "scale(" + s + ")";
+		}
+		window.addEventListener("resize", fitStage);
+		window.addEventListener("orientationchange", () => setTimeout(fitStage, 300));
+		document.addEventListener("fullscreenchange", fitStage);
+		function goFullscreen() {
+			const el = document.documentElement;
+			(el.requestFullscreen || el.webkitRequestFullscreen || function(){}).call(el);
+			try { screen.orientation.lock('landscape').catch(()=>{}); } catch(e) {}
+		}
+		// Ruffle repeats some messages many times per frame (e.g. "Tessellation failure"), and the
+		// app copies every console line to Logcat: on a phone that cost ~40% of the CPU.
+		// Print each distinct message only once.
+		(function () {
+			const seen = new Set();
+			for (const k of ["log", "info", "warn", "error", "debug"]) {
+				const orig = console[k].bind(console);
+				console[k] = function (msg) {
+					if (typeof msg === "string" && !msg.startsWith("[touch]")) {
+						if (seen.has(msg)) return;
+						if (seen.size < 5000) seen.add(msg);   // ponytail: bounded; past 5000 new messages just aren't deduped
+					}
+					return orig.apply(null, arguments);
+				};
+			}
+		})();
+		window.RufflePlayer = window.RufflePlayer || {};
+		window.RufflePlayer.config = {
+			autoplay: "on",
+			unmuteOverlay: "hidden",
+			splashScreen: false,
+			contextMenu: "off",
+			letterbox: "on",
+			scale: "noScale",
+			quality: GFX_QUALITY[settings.gfx] || "high",
+			openUrlMode: "deny",
+			logLevel: "warn",
+			// the patched game needs up to ~17 s for its slowest screens on a PC, longer on a phone (Ruffle's default is 15 s)
+			maxExecutionDuration: 60,
+			allowScriptAccess: true,
+			allowFullscreen: true,
+		};
+		if (settings.renderer !== "auto") {
+			window.RufflePlayer.config.preferredRenderer = settings.renderer;
+			// If the game hasn't started within 90 s with this renderer, reset to Auto and reload.
+			setTimeout(() => {
+				if (window.__gameLoaded) return;
+				settings.renderer = "auto"; saveSettings();
+				location.reload();
+			}, 90000);
+		}
+		const ruffle = window.RufflePlayer.newest();
+		const player = ruffle.createPlayer();
+		document.getElementById("ruffle").appendChild(player);
+		fitStage();
+		player.load({
+			url: "/files/empire-s.assets.zgncdn.com/assets/109338/ZGame.109338.swf",
+			backgroundColor: "#000000",
+			allowScriptAccess: true,
+			parameters: "serverTime={{time}}&is_staging=true&debugMode=true&generateSchema=1&sn_app_url=&stats=1&app_url={{ request.host_url }}127.0.0.1"
+		}).then(() => {
+			document.getElementById("loading_message").innerHTML = "Loading Empire...";
+			document.getElementById("inner_progress_bar").style.width = "15%";
+		}).catch((e) => {
+			document.getElementById("loading_message").innerHTML = "Failed to start: " + e;
+		});
+	</script>
+</body>
+</html>
