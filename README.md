@@ -14,7 +14,7 @@ Android app that plays **Empires & Allies** (Zynga's 2011-2013 Flash game) as a 
 |---|---|
 | Package | `com.rte.empiresallies.flash` |
 | Android | 8.0 (API 26) and newer, target API 28, compiled against API 35 |
-| CPU | `armeabi-v7a` (32-bit ARM, e.g. Galaxy J7), and `arm64-v8a` phones that still run 32-bit apps (e.g. Galaxy A52s). Not 64-bit-only phones (Pixel 7 and newer): use the Ruffle app there. |
+| CPU | `armeabi-v7a` (32-bit ARM), and `arm64-v8a` phones that still run 32-bit apps. Not 64-bit-only phones (Pixel 7 and newer): use the Ruffle app there. |
 | Screen | landscape, the game locked to 16:9; on 20:9 / 21:9 phones the sides are black bars |
 | Server port | 127.0.0.1:5006 (all network interfaces only while hosting a multiplayer game) |
 
