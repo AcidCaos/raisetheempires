@@ -4,7 +4,7 @@ Android app that plays **Empires & Allies** (Zynga's 2011-2013 Flash game) as a 
 
 - the [Raise The Empires](https://github.com/AcidCaos/raisetheempires) game server, ported from Python to Java, running inside the app.
 - the original, unpatched game SWF (Raise The Empires' `ZGame.109338_tracer2.swf`).
-- Adobe Flash Player 16.1.115 for Android (`libflashplayer.so`, 32-bit ARM) run by FlashBrowser's NPAPI plugin host.
+- Adobe Flash Player 16.1.115 for Android (`libflashplayer.so`, 32-bit ARM) run by [FlashBrowser](https://github.com/AcidCaos/raisetheempires/tree/flash-browser)'s NPAPI plugin host.
 - the same game-styled loading screen, menu, save editor, save.db import and local multiplayer as
   [Empires & Allies Ruffle](https://github.com/AcidCaos/raisetheempires/tree/ruffle-android).
 
