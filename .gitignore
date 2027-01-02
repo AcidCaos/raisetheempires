@@ -14,3 +14,14 @@
 coverage.xml
 test-results.xml
 /tools/ruffle-swf/ffdec/
+
+.gradle/
+build/
+app/build/
+local.properties
+rte-cache/
+.idea/
+*.iml
+*.apk
+*.hprof
+i18n-work/
