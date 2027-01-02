@@ -17,7 +17,7 @@ Based on [empire-allies-mobile](https://github.com/AcidCaos/raisetheempires/tree
 |---|---|
 | Package | `com.rte.empiresallies.ruffle` |
 | Android | 8.0 (API 26) and newer, target API 35 |
-| CPU | any: arm64-v8a only phones (Pixel 7 and newer), arm64 with 32-bit support, armeabi-v7a. The APK has no native code (Ruffle is WebAssembly, the server is Java). |
+| CPU | any: arm64-v8a, or arm64 with 32-bit support, or armeabi-v7a. The APK has no native code (Ruffle is WebAssembly, the server is Java). |
 | WebView | Android System WebView (or Chrome) 96 or newer: the Ruffle build (0.7.1 + 9-slice) needs the WebAssembly extensions (SIMD, reference types, bulk memory) and has no fallback module. Android 8 phones (Galaxy J7) need the Play Store update; the app says so if it is too old. |
 | Screen | landscape, the whole screen at any aspect ratio (20:9, 21:9 too) |
 | Server port | 127.0.0.1:5005 (all network interfaces only while hosting a multiplayer game) |
